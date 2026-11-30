@@ -71,7 +71,6 @@
 </head>
 <body>
 <div class="reloj"><div class="hora" id="relojHora">--:--:--</div><div class="fecha" id="relojFecha">EL PINO, VILLALBA</div></div>
-<!-- ===== ENCABEZADO PROFESIONAL ===== -->
 <header style="background:linear-gradient(135deg,#0f0f1a 0%,#1a0033 50%,#001a33 100%);padding:0;overflow:hidden;border-bottom:4px solid #00d2c6;">
   <div style="background:#00d2c6;color:#000;display:flex;justify-content:space-between;align-items:center;padding:6px 15px;font-size:12px;font-weight:bold;">
     <span>🇵🇷 DESDE, VILLALBA • PUERTO RICO 🇵🇷</span>
@@ -162,7 +161,7 @@
     </div>
   </div>
 
-  <!-- MIS VIDEOS - AÑADIDO SIN CAMBIAR TU DISEÑO -->
+  <!-- MIS VIDEOS -->
   <div class="card" style="border-color:#00ff88;">
     <h3 style="color:#00ff88;">🎬 MIS VIDEOS - TU TV, JPE</h3>
     <p>Tienes <b id="totalMisVideos">0</b> videos. <b style="color:#ffcc00;">Solo OWNER puede agregar o borrar.</b></p>
@@ -182,7 +181,7 @@
     <div id="listaMisVideos" style="margin-top:10px;text-align:left;display:none;"></div>
   </div>
 
-  <!-- ===== ANUNCIOS PAGADOS - SUBIDO PARA QUE SE VEA RAPIDO ===== -->
+  <!-- ANUNCIOS PAGADOS - SUBIDO -->
   <div class="card" id="anuncios" style="border-color:#ffcc00;background:linear-gradient(180deg,#1a1a2e,#2a2200);">
     <h3 style="color:#ffcc00;font-size:24px;">📢 ANUNCIA TU NEGOCIO AQUÍ - ¡DESDE $10!</h3>
     <p>Tu negocio en Tropical Flow TV, lo ven en El Pino, Villalba y todo Puerto Rico 🇵🇷<br>Colmado, barbería, iglesia, comida, limber, todo se anuncia aquí.</p>
@@ -242,7 +241,7 @@
     </div>
   </div>
 
-  <!-- ===== AUSPICIADORES QUE YA PAGARON - EJEMPLO ===== -->
+  <!-- AUSPICIADORES -->
   <div class="card" style="border-color:#ffcc00;">
     <h3 style="color:#ffcc00;">🏆 NUESTROS AUSPICIADORES - EL PINO, VILLALBA</h3>
     <p>Gracias a ellos, esta TV es gratis para tu familia 🙏</p>
@@ -459,12 +458,13 @@ async function buscarEnPeliculas(q, esDJ){
 }
 function iniciarVoz(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ document.getElementById('textoVoz').innerText = '❌ Tu celular no soporta voz, usa los botones'; return; }
-  const rec = new SR(); rec.lang='es-ES'; rec.interimResults=false;
+  if(!SR){ document.getElementById('textoVoz').innerText = '❌ Este navegador NO soporta voz. Usa GOOGLE CHROME'; alert('JPE, usa GOOGLE CHROME para la voz'); return; }
+  const rec = new SR();
+  rec.lang='es-ES'; rec.interimResults=false; rec.continuous=false; rec.maxAlternatives=1;
   const btn = document.getElementById('btnVoz');
-  btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO... HABLA AHORA';
-  document.getElementById('textoVoz').innerText='🎤 Te escucho...';
-  rec.start();
+  btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO... HABLA FUERTE AHORA';
+  document.getElementById('textoVoz').innerText='🎤 Te escucho... di SIGUIENTE fuerte y cerca';
+  try{ rec.start(); }catch(e){}
   rec.onresult = function(e){
     let dicho = e.results[0][0].transcript.toLowerCase();
     document.getElementById('textoVoz').innerText = 'Dijiste: "'+dicho+'"';
@@ -483,7 +483,12 @@ function iniciarVoz(){
     else if(dicho.includes('radio') || dicho.includes('volver')){ hablar('Vamos para la radio'); setTimeout(()=>{ window.location.href='index.html'; },800); }
     else { hablar('No te entendí, dime DJ TV, siguiente, busca Noé, muñequitos o películas'); }
   };
-  rec.onerror = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
+  rec.onerror = function(e){
+    btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ';
+    if(e.error=='not-allowed') document.getElementById('textoVoz').innerText='❌ Mic BLOQUEADO. Dale al candado 🔒 > Micrófono > Permitir y refresca con F5';
+    else if(e.error=='no-speech') document.getElementById('textoVoz').innerText='❌ No te escuché. Habla más cerca y más fuerte';
+    else document.getElementById('textoVoz').innerText='❌ Error: '+e.error+' - Usa GOOGLE CHROME';
+  };
   rec.onend = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
 }
 // MP3 LEGAL
