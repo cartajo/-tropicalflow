@@ -479,7 +479,6 @@ function saludarDJ() {
   hablar('Mi nombre es DJ Joe Antonio, y mi música suena exclusivamente en Tropical Flow Radio TV. Desde El Pino, Villalba, para todo Puerto Rico y el mundo.');
 }
 
-// === BUSCADOR DE CANCIONES COMPLETAS (YOUTUBE PLAYLIST SEARCH) ===
 function buscarCompleto() {
   let q = document.getElementById('buscarInput').value.trim();
   if (!q) q = 'merengue mix bailable';
@@ -513,7 +512,6 @@ function volverMiLista() {
   hablar('Volviendo a la programación principal de Tropical Flow');
 }
 
-// === AUTO DJ VIRTUAL ===
 function toggleDJ() {
   djActivo = !djActivo;
   let btn = document.getElementById('btnDJ');
@@ -570,7 +568,6 @@ function djSiguiente() {
   hablar(f);
 }
 
-// === COMANDOS POR VOZ ===
 function iniciarVoz() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
@@ -594,7 +591,7 @@ function iniciarVoz() {
     else if (cmd.includes('play') || cmd.includes('dale')) darPlay();
     else if (cmd.includes('pon ')) {
       let buscar = cmd.split('pon ')[1];
-      cargarBusquedaYouTube(buscar);
+      if (buscar) cargarBusquedaYouTube(buscar);
     }
   };
   rec.onerror = function() { btn.classList.remove('escuchando'); };
