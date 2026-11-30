@@ -2,603 +2,277 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Tropical Flow Radio TV - El Pino, Villalba</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tropical Flow Radio - El Pino, Villalba</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-  body { background: #0a0a0f; color: #ffffff; line-height: 1.5; }
-  
-  button:focus-visible, a:focus-visible, input:focus-visible {
-    outline: 3px solid #00ff88;
-    outline-offset: 3px;
-    transform: scale(1.03);
-  }
-
-  header {
-    background: linear-gradient(135deg, #d90000 0%, #ffaa00 50%, #0044cc 100%);
-    padding: 20px 15px;
-    text-align: center;
-    border-bottom: 4px solid #ffcc00;
-  }
-  header h1 {
-    font-size: clamp(24px, 5vw, 40px);
-    text-shadow: 2px 3px 0 #000;
-    letter-spacing: 1px;
-  }
-  header p {
-    font-weight: bold;
-    margin-top: 6px;
-    font-size: clamp(13px, 2.5vw, 16px);
-    text-shadow: 1px 1px 2px #000;
-  }
-  .btn-tv {
-    display: inline-block;
-    margin-top: 14px;
-    background: #ff2a6d;
-    color: white;
-    padding: 12px 26px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 16px;
-    border: 2px solid #fff;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-  }
-
-  nav {
-    background: #14141f;
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    padding: 12px;
-    flex-wrap: wrap;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid #333;
-  }
-  nav a {
-    color: #ffcc00;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 8px 14px;
-    border-radius: 20px;
-    background: #1f1f2e;
-    font-size: 14px;
-  }
-
-  .hero {
-    text-align: center;
-    padding: 25px 15px;
-    background: radial-gradient(circle at center, #1f1f30 0%, #0a0a0f 100%);
-  }
-  .hero h2 {
-    font-size: clamp(24px, 4.5vw, 36px);
-    color: #ffcc00;
-    text-shadow: 2px 2px 0 #000;
-  }
-  .hero-btns {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 16px;
-  }
-  .btn {
-    display: inline-block;
-    background: #e60000;
-    color: white;
-    padding: 13px 26px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 16px;
-  }
-  .btn2 { background: #ffcc00; color: #000; }
-
-  .section {
-    padding: 20px 15px;
-    max-width: 1100px;
-    margin: auto;
-  }
-
-  .grid-principal {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  @media (min-width: 850px) {
-    .grid-principal { grid-template-columns: 1.2fr 1fr; }
-  }
-
-  .card {
-    background: #161622;
-    border: 2px solid #ffcc00;
-    border-radius: 18px;
-    padding: 20px;
-    margin-bottom: 20px;
-    text-align: center;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-  }
-  .card h3 {
-    color: #ffcc00;
-    font-size: clamp(19px, 3vw, 24px);
-    margin-bottom: 12px;
-  }
-  .card p { font-size: 15px; color: #ddd; }
-
-  .video-wrapper {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000;
-    border-radius: 15px;
-    overflow: hidden;
-    border: 2px solid #333;
-  }
-  #player {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-  }
-
-  .controles-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 14px;
-  }
-  @media (max-width: 480px) {
-    .controles-grid { grid-template-columns: 1fr; }
-  }
-
-  .btn-accion {
-    border: none;
-    padding: 14px 18px;
-    border-radius: 30px;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
-    width: 100%;
-    transition: 0.2s;
-  }
-  .btn-play { background: #25D366; color: #fff; grid-column: 1 / -1; font-size: 17px; }
-  .btn-saludo { background: #ffcc00; color: #000; }
-  .btn-voz { background: #7b2ff7; color: #fff; border: 2px solid #fff; }
-  .btn-voz.escuchando { background: #ff0000; animation: parpadeo 1s infinite; }
-  
-  .nav-pistas {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 14px;
-  }
-  .nav-pistas button {
-    flex: 1;
-    max-width: 180px;
-    padding: 12px;
-    border-radius: 25px;
-    border: none;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
-  }
-
-  .btn-dj {
-    background: #ff00aa;
-    color: white;
-    border: 2px solid white;
-    padding: 16px 24px;
-    border-radius: 30px;
-    font-weight: bold;
-    font-size: 17px;
-    margin: 12px 0;
-    cursor: pointer;
-    width: 100%;
-    box-shadow: 0 0 18px rgba(255,0,170,0.5);
-  }
-  .btn-dj.activo {
-    background: #00ff88;
-    color: #000;
-    box-shadow: 0 0 18px rgba(0,255,136,0.6);
-  }
-
-  .generos-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 12px;
-  }
-  .btn-genero {
-    background: #222233;
-    color: white;
-    border: 2px solid #ffcc00;
-    padding: 10px 15px;
-    border-radius: 25px;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  .btn-genero.activo { background: #ffcc00; color: #000; }
-
-  .buscador {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    margin-top: 12px;
-    flex-wrap: wrap;
-  }
-  .buscador input {
-    flex: 1;
-    min-width: 220px;
-    padding: 13px 16px;
-    border-radius: 25px;
-    border: 2px solid #0050ff;
-    background: #0f0f1a;
-    color: #fff;
-    font-size: 15px;
-    text-align: center;
-  }
-  .buscador button {
-    background: #0050ff;
-    color: white;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 25px;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
-  }
-
-  @keyframes parpadeo { 0%{opacity:1} 50%{opacity:.5} 100%{opacity:1} }
-  #textoVoz { font-size: 14px; color: #ffcc00; min-height: 22px; margin-top: 10px; font-weight: bold; }
-  #textoDJ { font-size: 14px; color: #00ff88; min-height: 22px; font-weight: bold; }
-  
-  .whatsapp {
-    background: #25D366;
-    color: white;
-    padding: 14px 28px;
-    border-radius: 30px;
-    text-decoration: none;
-    display: inline-block;
-    font-weight: bold;
-    margin-top: 12px;
-    font-size: 16px;
-  }
-  footer {
-    background: #111;
-    text-align: center;
-    padding: 22px 15px;
-    font-size: 13px;
-    color: #aaa;
-    border-top: 1px solid #222;
-  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0a0a0a;color:white}
+  header{background:linear-gradient(90deg,#ff0000,#ffcc00,#0050ff);padding:18px 15px;text-align:center}
+  header h1{font-size:30px;text-shadow:2px 2px 0 #000}
+  header p{font-weight:bold;margin-top:5px}
+  .btn-tv{display:inline-block;margin-top:12px;background:#ff5c8a;color:white;padding:11px 24px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:16px}
+  nav{background:#111;display:flex;justify-content:center;gap:15px;padding:12px;flex-wrap:wrap}
+  nav a{color:#ffcc00;text-decoration:none;font-weight:bold}
+  .hero{text-align:center;padding:25px 15px;background:#1a1a1a}
+  .hero h2{font-size:32px;color:#ffcc00;text-shadow:3px 3px 0 #000;line-height:1.1}
+  .btn{display:inline-block;margin-top:18px;background:#ff0000;color:white;padding:13px 26px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:17px}
+  .btn2{background:#ffcc00;color:black;margin-left:10px}
+  .section{padding:22px 15px;max-width:900px;margin:auto}
+  .card{background:#1a1a1a;border:2px solid #ffcc00;border-radius:15px;padding:20px;margin-bottom:18px;text-align:center}
+  .card h3{color:#ffcc00;font-size:21px;margin-bottom:10px}
+  .card p{font-size:15px;line-height:1.6}
+  footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
+  .whatsapp{background:#25D366;color:white;padding:13px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-weight:bold;margin-top:12px}
+  .btn-play{background:#25D366;color:white;border:none;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer}
+  .btn-voz{background:#7b2ff7;color:white;border:2px solid white;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer;box-shadow:0 0 15px #7b2ff7}
+  .btn-voz.escuchando{background:#ff0000;animation:parpadeo 1s infinite}
+  .btn-saludo{background:#ffcc00;color:#000;border:none;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer}
+  .btn-dj{background:#ff00aa;color:white;border:2px solid white;padding:16px 28px;border-radius:30px;font-weight:bold;font-size:19px;margin:10px 0;cursor:pointer;box-shadow:0 0 20px #ff00aa}
+  .btn-dj.activo{background:#00ff88;color:#000;box-shadow:0 0 20px #00ff88}
+  .btn-genero{background:#222;color:white;border:2px solid #ffcc00;padding:10px 16px;border-radius:25px;font-weight:bold;cursor:pointer;margin:4px}
+  .btn-genero.activo{background:#ffcc00;color:#000}
+  @keyframes parpadeo{0%{opacity:1}50%{opacity:.6}100%{opacity:1}}
+  #textoVoz{font-size:14px;color:#ffcc00;min-height:20px;margin-top:8px;font-weight:bold}
+  #textoDJ{font-size:14px;color:#00ff88;min-height:20px;font-weight:bold}
+  .buscador{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+  .buscador input{padding:12px;border-radius:25px;border:none;width:60%;font-size:15px;text-align:center}
+  .buscador button{background:#0050ff;color:white;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;cursor:pointer}
+  .item-online{background:#222;border-radius:12px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:center;text-align:left;cursor:pointer;border:1px solid #444}
+  .item-online img{width:50px;height:50px;border-radius:10px}
+  .item-online b{font-size:14px}
+  .item-online small{color:#aaa;display:block;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
   <h1>🎵 TROPICAL FLOW RADIO TV 📻</h1>
-  <p>DESDE EL PINO, VILLALBA - PARA TODO PUERTO RICO 🇵🇷 Y EL MUNDO</p>
-  <a class="btn-tv" href="tv.html">📺 IR A TV - Muñequitos Biblia y Películas</a>
+  <p>DESDE , VILLALBA - PARA TODO PUERTO RICO 🇵🇷 Y EL MUNDO</p>
+  <a class="btn-tv" href="tv.html">📺 IR A TV - Muñequitos Biblia</a>
 </header>
-
 <nav>
-  <a href="#inicio">🏠 INICIO</a>
-  <a href="#musica">🎧 RADIO EN VIVO</a>
-  <a href="#buscador-box">🔍 BUSCAR MÚSICA</a>
-  <a href="#contacto">💬 CONTACTO</a>
-  <a href="tv.html">📺 IR A TV</a>
+  <a href="#inicio">INICIO</a>
+  <a href="#musica">MÚSICA</a>
+  <a href="#contacto">CONTACTO</a>
+  <a href="tv.html">📺 TV</a>
 </nav>
-
 <div class="hero" id="inicio">
-  <h2>🎶 TU RADIO, TU FAMILIA 🎶</h2>
-  <div class="hero-btns">
-    <a class="btn" href="#musica">▶️ ESCUCHAR AHORA</a>
-    <a class="btn btn2" href="tv.html">📺 VER TROPICAL FLOW TV</a>
+  <h2>🎶 TROPICAL FLOW RADIO 🎶</h2>
+  <a class="btn" href="#musica">▶️ ESCUCHAR AHORA</a>
+  <a class="btn btn2" href="tv.html">📺 VER TV</a>
+</div>
+<div class="section" id="musica">
+  <div class="card">
+    <h3>🎧 AHORA SONANDO</h3>
+   <div id="player" style="width:100%; height:220px; border-radius:15px; overflow:hidden; background:#000;"></div>
+<h3 id="ahoraSuena" style="color:#fff; margin:10px 0; text-align:center;">🎵 Cargando Radio...</h3>
+<div style="text-align:center;">
+<button class="btn-play" onclick="darPlay()">▶️ DARLE PLAY A LA RADIO</button><br>
+<button class="btn-saludo" onclick="saludarDJ()">👋 SALUDAR - DJ TROPICAL</button><br>
+<button class="btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 HABLAR - COMANDO POR VOZ</button>
+<p id="textoVoz">👆 Dale a HABLAR y di: "Siguiente", "Pausa", "Play", "DJ pon salsa"</p>
+<br>
+<button onclick="anterior()" style="background:#fff; color:#000; border:none; padding:10px 15px; border-radius:20px; font-weight:bold;">⏮️ ANTERIOR</button>
+<button onclick="siguiente()" style="background:#FFD700; color:#000; border:none; padding:10px 20px; border-radius:20px; font-weight:bold;">SIGUIENTE ⏭️</button>
+<p style="font-size:12px; color:#aaa;">Canción <span id="numero">1</span> de <span id="total"></span></p>
+</div>
   </div>
+
+  <!-- AUTO DJ VIRTUAL -->
+  <div class="card" style="border-color:#ff00aa;">
+    <h3 style="color:#ff00aa;">🤖 AUTO DJ VIRTUAL - TROPICAL FLOW</h3>
+    <p id="textoDJ">DJ apagado - Dale a ENCENDER y él pone música solo 24 horas</p>
+    <button class="btn-dj" id="btnDJ" onclick="toggleDJ()">🤖 ENCENDER AUTO DJ</button>
+    <p style="font-size:13px;color:#ccc;">El DJ mezcla solo: Tu Lista + Música Gratis Online + Búsquedas</p>
+    <div style="margin-top:12px;">
+      <button class="btn-genero activo" id="gen-todo" onclick="cambiarGenero('todo')">🎵 TODO</button>
+      <button class="btn-genero" id="gen-salsa" onclick="cambiarGenero('salsa')">🎺 SALSA</button>
+      <button class="btn-genero" id="gen-reggaeton" onclick="cambiarGenero('reggaeton')">🔥 REGGAETÓN</button>
+      <button class="btn-genero" id="gen-cristiana" onclick="cambiarGenero('cristiana')">🙏 CRISTIANA</button>
+      <button class="btn-genero" id="gen-tropical" onclick="cambiarGenero('tropical')">🌴 TROPICAL</button>
+    </div>
+    <audio id="audioOnline" controls style="width:100%;margin-top:12px;display:none;"></audio>
+    <p id="ahoraOnline" style="color:#ffcc00;font-weight:bold;margin-top:8px;"></p>
+  </div>
+
+  <!-- BUSCAR ONLINE -->
+  <div class="card" style="border-color:#0050ff;">
+    <h3 style="color:#00d2ff;">🔍 BUSCAR MÚSICA ONLINE</h3>
+    <p>Escribe un artista o canción y el DJ la busca online</p>
+    <div class="buscador">
+      <input id="buscarInput" placeholder="Ej: Marc Anthony, salsa, cristiana...">
+      <button onclick="buscarOnline()">🔍 BUSCAR</button>
+    </div>
+    <div style="margin-top:10px;">
+      <button class="btn-genero" onclick="buscarRapido('salsa')">Salsa</button>
+      <button class="btn-genero" onclick="buscarRapido('reggaeton')">Reggaetón</button>
+      <button class="btn-genero" onclick="buscarRapido('musica cristiana')">Cristiana</button>
+      <button class="btn-genero" onclick="buscarRapido('merengue')">Merengue</button>
+    </div>
+    <div id="resultadosOnline" style="margin-top:12px;"></div>
+  </div>
+
 </div>
 
-<div class="section" id="musica">
-  <div class="grid-principal">
-    
-    <div class="card">
-      <h3>🎧 AHORA SONANDO EN VIVO</h3>
-      <div class="video-wrapper">
-        <div id="player"></div>
-      </div>
-      <h3 id="ahoraSuena" style="color:#fff; margin:12px 0 4px;">🎵 Cargando Radio...</h3>
-      <p style="font-size:13px; color:#aaa;">Pista <span id="numero">1</span> de <span id="total"></span></p>
+<div class="section" id="contacto" style="text-align:center;">
+  <div class="card">
+    <h3>📻 PIDE TU CANCIÓN</h3>
+    <p>¿Quieres que suene tu música en la radio?<br>Escríbenos y la ponemos en Tropical Flow TV.</p>
+    <a class="whatsapp" href="https://wa.me/19393142657">💬 ESCRÍBENOS POR WHATSAPP</a>
+    <p style="margin-top:10px;">📍 El Pino, Villalba, Puerto Rico 🇵🇷<br>📺 Tropical Flow Radio TV - Tu Radio, Tu Familia</p>
+    <br>
+    <a class="btn" href="tv.html">📺 IR A TROPICAL FLOW TV</a>
+  </div>
+</div>
+<footer>© 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br></footer>
 
-      <div class="controles-grid">
-        <button class="btn-accion btn-play" onclick="darPlay()">▶️ DARLE PLAY A LA RADIO</button>
-        <button class="btn-accion btn-saludo" onclick="saludarDJ()">👋 SALUDAR DJ</button>
-        <button class="btn-accion btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 COMANDO POR VOZ</button>
-      </div>
-      <p id="textoVoz">👆 Toca VOZ y di: "Siguiente", "Pausa", "Play", "Pon merengue"</p>
-
-      <div class="nav-pistas">
-        <button onclick="anterior()" style="background:#fff; color:#000;">⏮️ ANTERIOR</button>
-        <button onclick="siguiente()" style="background:#FFD700; color:#000;">SIGUIENTE ⏭️</button>
-      </div>
-    </div>
-
-    <div>
-      <div class="card" style="border-color:#ff00aa;">
-        <h3 style="color:#ff00aa;">🤖 AUTO DJ VIRTUAL 24/7</h3>
-        <p id="textoDJ">DJ apagado - Enciéndelo y mezcla canciones completas solo</p>
-        <button class="btn-dj" id="btnDJ" onclick="toggleDJ()">🤖 ENCENDER AUTO DJ</button>
-        <div class="generos-wrap">
-          <button class="btn-genero activo" id="gen-todo" onclick="cambiarGenero('todo')">🎵 MI LISTA</button>
-          <button class="btn-genero" id="gen-merengue" onclick="cambiarGenero('merengue')">💃 MERENGUE</button>
-          <button class="btn-genero" id="gen-salsa" onclick="cambiarGenero('salsa')">🎺 SALSA</button>
-          <button class="btn-genero" id="gen-bachata" onclick="cambiarGenero('bachata')">🎸 BACHATA</button>
-          <button class="btn-genero" id="gen-cristiana" onclick="cambiarGenero('cristiana')">🙏 CRISTIANA</button>
-          <button class="btn-genero" id="gen-reggaeton" onclick="cambiarGenero('reggaeton')">🔥 URBANO</button>
-        </div>
-      </div>
-
-      <div class="card" id="buscador-box" style="border-color:#0088ff;">
-        <h3 style="color:#00d2ff;">🔍 BUSCAR CANCIONES COMPLETAS</h3>
-        <p>Busca cualquier artista o canción completa (sin cortes de 30 seg)</p>
-        <div class="buscador">
-          <input id="buscarInput" placeholder="Ej: Merengue mix, Marc Anthony, Alabanzas..." onkeypress="if(event.key==='Enter') buscarCompleto()">
-          <button onclick="buscarCompleto()">🔍 BUSCAR</button>
-        </div>
-        <div class="generos-wrap" style="margin-top:14px;">
-          <button class="btn-genero" onclick="buscarRapido('merengue mix bailable')">💃 Merengue</button>
-          <button class="btn-genero" onclick="buscarRapido('bachata romantica mix')">🎸 Bachata</button>
-          <button class="btn-genero" onclick="buscarRapido('salsa clasica puerto rico')">🎺 Salsa</button>
-<script src="https://youtube.com"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-const lista = [
-  "GQ2ZLGRsRk4","RBE8A9rAj8Y","XYe0ZHVvVig","h86xW_G-j4s","5pKPlIlQa_8","wgqGHqhEZ8M",
-  "auTHP2prrxw","CL7m60BISiw","4jdbpZVzlf4","X_Df1rsXBjE","RWp76Pj0RUo","M9wQdkQicbk",
-  "FCu8-sim5F4","O6xVXaBcOac","jTqKxMTtVEI","4tXLT0hN8n8","n8RMGnc8v_o","XSAM8sUBAX4",
-  "tyqiwlOuKDA","tpi8zLE3Kqw","KZsmeh2122c","7IZF99TldP4","8bK5FzYBOX0","RcRjOpvks_w",
-  "fe474JBP5bo","hAwpckV1zJA","GfSmKZKUQgI","VQy8mWQ44IE","LYgUyNxcClc","Feo_d-SfjV4",
-  "9s5L2N86BhI","obW4BaZucn4","-rKiKWl5nrI","CzXfeG1wp7k","-YIJLs19HJA","hpom3ZHzfsc",
-  "OMEUGE3YBig","Lqt8KchvPWs","auhWaaNIB5Q","hEgqP_4DUKQ","IF6B0L5G45U","H5ZrvB6FEyc",
-  "aH-4J_Q0lZk","w5L_iNnWgUo","d6brc8barHQ","4HF0QkBYRRc","r9lBTeBqgUc","BrmcXdYuycU",
-  "vwdopSnsMLs","lb3lY9c2LPk","-XOt6cizYdo","4vkhB6MiJ-k","BziR7lSh1Pw","4cTZpoRd54k",
-  "Q1u_kOWlgs4","Ob9I449fZn4","21Pk_j4buY4","t_LrxMpLxis","MTuM7D2p3Cg","jF2XJxAp_v8",
-  "kf6RLeOs5ow","6wbwxXcJkGc","i-HD5_2WDYU","2ioucs6HOUU","IQ3wXbkJJZA","x1dbS39QrlI",
-  "cJ5gu-mlyv4","olJRGdZKv8Q","vrfFNZZXFsE","3oh5z387ozY","OTSVayj-9Os","FbRSDpKEyac",
-  "tCl5mJkta04","Ya9r0wGichw","pt92h8rvZxU","s-mDRPkEZBk","pvAthjIlnuc","aNOiqSYOe9E",
-  "DeDPrhD_BLw","6654k9MfoBA","mTSm_5sOFvQ","WjR7mf0S6wQ","KB0Egwr3BkY","jeUo8mLQbGg",
-  "c1EwHvbPv0o","JqfDYSLP1Co","7gS7-_9PBxM","yVBHbPsHIjk","OrRPR0AdPV4","Tf2o36-T2XY",
-  "AEj6xbGy64c","idpPD42Nh7I","Q1EyMFTPZrs","8GZfyUKXugQ","hW2mAMEx8mo","2ZXs_FrB7co",
-  "D5y4xpKdux4","1Z_lmKtf6RY","J1Dz86UCL_M","c5NA5EBpOw4","40XaVZBfXmc","9CZ9cYu-yCk",
-  "c1j1QbnEvFA","nddBuDbhlkQ","W4Gbz8DhDKs","yHHX8bsht1w","tYYa-djM5j8","l8wTJMbCsQ8",
-  "OixrDR8sVhc","FVYjdghFIfo","VBdLpH8R3Y8","2r7CnIp9oLI","-vj-a-e0Rf4","34eiZ9Hd-fA",
-  "pjrhSRCIZDk","mKjKgaOWQn8","YHQJkK9NpE0","nGsT-sqaQNg","o40JNCThI8M","rWhjBlsXhVw",
-  "mrXKNFXHEqo","7tE_xKxat9c","u9b83ujltH8","TZMCYoWntqY","U1drf9cCHHk","qVzECaje5CE",
-  "Bsmz-VxXpyY","FG1Va_rL6W0","PCDYOTWQ9uc","doD3StRKwKA","iLuKRoUi4Lc","PKolClrUVSQ",
-  "xH_qmGwHIhY","OPmAxqBfR3E","BnhZkrNclVw","SFmXwGf1kYU","DAbkUKBLvak","UK4aj9gV66s",
-  "ILWO9Hyo_yo","_bFrGBuzxew","phWbH7OCcHk","fnGZn3tkjYA","Er52V4C62wU","NBOlGhmv4lw",
-  "kRZjFGGCR24","beYTZkJMifw","88WnXr9X4yM","bbcs8Jv_k6w","w3ybiJjm0wo","CXlqcerd2Ew",
-  "meyVBz_Pl5Q","rZ-8_R2L19o","cv5uXAxaWDc","0iGJpS2Cq8Q","LYN2UfUwKnE","A3-XQXcxM0w",
-  "Qvxrrwj64hU","j1IrGdubgbQ","nN36VD0KJWM","l3bLYUyXodg","3nBOTAh6IZk","dnDAXZanv2U",
-  "LSNOmJcDotk","WZ8aVVeObY4","zI7B_VzfvAg","_B-pvX_aCvs","iJODIeE7YDI","qXYh87QuIJA",
-  "dj2HB8Og7pc","_uaVW3Hb5-A","az_NAGXp62U","iLwcDQF3Lnw","FwLrBJsI2dA","TgB4Q1Ksngw",
-  "ImjU6A3-iuw","hBcgEwQlYq8","G45a_RfjF6U","ZvXQYzJotrc","PjASVaS1t-c","hjiUmXelGec",
-  "AMZib_rbtKY","sFBVPMbAKYE","ECqNj6oRkJA","EsPLJiiewLU","AHBbhiXeLlg","HKImVnl-gVE",
-  "PL9Tjx_4qMg","pABUiQHNilQ","RHcCi4oCSII","3bRgXZWBZso","cDNLpf_hBL4","Wf97aNEgkek",
-  "XLFzxttqW3I","aWBrILDNR60","-AASFkfoZ4U","7GUWKS_FGWg","qUqPWYGZuFg","61BiEq0JmB0",
-  "Yy63WTN6dUc","RIsCkK42TrA","P9R21ADoSNE","9qvV4MC4nKU","F3ttnmlARac","zseh7JgR8Ag"
-];
-
-let indice = 0;
-let player;
-let djActivo = false;
-let generoActual = 'todo';
-let yaSonaron = [];
-let modoBusqueda = false;
-
+// === TU LISTA ORIGINAL - NO SE TOCÓ ===
+const lista = ["GQ2ZLGRsRk4","RBE8A9rAj8Y","XYe0ZHVvVig","h86xW_G-j4s","5pKPlIlQa_8","wgqGHqhEZ8M","auTHP2prrxw","CL7m60BISiw","4jdbpZVzlf4","X_Df1rsXBjE","RWp76Pj0RUo","M9wQdkQicbk","FCu8-sim5F4","O6xVXaBcOac","jTqKxMTtVEI","4tXLT0hN8n8","n8RMGnc8v_o","XSAM8sUBAX4","tyqiwlOuKDA","tpi8zLE3Kqw","KZsmeh2122c","7IZF99TldP4","8bK5FzYBOX0","RcRjOpvks_w","fe474JBP5bo","hAwpckV1zJA","GfSmKZKUQgI","VQy8mWQ44IE","LYgUyNxcClc","Feo_d-SfjV4","9s5L2N86BhI","obW4BaZucn4","-rKiKWl5nrI","CzXfeG1wp7k","-YIJLs19HJA","hpom3ZHzfsc","OMEUGE3YBig","Lqt8KchvPWs","auhWaaNIB5Q","hEgqP_4DUKQ","IF6B0L5G45U","H5ZrvB6FEyc","aH-4J_Q0lZk","w5L_iNnWgUo","d6brc8barHQ","4HF0QkBYRRc","r9lBTeBqgUc","BrmcXdYuycU","vwdopSnsMLs","lb3lY9c2LPk","-XOt6cizYdo","4vkhB6MiJ-k","BziR7lSh1Pw","4cTZpoRd54k","Q1u_kOWlgs4","Ob9I449fZn4","21Pk_j4buY4","t_LrxMpLxis","MTuM7D2p3Cg","jF2XJxAp_v8","kf6RLeOs5ow","6wbwxXcJkGc","i-HD5_2WDYU","2ioucs6HOUU","IQ3wXbkJJZA","x1dbS39QrlI","cJ5gu-mlyv4","olJRGdZKv8Q","vrfFNZZXFsE","3oh5z387ozY","OTSVayj-9Os","FbRSDpKEyac","tCl5mJkta04","Ya9r0wGichw","pt92h8rvZxU","s-mDRPkEZBk","pvAthjIlnuc","aNOiqSYOe9E","DeDPrhD_BLw","6654k9MfoBA","mTSm_5sOFvQ","WjR7mf0S6wQ","KB0Egwr3BkY","jeUo8mLQbGg","c1EwHvbPv0o","JqfDYSLP1Co","7gS7-_9PBxM","yVBHbPsHIjk","OrRPR0AdPV4","Tf2o36-T2XY","AEj6xbGy64c","idpPD42Nh7I","Q1EyMFTPZrs","8GZfyUKXugQ","hW2mAMEx8mo","2ZXs_FrB7co","D5y4xpKdux4","1Z_lmKtf6RY","J1Dz86UCL_M","c5NA5EBpOw4","40XaVZBfXmc","9CZ9cYu-yCk","c1j1QbnEvFA","nddBuDbhlkQ","W4Gbz8DhDKs","yHHX8bsht1w","tYYa-djM5j8","l8wTJMbCsQ8","OixrDR8sVhc","FVYjdghFIfo","VBdLpH8R3Y8","2r7CnIp9oLI","-vj-a-e0Rf4","34eiZ9Hd-fA","pjrhSRCIZDk","mKjKgaOWQn8","YHQJkK9NpE0","nGsT-sqaQNg","o40JNCThI8M","rWhjBlsXhVw","mrXKNFXHEqo","7tE_xKxat9c","u9b83ujltH8","TZMCYoWntqY","U1drf9cCHHk","qVzECaje5CE","Bsmz-VxXpyY","FG1Va_rL6W0","PCDYOTWQ9uc","doD3StRKwKA","iLuKRoUi4Lc","PKolClrUVSQ","xH_qmGwHIhY","OPmAxqBfR3E","BnhZkrNclVw","SFmXwGf1kYU","DAbkUKBLvak","UK4aj9gV66s","ILWO9Hyo_yo","_bFrGBuzxew","phWbH7OCcHk","fnGZn3tkjYA","Er52V4C62wU","NBOlGhmv4lw","kRZjFGGCR24","beYTZkJMifw","88WnXr9X4yM","bbcs8Jv_k6w","w3ybiJjm0wo","CXlqcerd2Ew","meyVBz_Pl5Q","rZ-8_R2L19o","cv5uXAxaWDc","0iGJpS2Cq8Q","LYN2UfUwKnE","A3-XQXcxM0w","Qvxrrwj64hU","j1IrGdubgbQ","nN36VD0KJWM","l3bLYUyXodg","3nBOTAh6IZk","dnDAXZanv2U","LSNOmJcDotk","WZ8aVVeObY4","zI7B_VzfvAg","_B-pvX_aCvs","iJODIeE7YDI","qXYh87QuIJA","dj2HB8Og7pc","_uaVW3Hb5-A","az_NAGXp62U","iLwcDQF3Lnw","FwLrBJsI2dA","TgB4Q1Ksngw","ImjU6A3-iuw","hBcgEwQlYq8","G45a_RfjF6U","ZvXQYzJotrc","PjASVaS1t-c","hjiUmXelGec","AMZib_rbtKY","sFBVPMbAKYE","ECqNj6oRkJA","EsPLJiiewLU","AHBbhiXeLlg","HKImVnl-gVE","PL9Tjx_4qMg","pABUiQHNilQ","RHcCi4oCSII","3bRgXZWBZso","cDNLpf_hBL4","Wf97aNEgkek","XLFzxttqW3I","aWBrILDNR60","-AASFkfoZ4U","7GUWKS_FGWg","qUqPWYGZuFg","61BiEq0JmB0","Yy63WTN6dUc","RIsCkK42TrA","P9R21ADoSNE","9qvV4MC4nKU","F3ttnmlARac","zseh7JgR8Ag"];
+let indice = 0; let player;
+let djActivo = false; let generoActual = 'todo'; let yaSonaron = [];
 document.getElementById('total').innerText = lista.length;
+function onYouTubeIframeAPIReady(){ player = new YT.Player('player', { height: '220', width: '100%', videoId: lista[0], playerVars: { autoplay: 1, controls: 1, playsinline: 1, rel: 0 }, events: { onStateChange: onPlayerStateChange, onError: onPlayerError } }); actualizar(); }
+function onPlayerStateChange(event){ if(event.data == YT.PlayerState.ENDED){ if(djActivo){ djSiguiente(); } else { siguiente(true); } } }
+function onPlayerError(event){ if(djActivo){ djSiguiente(); } else { siguiente(true); } }
+function actualizar(){ document.getElementById('numero').innerText = indice + 1; document.getElementById('ahoraSuena').innerText = '🎵 Sonando ahora: Canción ' + (indice+1); }
+function darPlay(){ if(player && player.playVideo){ player.playVideo(); } }
+function pausar(){ if(player && player.pauseVideo){ player.pauseVideo(); } }
+function siguiente(auto=false){ if(!player) return; indice = (indice + 1) % lista.length; player.loadVideoById(lista[indice]); actualizar(); if(!auto) hablar('Ahora sonando, canción número ' + (indice+1) + ', en Tropical Flow'); }
+function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; player.loadVideoById(lista[indice]); actualizar(); hablar('Canción anterior, número ' + (indice+1)); }
+function hablar(texto){ if('speechSynthesis' in window){ speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(texto); u.lang='es-PR'; u.rate=1.05; speechSynthesis.speak(u); } }
+function saludarDJ(){ hablar('Bienvenido a Tropical Flow Radio, desde El Pino, Villalba, para todo Puerto Rico y el mundo. Tu radio, tu familia. Dale play y goza con nosotros.'); }
 
-function onYouTubeIframeAPIReady() {
-  player = new YT.Player('player', {
-    height: '100%',
-    width: '100%',
-    videoId: lista[0],
-    playerVars: { autoplay: 1, controls: 1, playsinline: 1, rel: 0 },
-    events: { onStateChange: onPlayerStateChange, onError: onPlayerError }
-  });
-  actualizar();
-}
-
-
-function onPlayerStateChange(event) {
-  if (event.data == YT.PlayerState.ENDED) {
-    if (modoBusqueda) {
-      player.nextVideo();
-    } else if (djActivo) {
-      djSiguiente();
-    } else {
-      siguiente(true);
-    }
-  }
-}
-
-function onPlayerError(event) {
-  if (modoBusqueda) {
-    player.nextVideo();
-  } else if (djActivo) {
-    djSiguiente();
-  } else {
-    siguiente(true);
-  }
-}
-
-function actualizar() {
-  if (!modoBusqueda) {
-    document.getElementById('numero').innerText = indice + 1;
-    document.getElementById('ahoraSuena').innerText = '🎵 Sonando ahora: Pista ' + (indice + 1);
-  }
-}
-
-function darPlay() { if (player && player.playVideo) player.playVideo(); }
-function pausar() { if (player && player.pauseVideo) player.pauseVideo(); }
-
-function siguiente(auto = false) {
-  if (!player) return;
-  if (modoBusqueda) {
-    player.nextVideo();
-    if (!auto) hablar('Siguiente canción en Tropical Flow');
-    return;
-  }
-  indice = (indice + 1) % lista.length;
-  player.loadVideoById(lista[indice]);
-  actualizar();
-  if (!auto) hablar('Ahora sonando, canción número ' + (indice + 1) + ', en Tropical Flow');
-}
-
-function anterior() {
-  if (!player) return;
-  if (modoBusqueda) {
-    player.previousVideo();
-    hablar('Canción anterior');
-    return;
-  }
-  indice = (indice - 1 + lista.length) % lista.length;
-  player.loadVideoById(lista[indice]);
-  actualizar();
-  hablar('Canción anterior, número ' + (indice + 1));
-}
-
-function hablar(texto) {
-  if ('speechSynthesis' in window) {
-    speechSynthesis.cancel();
-    let u = new SpeechSynthesisUtterance(texto);
-    u.lang = 'es-PR';
-    u.rate = 1.05;
-    speechSynthesis.speak(u);
-  }
-}
-
-function saludarDJ() {
-  hablar('Mi nombre es DJ Joe Antonio, y mi música suena exclusivamente en Tropical Flow Radio TV. Desde El Pino, Villalba, para todo Puerto Rico y el mundo.');
-}
-
-function buscarCompleto() {
-  let q = document.getElementById('buscarInput').value.trim();
-  if (!q) q = 'merengue mix bailable';
-  cargarBusquedaYouTube(q);
-}
-
-function buscarRapido(q) {
-  document.getElementById('buscarInput').value = q;
-  cargarBusquedaYouTube(q);
-}
-
-function cargarBusquedaYouTube(consulta) {
-  if (!player) return;
-  modoBusqueda = true;
-  player.loadPlaylist({
-    listType: 'search',
-    list: consulta + ' audio completo',
-    index: 0
-  });
-  document.getElementById('ahoraSuena').innerText = '🔍 Reproduciendo: ' + consulta.toUpperCase();
-  document.getElementById('estadoBusqueda').innerText = '✅ Tocando canciones completas de "' + consulta + '". Usa SIGUIENTE para cambiar.';
-  hablar('Buscando y poniendo ' + consulta + ' completo en Tropical Flow');
-  document.getElementById('musica').scrollIntoView({ behavior: 'smooth' });
-}
-
-function volverMiLista() {
-  modoBusqueda = false;
-  document.getElementById('estadoBusqueda').innerText = '';
-  player.loadVideoById(lista[indice]);
-  actualizar();
-  hablar('Volviendo a la programación principal de Tropical Flow');
-}
-
-function toggleDJ() {
+// === AUTO DJ VIRTUAL ===
+function toggleDJ(){
   djActivo = !djActivo;
   let btn = document.getElementById('btnDJ');
-  if (djActivo) {
-    btn.classList.add('activo');
-    btn.innerText = '🟢 AUTO DJ ENCENDIDO - SONANDO SOLO';
-    document.getElementById('textoDJ').innerText = '🤖 DJ Joe Antonio encendido - Mezclando música sin parar';
-    hablar('Auto DJ encendido. DJ Joe Antonio en los controles desde El Pino, Villalba.');
-    yaSonaron = [];
-    djSiguiente();
+  if(djActivo){
+    btn.classList.add('activo'); btn.innerText='🟢 AUTO DJ ENCENDIDO - SONANDO SOLO';
+    document.getElementById('textoDJ').innerText='🤖 DJ Tropical encendido - Poniendo música solo, sin repetir';
+    hablar('Auto DJ encendido. Yo me encargo de la música, tú tranquilo, desde El Pino, Villalba.');
+    yaSonaron = []; djSiguiente();
   } else {
-    btn.classList.remove('activo');
-    btn.innerText = '🤖 ENCENDER AUTO DJ';
-    document.getElementById('textoDJ').innerText = 'DJ apagado - Dale a ENCENDER y él pone música solo 24 horas';
-    hablar('Auto DJ apagado.');
+    btn.classList.remove('activo'); btn.innerText='🤖 ENCENDER AUTO DJ';
+    document.getElementById('textoDJ').innerText='DJ apagado - Dale a ENCENDER y él pone música solo 24 horas';
+    hablar('Auto DJ apagado. Tú mandas ahora.');
   }
 }
-
-function cambiarGenero(g) {
+function cambiarGenero(g){
   generoActual = g;
-  document.querySelectorAll('.btn-genero').forEach(b => b.classList.remove('activo'));
-  let id = 'gen-' + g;
-  if (document.getElementById(id)) document.getElementById(id).classList.add('activo');
-  
-  if (g === 'todo') {
-    volverMiLista();
-  } else {
-    cargarBusquedaYouTube('musica ' + g + ' exitos');
-  }
+  document.querySelectorAll('.btn-genero').forEach(b=>b.classList.remove('activo'));
+  let id = 'gen-'+g; if(document.getElementById(id)) document.getElementById(id).classList.add('activo');
+  document.getElementById('textoDJ').innerText='🤖 DJ en modo: '+g.toUpperCase()+' - Buscando música...';
+  if(djActivo){ hablar('Ahora DJ en modo '+g); djSiguiente(); }
 }
-
-function djSiguiente() {
-  if (generoActual !== 'todo') {
-    cargarBusquedaYouTube('musica ' + generoActual + ' exitos');
+function djSiguiente(){
+  // 1 de cada 3 veces jala música online gratis, las otras 2 de tu lista YouTube
+  let usarOnline = Math.random() < 0.33;
+  if(usarOnline && generoActual !== 'todo'){
+    buscarParaDJ(generoActual);
     return;
   }
-  modoBusqueda = false;
+  // Escoger canción al azar sin repetir
   let proximo;
-  do {
-    proximo = Math.floor(Math.random() * lista.length);
-  } while (yaSonaron.includes(proximo) && yaSonaron.length < lista.length);
-  if (yaSonaron.length >= lista.length) yaSonaron = [];
-  yaSonaron.push(proximo);
-  indice = proximo;
-  if (player) player.loadVideoById(lista[indice]);
+  do { proximo = Math.floor(Math.random()*lista.length); } while(yaSonaron.includes(proximo) && yaSonaron.length < lista.length);
+  if(yaSonaron.length >= lista.length) yaSonaron = [];
+  yaSonaron.push(proximo); indice = proximo;
+  if(player){ player.loadVideoById(lista[indice]); }
   actualizar();
-  let frases = [
-    '¡Esto está caliente! Ahora suena en Tropical Flow',
-    'Desde El Pino, Villalba, DJ Joe Antonio te pone esta',
-    'Exclusivo en Tropical Flow Radio TV, goza'
-  ];
-  let f = frases[Math.floor(Math.random() * frases.length)];
-  document.getElementById('textoDJ').innerText = '🤖 DJ: ' + f + ' - Pista ' + (indice + 1);
-  hablar(f);
+  let frases = ['¡Esto está caliente! Ahora suena en Tropical Flow', 'Desde El Pino, Villalba, para todo Puerto Rico, suena', 'DJ Tropical te pone esta, goza', 'Sigue la fiesta en Tropical Flow, ahora suena'];
+  let f = frases[Math.floor(Math.random()*frases.length)];
+  document.getElementById('textoDJ').innerText='🤖 DJ: '+f+' - Canción '+(indice+1);
+  hablar(f + ', canción número ' + (indice+1));
 }
 
-function iniciarVoz() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    document.getElementById('textoVoz').innerText = '❌ Tu navegador no soporta voz. Usa Chrome.';
-    return;
-  }
-  let rec = new SpeechRecognition();
-  rec.lang = 'es-PR';
-  let btn = document.getElementById('btnVoz');
-  btn.classList.add('escuchando');
-  document.getElementById('textoVoz').innerText = '🎤 Escuchando... di "Siguiente", "Pausa" o "Pon salsa"';
-  rec.start();
-
-  rec.onresult = function(e) {
-    btn.classList.remove('escuchando');
-    let cmd = e.results[0][0].transcript.toLowerCase();
-    document.getElementById('textoVoz').innerText = '🗣️ Dijiste: "' + cmd + '"';
-    if (cmd.includes('siguiente') || cmd.includes('cambia')) siguiente();
-    else if (cmd.includes('anterior') || cmd.includes('atras')) anterior();
-    else if (cmd.includes('pausa') || cmd.includes('para')) pausar();
-    else if (cmd.includes('play') || cmd.includes('dale')) darPlay();
-    else if (cmd.includes('pon ')) {
-      let buscar = cmd.split('pon ')[1];
-      if (buscar) cargarBusquedaYouTube(buscar);
+// === JALAR DE OTRAS PLATAFORMAS - iTunes + Jamendo (Gratis, sin llave) ===
+// iTunes API es gratis y no pide llave. Jamendo pide llave gratis, aquí usamos iTunes + búsqueda.
+async function buscarOnline(){
+  let q = document.getElementById('buscarInput').value.trim();
+  if(!q) q='salsa';
+  buscarEnPlataforma(q);
+}
+function buscarRapido(q){ document.getElementById('buscarInput').value=q; buscarEnPlataforma(q); }
+async function buscarParaDJ(genero){
+  buscarEnPlataforma(genero, true);
+}
+async function buscarEnPlataforma(q, esDJ=false){
+  let box = document.getElementById('resultadosOnline');
+  if(!esDJ) box.innerHTML='<p style="color:#ffcc00;">🔍 DJ buscando "'+q+'" online...</p>';
+  try{
+    // iTunes Search API - Gratis, sin llave, jala de Apple Music previews
+    let res = await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=8&country=US&lang=es_es');
+    let data = await res.json();
+    if(!data.results || data.results.length==0){ if(!esDJ) box.innerHTML='<p>No encontré nada, intenta otra palabra</p>'; else djSiguienteSinOnline(); return; }
+    if(esDJ){
+      // DJ escoge una al azar y la pone
+      let cancion = data.results[Math.floor(Math.random()*data.results.length)];
+      ponerOnline(cancion.previewUrl, cancion.trackName+' - '+cancion.artistName, cancion.artworkUrl100);
+      document.getElementById('textoDJ').innerText='🤖 DJ Online: '+cancion.trackName+' - '+cancion.artistName;
+      hablar('Desde online, te traigo '+cancion.trackName+' de '+cancion.artistName);
+      return;
     }
+    let html='';
+    data.results.forEach((c,i)=>{
+      html += '<div class="item-online" onclick="ponerOnlinePorIndice('+i+')"><img src="'+c.artworkUrl100+'"><div><b>'+c.trackName+'</b><small>'+c.artistName+' • '+c.collectionName+' • Preview Online</small></div><span style="font-size:24px;">▶️</span></div>';
+    });
+    // Guardamos resultados para click
+    window._resOnline = data.results;
+    box.innerHTML = html + '<p style="font-size:12px;color:#aaa;">Resultados de Apple / iTunes Online - Previews de 30 seg + tu lista YouTube completa</p>';
+    hablar('Encontré '+data.results.length+' canciones de '+q);
+  }catch(e){
+    if(!esDJ) box.innerHTML='<p>Sin internet ahora, DJ sigue con tu lista YouTube</p>';
+    if(esDJ) djSiguienteSinOnline();
+  }
+}
+function djSiguienteSinOnline(){
+  let proximo = Math.floor(Math.random()*lista.length); indice=proximo;
+  if(player) player.loadVideoById(lista[indice]); actualizar();
+}
+function ponerOnlinePorIndice(i){
+  let c = window._resOnline[i];
+  ponerOnline(c.previewUrl, c.trackName+' - '+c.artistName, c.artworkUrl100);
+}
+function ponerOnline(url, titulo, imagen){
+  let audio = document.getElementById('audioOnline');
+  audio.style.display='block'; audio.src=url; audio.play();
+  document.getElementById('ahoraOnline').innerText='🎵 Online Ahora: '+titulo;
+  document.getElementById('ahoraOnline').scrollIntoView({behavior:'smooth', block:'center'});
+  // Cuando termina el preview, DJ sigue solo
+  audio.onended = function(){ if(djActivo){ djSiguiente(); } };
+}
+
+// === VOZ ===
+function iniciarVoz(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ document.getElementById('textoVoz').innerText = '❌ Tu celular no soporta voz, usa los botones'; return; }
+  const rec = new SR(); rec.lang='es-PR'; rec.interimResults=false;
+  const btn = document.getElementById('btnVoz');
+  btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO... HABLA AHORA';
+  document.getElementById('textoVoz').innerText='🎤 Te escucho...';
+  rec.start();
+  rec.onresult = function(e){
+    let dicho = e.results[0][0].transcript.toLowerCase();
+    document.getElementById('textoVoz').innerText = 'Dijiste: "'+dicho+'"';
+    btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ';
+    if(dicho.includes('dj') && dicho.includes('salsa')){ cambiarGenero('salsa'); if(!djActivo) toggleDJ(); }
+    else if(dicho.includes('dj') && (dicho.includes('reggaeton') || dicho.includes('regueton'))){ cambiarGenero('reggaeton'); if(!djActivo) toggleDJ(); }
+    else if(dicho.includes('dj') && dicho.includes('cristiana')){ cambiarGenero('cristiana'); if(!djActivo) toggleDJ(); }
+    else if(dicho.includes('dj') || dicho.includes('auto')){ toggleDJ(); }
+    else if(dicho.includes('busca') || dicho.includes('buscar')){ let palabra = dicho.replace('busca','').replace('buscar','').trim(); document.getElementById('buscarInput').value=palabra; buscarEnPlataforma(palabra); }
+    else if(dicho.includes('siguiente') || dicho.includes('otra') || dicho.includes('proxima')){ if(djActivo) djSiguiente(); else siguiente(); }
+    else if(dicho.includes('anterior') || dicho.includes('antes')){ anterior(); }
+    else if(dicho.includes('pausa') || dicho.includes('para')){ pausar(); document.getElementById('audioOnline').pause(); hablar('Pausado'); }
+    else if(dicho.includes('saluda') || dicho.includes('hola')){ saludarDJ(); }
+    else if(dicho.includes('play') || dicho.includes('pon') || dicho.includes('suena')){ darPlay(); hablar('Poniendo la radio'); }
+    else if(dicho.includes('tv') || dicho.includes('tele')){ hablar('Vamos para la TV'); setTimeout(()=>{ window.location.href='tv.html'; },800); }
+    else { hablar('No te entendí, dime DJ, siguiente, busca salsa o pausa'); }
   };
-  rec.onerror = function() { btn.classList.remove('escuchando'); };
+  rec.onerror = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
+  rec.onend = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
 }
 </script>
+  </div>
+</div>
 </body>
 </html>
