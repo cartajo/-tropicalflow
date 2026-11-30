@@ -17,6 +17,10 @@
   .titulo-video{text-align:center;margin:14px 0 6px;font-size:20px;color:#ffcc00}
   .sub-video{text-align:center;color:#ccc;font-size:14px}
   .btn-play{display:block;margin:14px auto;background:#25D366;color:white;border:none;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer}
+  .btn-voz{display:block;margin:10px auto;background:#7b2ff7;color:white;border:2px solid white;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer;box-shadow:0 0 15px #7b2ff7}
+  .btn-voz.escuchando{background:#ff0000;animation:parpadeo 1s infinite}
+  @keyframes parpadeo{0%{opacity:1}50%{opacity:.6}100%{opacity:1}}
+  #textoVoz{text-align:center;color:#ffcc00;font-weight:bold;margin:8px 0;min-height:20px}
   .controles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
   .controles button{border:none;padding:11px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
   .btn-ant{background:white;color:#000}
@@ -56,11 +60,12 @@
    <div class="card">
   <h3>🧒 MUÑEQUITOS BIBLIA - TV</h3>
   <p>Escoge tu muñequito y dale PLAY</p>
-  <!-- AQUI ARRIBA VAN LOS MUÑEQUITOS - NO BORRAR -->
   <div class="video-box"><div id="player"></div></div>
   <h2 class="titulo-video" id="ahoraSuena">🌈 Arca de Noé - Muñequitos Biblia</h2>
   <p class="sub-video">Video <span id="numero">1</span> de <span id="total"></span> • Tropical Flow TV • </p>
   <button class="btn-play" onclick="darPlay()">▶️ DARLE PLAY A LA TV</button>
+  <button class="btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 HABLAR - COMANDO POR VOZ</button>
+  <p id="textoVoz">👆 Dale a HABLAR y di: "Siguiente", "Muñequitos", "Películas", "En vivo"</p>
   <div class="controles">
     <button class="btn-ant" onclick="anterior()">⏮️ ANTERIOR</button>
     <button class="btn-sig" onclick="siguiente()">SIGUIENTE ⏭️</button>
@@ -77,7 +82,6 @@
 
   <div class="lista-videos" id="listaVideos"></div>
   </div>
-  <!-- TV EN VIVO - GRATIS Y LEGAL -->
   <div class="card">
    <h3>🔴 TV EN VIVO - GRATIS</h3>
     <p>Canales públicos en vivo, 24 horas. Escoge uno:</p>
@@ -154,6 +158,7 @@ function actualizar(){
   dibujar();
 }
 function darPlay(){ if(player && player.playVideo){ player.playVideo(); } }
+function pausar(){ if(player && player.pauseVideo){ player.pauseVideo(); } }
 function verVideo(i){ indice = i; if(player){ player.loadVideoById(lista[indice].id); } actualizar(); window.scrollTo({top:0, behavior:'smooth'}); }
 function siguiente(){ if(!player) return; indice = (indice + 1) % lista.length; player.loadVideoById(lista[indice].id); actualizar(); }
 function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; player.loadVideoById(lista[indice].id); actualizar(); }
@@ -171,6 +176,36 @@ function cambiarVivo(id, nombre){
   document.getElementById('vivoPlayer').src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=0';
   document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre;
   document.getElementById('vivoPlayer').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+// --- COMANDOS POR VOZ - TV ---
+function hablar(texto){ if('speechSynthesis' in window){ let u = new SpeechSynthesisUtterance(texto); u.lang='es-PR'; u.rate=1.1; speechSynthesis.speak(u); } }
+function iniciarVoz(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ document.getElementById('textoVoz').innerText = '❌ Tu celular no soporta voz, usa los botones'; return; }
+  const rec = new SR(); rec.lang='es-PR'; rec.interimResults=false;
+  const btn = document.getElementById('btnVoz');
+  btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO... HABLA AHORA';
+  document.getElementById('textoVoz').innerText='🎤 Te escucho...';
+  rec.start();
+  rec.onresult = function(e){
+    let dicho = e.results[0][0].transcript.toLowerCase();
+    document.getElementById('textoVoz').innerText = 'Dijiste: "'+dicho+'"';
+    btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ';
+    if(dicho.includes('siguiente') || dicho.includes('otra') || dicho.includes('proxima')){ siguiente(); hablar('Siguiente video'); }
+    else if(dicho.includes('anterior') || dicho.includes('antes')){ anterior(); hablar('Video anterior'); }
+    else if(dicho.includes('pausa') || dicho.includes('para') || dicho.includes('deten')){ pausar(); hablar('Pausado'); }
+    else if(dicho.includes('play') || dicho.includes('pon') || dicho.includes('empieza') || dicho.includes('dale')){ darPlay(); hablar('Poniendo la TV'); }
+    else if(dicho.includes('muñequito') || dicho.includes('munequito') || dicho.includes('biblia') || dicho.includes('niño') || dicho.includes('noe')){ filtrar('munequitos'); hablar('Muñequitos Biblia'); }
+    else if(dicho.includes('pelicula') || dicho.includes('película')){ filtrar('peliculas'); hablar('Películas'); }
+    else if(dicho.includes('enseñanza') || dicho.includes('ensenanza')){ filtrar('ensenanzas'); hablar('Enseñanzas'); }
+    else if(dicho.includes('anuncio')){ filtrar('anuncios'); hablar('Anuncios'); }
+    else if(dicho.includes('vivo') || dicho.includes('noticia') || dicho.includes('vaticano')){ cambiarVivo('yZh3xsFqCt8','DW Latinoamérica - Noticias'); hablar('Poniendo TV en vivo'); }
+    else if(dicho.includes('radio') || dicho.includes('volver')){ hablar('Vamos para la radio'); setTimeout(()=>{ window.location.href='index.html'; },800); }
+    else { hablar('No te entendí, dime siguiente, muñequitos, películas o en vivo'); }
+  };
+  rec.onerror = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; document.getElementById('textoVoz').innerText='No te escuché, inténtalo otra vez'; };
+  rec.onend = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
 }
 </script>
 </body>
