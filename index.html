@@ -25,6 +25,10 @@
   footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
   .whatsapp{background:#25D366;color:white;padding:13px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-weight:bold;margin-top:12px}
   .btn-play{background:#25D366;color:white;border:none;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:12px 0;cursor:pointer}
+  .btn-voz{background:#7b2ff7;color:white;border:2px solid white;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer;box-shadow:0 0 15px #7b2ff7}
+  .btn-voz.escuchando{background:#ff0000;animation:parpadeo 1s infinite}
+  @keyframes parpadeo{0%{opacity:1}50%{opacity:.6}100%{opacity:1}}
+  #textoVoz{font-size:14px;color:#ffcc00;min-height:20px;margin-top:8px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -51,11 +55,13 @@
 <div class="section" id="musica">
   <div class="card">
     <h3>🎧 AHORA SONANDO</h3>
-  
    <div id="player" style="width:100%; height:220px; border-radius:15px; overflow:hidden; background:#000;"></div>
 <h3 id="ahoraSuena" style="color:#fff; margin:10px 0; text-align:center;">🎵 Cargando Radio...</h3>
 <div style="text-align:center;">
 <button class="btn-play" onclick="darPlay()">▶️ DARLE PLAY A LA RADIO</button><br>
+<button class="btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 HABLAR - COMANDO POR VOZ</button>
+<p id="textoVoz">👆 Dale a HABLAR y di: "Siguiente", "Pausa", "Play", "Ir a TV"</p>
+<br>
 <button onclick="anterior()" style="background:#fff; color:#000; border:none; padding:10px 15px; border-radius:20px; font-weight:bold;">⏮️ ANTERIOR</button>
 <button onclick="siguiente()" style="background:#FFD700; color:#000; border:none; padding:10px 20px; border-radius:20px; font-weight:bold;">SIGUIENTE ⏭️</button>
 <p style="font-size:12px; color:#aaa;">Canción <span id="numero">1</span> de <span id="total"></span></p>
@@ -70,8 +76,34 @@ function onPlayerStateChange(event){ if(event.data == YT.PlayerState.ENDED){ sig
 function onPlayerError(event){ siguiente(); }
 function actualizar(){ document.getElementById('numero').innerText = indice + 1; document.getElementById('ahoraSuena').innerText = '🎵 Sonando ahora: Canción ' + (indice+1); }
 function darPlay(){ if(player && player.playVideo){ player.playVideo(); } }
+function pausar(){ if(player && player.pauseVideo){ player.pauseVideo(); } }
 function siguiente(){ if(!player) return; indice = (indice + 1) % lista.length; player.loadVideoById(lista[indice]); actualizar(); }
 function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; player.loadVideoById(lista[indice]); actualizar(); }
+
+// --- COMANDOS POR VOZ - RADIO ---
+function hablar(texto){ if('speechSynthesis' in window){ let u = new SpeechSynthesisUtterance(texto); u.lang='es-PR'; u.rate=1.1; speechSynthesis.speak(u); } }
+function iniciarVoz(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ document.getElementById('textoVoz').innerText = '❌ Tu celular no soporta voz, usa los botones'; return; }
+  const rec = new SR(); rec.lang='es-PR'; rec.interimResults=false;
+  const btn = document.getElementById('btnVoz');
+  btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO... HABLA AHORA';
+  document.getElementById('textoVoz').innerText='🎤 Te escucho...';
+  rec.start();
+  rec.onresult = function(e){
+    let dicho = e.results[0][0].transcript.toLowerCase();
+    document.getElementById('textoVoz').innerText = 'Dijiste: "'+dicho+'"';
+    btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ';
+    if(dicho.includes('siguiente') || dicho.includes('otra') || dicho.includes('proxima') || dicho.includes('próxima')){ siguiente(); hablar('Siguiente canción'); }
+    else if(dicho.includes('anterior') || dicho.includes('antes') || dicho.includes('atras')){ anterior(); hablar('Canción anterior'); }
+    else if(dicho.includes('pausa') || dicho.includes('para') || dicho.includes('deten') || dicho.includes('silencio')){ pausar(); hablar('Pausado'); }
+    else if(dicho.includes('play') || dicho.includes('pon') || dicho.includes('suena') || dicho.includes('musica') || dicho.includes('música') || dicho.includes('empieza')){ darPlay(); hablar('Poniendo la radio'); }
+    else if(dicho.includes('tv') || dicho.includes('tele') || dicho.includes('muñequito') || dicho.includes('biblia')){ hablar('Vamos para la TV'); setTimeout(()=>{ window.location.href='tv.html'; },800); }
+    else { hablar('No te entendí, dime siguiente, anterior, play o pausa'); }
+  };
+  rec.onerror = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; document.getElementById('textoVoz').innerText='No te escuché, inténtalo otra vez'; };
+  rec.onend = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
+}
 </script>
   </div>
 </div>
@@ -89,7 +121,6 @@ function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % 
 
 <footer>
   © 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br>
-                                                           
 </footer>
 
 </body>
