@@ -46,41 +46,6 @@ footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
 .reloj{position:fixed;top:8px;right:8px;background:#000;border:2px solid #00d2c6;border-radius:12px;padding:6px 10px;text-align:center;z-index:999;box-shadow:0 0 12px #00d2c6}
 .reloj .hora{font-size:16px;font-weight:bold;color:#00d2c6;line-height:1}
 .reloj .fecha{font-size:9px;color:#fff}
-
-
-/* =========================================
-   TROPICAL FLOW RADIO - MEJORA RESPONSIVE
-   Ajustes visuales solamente; conserva funciones
-========================================= */
-html{width:100%;overflow-x:hidden;scroll-behavior:smooth}
-body{width:100%;min-width:320px;overflow-x:hidden;line-height:1.5}
-header{padding:clamp(16px,3vw,30px) 14px!important}
-header h1{font-size:clamp(21px,4vw,36px)!important;line-height:1.2;overflow-wrap:anywhere}
-header p{font-size:clamp(12px,1.8vw,16px)}
-nav{gap:clamp(12px,2.5vw,28px);padding:14px 10px}
-nav a{font-size:clamp(13px,1.5vw,16px);padding:7px 4px}
-.hero{padding:clamp(25px,5vw,48px) 14px}
-.hero h2{font-size:clamp(23px,4vw,38px);line-height:1.2}
-.section{width:100%;max-width:1100px;padding:clamp(12px,2.5vw,28px)}
-.card{padding:clamp(14px,2.5vw,26px);border-radius:18px;width:100%}
-.card h3{font-size:clamp(18px,2.5vw,25px);line-height:1.3}
-.card p{font-size:clamp(14px,1.6vw,17px)}
-button,.btn,.btn-tv,.whatsapp{min-height:44px;max-width:100%;font-size:clamp(14px,1.5vw,17px);touch-action:manipulation}
-.btn-play,.btn-voz,.btn-saludo,.btn-dj{padding:13px clamp(16px,3vw,30px);border-radius:28px;font-size:clamp(15px,1.8vw,19px)}
-.btn-genero{padding:11px 17px;font-size:clamp(13px,1.5vw,16px)}
-.buscador{width:100%;align-items:stretch}
-.buscador input{width:min(100%,500px);min-width:0;min-height:46px;font-size:16px}
-.buscador button{min-height:46px}
-.input-mio,textarea{max-width:100%;min-height:46px;font-size:16px}
-#player{width:100%!important;max-width:100%}
-#player iframe{width:100%!important;max-width:100%}
-.item-online{min-width:0;overflow-wrap:anywhere}
-.item-online img{flex-shrink:0}
-.reloj{max-width:145px}
-footer{line-height:1.7;padding:22px 14px;overflow-wrap:anywhere}
-@media(max-width:768px){.section{padding:12px}.card{margin-bottom:14px}.hero{padding:28px 12px}.btn,.btn2,.btn-tv,.whatsapp{margin-left:0;margin-right:0}.reloj{top:6px;right:6px;padding:5px 8px}}
-@media(max-width:480px){header{padding-top:48px!important}header h1{font-size:clamp(20px,6vw,27px)!important}nav{gap:7px 14px}nav a{font-size:13px}.section{padding:9px}.card{padding:13px 10px;border-radius:14px}.hero h2{font-size:24px}.btn-play,.btn-voz,.btn-saludo,.btn-dj{width:100%;max-width:100%;padding:13px 10px;font-size:15px}.btn-genero{margin:3px;padding:10px 12px;font-size:13px}.buscador{flex-direction:column}.buscador input,.buscador button{width:100%}.item-online{gap:8px;padding:8px}.item-online b{font-size:13px}.reloj .hora{font-size:14px}.reloj .fecha{font-size:8px}}
-
 </style>
 </head>
 <body>
@@ -146,7 +111,7 @@ footer{line-height:1.7;padding:22px 14px;overflow-wrap:anywhere}
   </div>
 
   <div class="card" style="border-color:#0050ff;">
-   <h3 style="color:#00d2ff;">🔍 BUSCAR MÚSICA - COMPLETA</h3>
+    <h3 style="color:#00d2ff;">🔍 BUSCAR MÚSICA - COMPLETA</h3>
     <p>Preview = 30 seg. Para la completa, dale al botón ROJO de YouTube.</p>
     <div class="buscador"><input id="buscarInput" placeholder="Ej: Elvis Crespo..."><button onclick="buscarOnline()">🔍 BUSCAR</button></div>
     <div style="margin-top:10px;">
@@ -293,3 +258,4 @@ dibujarMP3();
 </script>
 </body>
 </html>
+
