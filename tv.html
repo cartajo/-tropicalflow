@@ -67,48 +67,6 @@
   .reloj{position:fixed;top:8px;right:8px;background:#000;border:2px solid #00d2c6;border-radius:12px;padding:6px 10px;text-align:center;z-index:999;box-shadow:0 0 12px #00d2c6}
   .reloj .hora{font-size:16px;font-weight:bold;color:#00d2c6;line-height:1}
   .reloj .fecha{font-size:9px;color:#fff}
-
-
-/* =========================================
-   TROPICAL FLOW TV - MEJORA RESPONSIVE
-   Ajustes visuales solamente; conserva funciones
-========================================= */
-html{width:100%;overflow-x:hidden;scroll-behavior:smooth}
-body{width:100%;min-width:320px;overflow-x:hidden}
-header{width:100%}
-header h1{font-size:clamp(23px,4.5vw,42px)!important;line-height:1.2!important;overflow-wrap:anywhere}
-header p{letter-spacing:clamp(1px,.5vw,4px)!important;line-height:1.5}
-.section{width:100%;max-width:1150px;padding:clamp(12px,2.5vw,28px)}
-.card{width:100%;padding:clamp(14px,2.5vw,25px);border-radius:18px}
-.card h3{font-size:clamp(18px,2.5vw,25px);line-height:1.3}
-.card p{font-size:clamp(14px,1.6vw,17px)}
-.video-box{width:100%;max-width:1000px;margin:12px auto;aspect-ratio:16/9}
-#player{width:100%!important;height:auto!important;aspect-ratio:16/9;min-height:0}
-#player iframe{width:100%!important;height:100%!important}
-.titulo-video{font-size:clamp(18px,2.5vw,27px);line-height:1.3}
-.sub-video{font-size:clamp(12px,1.5vw,16px)}
-button,.btn,.whatsapp,.plan button{min-height:44px;max-width:100%;touch-action:manipulation}
-.btn-play,.btn-voz,.btn-saludo,.btn-dj{padding:13px clamp(16px,3vw,30px);font-size:clamp(15px,1.8vw,19px);border-radius:28px}
-.controles{gap:10px;flex-wrap:wrap}
-.controles button{padding:12px 18px;font-size:clamp(13px,1.5vw,16px)}
-.categorias{gap:8px}
-.categorias button,.btn-genero{padding:11px 15px;font-size:clamp(13px,1.5vw,16px)}
-.recomendados{grid-template-columns:repeat(2,minmax(0,1fr))}
-.planes{grid-template-columns:repeat(3,minmax(0,1fr))}
-.plan{min-width:0}
-.plan .precio{font-size:clamp(23px,3vw,34px)}
-.buscador{width:100%;align-items:stretch}
-.buscador input{width:min(100%,500px);min-width:0;min-height:46px;font-size:16px}
-.input-anuncio,.input-mio,textarea{width:100%;max-width:100%;min-height:46px;font-size:16px}
-.auspiciador{flex-wrap:wrap}
-.item-video,.item-online{min-width:0;overflow-wrap:anywhere}
-.item-online img{flex-shrink:0}
-.reloj{max-width:145px}
-footer{line-height:1.7;padding:22px 14px;overflow-wrap:anywhere}
-@media(max-width:768px){.section{padding:12px}.card{padding:14px}.planes{grid-template-columns:repeat(2,minmax(0,1fr))}.recomendados{grid-template-columns:repeat(2,minmax(0,1fr))}.plan.destacado{transform:none}header>div{gap:10px!important}}
-@media(max-width:480px){.section{padding:9px}.card{padding:12px 10px;border-radius:14px}header h1{font-size:25px!important}header p{font-size:12px!important;letter-spacing:1px!important}.video-box{border-width:2px;border-radius:12px}.btn-play,.btn-voz,.btn-saludo,.btn-dj{width:100%;padding:13px 9px;font-size:15px}.controles button{flex:1 1 130px}.categorias button,.btn-genero{padding:10px 11px;font-size:12px}.recomendados,.planes{grid-template-columns:1fr}.buscador{flex-direction:column}.buscador input,.buscador button{width:100%}.auspiciador{gap:9px;padding:10px}.plan .precio{font-size:29px}.reloj .hora{font-size:14px}.reloj .fecha{font-size:8px}}
-@media(min-width:1200px){.section{max-width:1250px}.card{padding:26px}.video-box{max-width:1050px}.btn-play,.btn-voz,.btn-saludo,.btn-dj{font-size:19px}}
-
 </style>
 </head>
 <body>
@@ -270,7 +228,7 @@ footer{line-height:1.7;padding:22px 14px;overflow-wrap:anywhere}
         </ul>
         <button style="background:#00d2c6;color:#000;" onclick="elegirPlan('ESTRELLA $30 - 30 días')">QUIERO ESTE $30</button>
       </div>
-        </div>
+    </div>
     <div style="background:#111;border:2px dashed #ffcc00;border-radius:15px;padding:16px;margin-top:16px;">
       <h3 style="color:#ffcc00;">📝 LLENA ESTO Y TE ESCRIBIMOS</h3>
       <input class="input-anuncio" id="negocioNombre" placeholder="🏪 Nombre de tu negocio - Ej: Colmado El Pino">
