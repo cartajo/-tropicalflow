@@ -18,6 +18,7 @@
   .sub-video{text-align:center;color:#ccc;font-size:14px}
   .btn-play{display:block;margin:14px auto;background:#25D366;color:white;border:none;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer}
   .btn-voz{display:block;margin:10px auto;background:#7b2ff7;color:white;border:2px solid white;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer;box-shadow:0 0 15px #7b2ff7}
+  .btn-saludo{display:block;margin:10px auto;background:#ffcc00;color:#000;border:none;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer}
   .btn-voz.escuchando{background:#ff0000;animation:parpadeo 1s infinite}
   @keyframes parpadeo{0%{opacity:1}50%{opacity:.6}100%{opacity:1}}
   #textoVoz{text-align:center;color:#ffcc00;font-weight:bold;margin:8px 0;min-height:20px}
@@ -49,13 +50,11 @@
 </style>
 </head>
 <body>
-
 <header>
   <h1>🌸📺 TROPICAL FLOW TV 📺🌸</h1>
   <p>DESDE, VILLALBA - PARA TODO PUERTO RICO 🇵🇷 Y EL MUNDO</p>
   <a class="btn-radio" href="index.html">💖 VOLVER A RADIO</a>
 </header>
-
 <div class="section">
    <div class="card">
   <h3>🧒 MUÑEQUITOS BIBLIA - TV</h3>
@@ -64,13 +63,13 @@
   <h2 class="titulo-video" id="ahoraSuena">🌈 Arca de Noé - Muñequitos Biblia</h2>
   <p class="sub-video">Video <span id="numero">1</span> de <span id="total"></span> • Tropical Flow TV • </p>
   <button class="btn-play" onclick="darPlay()">▶️ DARLE PLAY A LA TV</button>
+  <button class="btn-saludo" onclick="saludarNenes()">👋 SALUDAR A LOS NENES</button>
   <button class="btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 HABLAR - COMANDO POR VOZ</button>
-  <p id="textoVoz">👆 Dale a HABLAR y di: "Siguiente", "Muñequitos", "Películas", "En vivo"</p>
+  <p id="textoVoz">👆 Dale a HABLAR y di: "Siguiente", "Muñequitos", "Películas", "En vivo", "Saluda"</p>
   <div class="controles">
     <button class="btn-ant" onclick="anterior()">⏮️ ANTERIOR</button>
     <button class="btn-sig" onclick="siguiente()">SIGUIENTE ⏭️</button>
   </div>
-
   <div class="categorias">
     <button id="cat-todos" class="activo" onclick="filtrar('todos')">✨ TODOS</button>
     <button id="cat-munequitos" onclick="filtrar('munequitos')">🧒 Muñequitos Biblia</button>
@@ -79,7 +78,6 @@
     <button id="cat-programas" onclick="filtrar('programas')">📺 Programas</button>
     <button id="cat-anuncios" onclick="filtrar('anuncios')">📢 Anuncios</button>
   </div>
-
   <div class="lista-videos" id="listaVideos"></div>
   </div>
   <div class="card">
@@ -96,7 +94,6 @@
     </div>
     <p id="vivoTitulo" style="margin-top:10px; color:#ffcc00; font-weight:bold;">🔴 AHORA: DW Latinoamérica - Noticias</p>
   </div>
-
   <div class="card">
     <h3>⭐ RECOMENDADOS PARA TI</h3>
     <p>Escoge lo que quieres ver</p>
@@ -109,7 +106,6 @@
       <div class="rec" onclick="cambiarVivo('yZh3xsFqCt8','DW Latinoamérica')"><span>📰</span><b>TV EN VIVO - NOTICIAS</b><small>DW Latino</small></div>
     </div>
   </div>
-
   <div class="card">
     <h3>🙏 PARA LA FAMILIA</h3>
     <p>Historias de la Biblia para los niños de Puerto Rico y el Mundo.<br>Dale PLAY y deja que corra solito, va cambiando de muñequito en muñequito.</p>
@@ -118,9 +114,7 @@
     <br><a class="btn" href="index.html">📻 IR A LA RADIO</a>
   </div>
 </div>
-
 <footer>© 2026 Tropical Flow Radio TV - Desde, Villalba, PR<br>¡Señal Digital! </footer>
-
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const todosVideos = [
@@ -159,9 +153,9 @@ function actualizar(){
 }
 function darPlay(){ if(player && player.playVideo){ player.playVideo(); } }
 function pausar(){ if(player && player.pauseVideo){ player.pauseVideo(); } }
-function verVideo(i){ indice = i; if(player){ player.loadVideoById(lista[indice].id); } actualizar(); window.scrollTo({top:0, behavior:'smooth'}); }
-function siguiente(){ if(!player) return; indice = (indice + 1) % lista.length; player.loadVideoById(lista[indice].id); actualizar(); }
-function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; player.loadVideoById(lista[indice].id); actualizar(); }
+function verVideo(i){ indice = i; if(player){ player.loadVideoById(lista[indice].id); } actualizar(); hablar('Ahora viendo ' + lista[indice].titulo); window.scrollTo({top:0, behavior:'smooth'}); }
+function siguiente(){ if(!player) return; indice = (indice + 1) % lista.length; player.loadVideoById(lista[indice].id); actualizar(); hablar('Siguiente video, ' + lista[indice].titulo); }
+function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; player.loadVideoById(lista[indice].id); actualizar(); hablar('Video anterior'); }
 function filtrar(cat){
   document.querySelectorAll('.categorias button').forEach(b=>b.classList.remove('activo'));
   if(cat=='todos'){ document.getElementById('cat-todos').classList.add('activo'); lista = todosVideos; }
@@ -177,9 +171,8 @@ function cambiarVivo(id, nombre){
   document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre;
   document.getElementById('vivoPlayer').scrollIntoView({behavior:'smooth', block:'center'});
 }
-
-// --- COMANDOS POR VOZ - TV ---
-function hablar(texto){ if('speechSynthesis' in window){ let u = new SpeechSynthesisUtterance(texto); u.lang='es-PR'; u.rate=1.1; speechSynthesis.speak(u); } }
+function hablar(texto){ if('speechSynthesis' in window){ speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(texto); u.lang='es-PR'; u.rate=1.05; speechSynthesis.speak(u); } }
+function saludarNenes(){ hablar('Hola niños, bienvenidos a Tropical Flow TV. Bienvenidos a Muñequitos Biblia, desde El Pino, Villalba, para todo Puerto Rico y el mundo. Siéntense, que ya empiezan los muñequitos.'); document.getElementById('textoVoz').innerText='🎤 DJ Tropical saludando a los nenes...'; }
 function iniciarVoz(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){ document.getElementById('textoVoz').innerText = '❌ Tu celular no soporta voz, usa los botones'; return; }
@@ -192,9 +185,10 @@ function iniciarVoz(){
     let dicho = e.results[0][0].transcript.toLowerCase();
     document.getElementById('textoVoz').innerText = 'Dijiste: "'+dicho+'"';
     btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ';
-    if(dicho.includes('siguiente') || dicho.includes('otra') || dicho.includes('proxima')){ siguiente(); hablar('Siguiente video'); }
-    else if(dicho.includes('anterior') || dicho.includes('antes')){ anterior(); hablar('Video anterior'); }
+    if(dicho.includes('siguiente') || dicho.includes('otra') || dicho.includes('proxima')){ siguiente(); }
+    else if(dicho.includes('anterior') || dicho.includes('antes')){ anterior(); }
     else if(dicho.includes('pausa') || dicho.includes('para') || dicho.includes('deten')){ pausar(); hablar('Pausado'); }
+    else if(dicho.includes('saluda') || dicho.includes('hola')){ saludarNenes(); }
     else if(dicho.includes('play') || dicho.includes('pon') || dicho.includes('empieza') || dicho.includes('dale')){ darPlay(); hablar('Poniendo la TV'); }
     else if(dicho.includes('muñequito') || dicho.includes('munequito') || dicho.includes('biblia') || dicho.includes('niño') || dicho.includes('noe')){ filtrar('munequitos'); hablar('Muñequitos Biblia'); }
     else if(dicho.includes('pelicula') || dicho.includes('película')){ filtrar('peliculas'); hablar('Películas'); }
@@ -202,7 +196,7 @@ function iniciarVoz(){
     else if(dicho.includes('anuncio')){ filtrar('anuncios'); hablar('Anuncios'); }
     else if(dicho.includes('vivo') || dicho.includes('noticia') || dicho.includes('vaticano')){ cambiarVivo('yZh3xsFqCt8','DW Latinoamérica - Noticias'); hablar('Poniendo TV en vivo'); }
     else if(dicho.includes('radio') || dicho.includes('volver')){ hablar('Vamos para la radio'); setTimeout(()=>{ window.location.href='index.html'; },800); }
-    else { hablar('No te entendí, dime siguiente, muñequitos, películas o en vivo'); }
+    else { hablar('No te entendí, dime siguiente, muñequitos, películas, saluda o en vivo'); }
   };
   rec.onerror = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; document.getElementById('textoVoz').innerText='No te escuché, inténtalo otra vez'; };
   rec.onend = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
