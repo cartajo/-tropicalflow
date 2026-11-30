@@ -288,10 +288,10 @@
     if (!nuevo) return;
     pinOwner = nuevo;
     localStorage.setItem('pinOwnerJPE', nuevo);
-    alert('✅ PIN cambiado: ' + nuevo + ' - Sirve para Radio y TV.');
+    alert('✅ PIN cambiado: ' + nuevo);
   }
 
-  // Contador conectados y compartir
+  // Contador conectados
   let conectadosRadio = 87 + Math.floor(Math.random() * 25);
   function pintarConectados() {
     let el = document.getElementById('conectadosRadio');
@@ -306,13 +306,8 @@
   }, 8000);
 
   function compartirRadio() {
-    let texto = '🔥 ¡Escucha TROPICAL FLOW RADIO! Desde El Pino, Villalba 🇵🇷 ' + conectadosRadio + ' personas escuchando! ' + window.location.href;
-    if (navigator.share) {
-      navigator.share({ title: 'Tropical Flow Radio', text: texto, url: window.location.href });
-    } else {
-      navigator.clipboard.writeText(texto);
-      alert('¡Link copiado!');
-    }
+    let texto = '🔥 ¡Escucha TROPICAL FLOW RADIO! Desde El Pino, Villalba 🇵🇷 ' + window.location.href;
+    if (navigator.share) navigator.share({ title: 'Tropical Flow Radio', text: texto, url: window.location.href });
     window.open('https://wa.me' + encodeURIComponent(texto), '_blank');
   }
 
@@ -412,45 +407,73 @@
     });
     box.innerHTML = html;
   }
-
-  function tocarMiCancion(i) {
-    indice = i;
-    if (player) player.loadVideoById(lista[indice]);
-    actualizar();
-  }
-
-  // Reproductor YouTube y Controles
-  let indice = 0, player, djActivo = false, generoActual = 'todo';
+  // Reproductor Seguro con Sonido Garantizado
+  let indice = 0, player, apiLista = false, djActivo = false, generoActual = 'todo';
   actualizarTotalMis();
   actualizarVistaOwner();
 
-  function onYouTubeIframeAPIReady() {
-    player = new YT.Player('player', {
-      height: '100%', width: '100%', videoId: lista[indice],
-      playerVars: { 'autoplay': 0, 'controls': 1, 'rel': 0 },
-      events: {
-        'onReady': actualizar,
-        'onStateChange': (e) => { if (e.data === YT.PlayerState.ENDED) siguiente(); }
-      }
-    });
+  function cargarIframeDirecto(auto) {
+    const box = document.getElementById('player');
+    if (!box) return;
+    const ap = auto ? 1 : 0;
+    box.innerHTML = '<iframe width="100%" height="100%" src="https://youtube.com' + lista[indice] + '?autoplay=' + ap + '&controls=1&rel=0&playsinline=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    actualizar();
   }
+
+  function onYouTubeIframeAPIReady() {
+    try {
+      player = new YT.Player('player', {
+        height: '100%', width: '100%', videoId: lista[indice],
+        playerVars: { 'autoplay': 0, 'controls': 1, 'rel': 0, 'playsinline': 1 },
+        events: {
+          'onReady': () => { apiLista = true; actualizar(); },
+          'onStateChange': (e) => { if (e.data === YT.PlayerState.ENDED) siguiente(); },
+          'onError': () => siguiente()
+        }
+      });
+    } catch (e) { cargarIframeDirecto(false); }
+  }
+
+  // Respaldo automático si YouTube API tarda o se bloquea en móvil
+  setTimeout(() => { if (!apiLista) cargarIframeDirecto(false); }, 2500);
 
   function actualizar() {
     document.getElementById('numero').innerText = indice + 1;
-    let titulo = (player && player.getVideoData && player.getVideoData().title) ? player.getVideoData().title : ('Canción #' + (indice + 1));
+    let titulo = (apiLista && player && player.getVideoData && player.getVideoData().title) ? player.getVideoData().title : ('Canción #' + (indice + 1) + ' - Tropical Flow');
     document.getElementById('ahoraSuena').innerText = '🎵 ' + titulo;
   }
 
-  function darPlay() { if (player) { player.playVideo(); actualizar(); } }
-  function siguiente() {
-    indice = djActivo ? Math.floor(Math.random() * lista.length) : (indice + 1) % lista.length;
-    if (player) player.loadVideoById(lista[indice]);
+  function tocarMiCancion(i) {
+    indice = i;
+    if (apiLista && player && player.loadVideoById) {
+      player.unMute();
+      player.setVolume(100);
+      player.loadVideoById(lista[indice]);
+    } else {
+      cargarIframeDirecto(true);
+    }
     actualizar();
   }
+
+  function darPlay() {
+    if (apiLista && player && player.playVideo) {
+      player.unMute();
+      player.setVolume(100);
+      player.playVideo();
+    } else {
+      cargarIframeDirecto(true);
+    }
+    actualizar();
+  }
+
+  function siguiente() {
+    indice = djActivo ? Math.floor(Math.random() * lista.length) : (indice + 1) % lista.length;
+    tocarMiCancion(indice);
+  }
+
   function anterior() {
     indice = (indice - 1 + lista.length) % lista.length;
-    if (player) player.loadVideoById(lista[indice]);
-    actualizar();
+    tocarMiCancion(indice);
   }
 
   function hablar(texto) {
@@ -509,11 +532,11 @@
     btn.classList.add('escuchando');
     document.getElementById('textoVoz').innerText = '🎙️ Escuchando... di "Siguiente", "Pausa" o "Play"';
     rec.onresult = (e) => {
-      let cmd = e.results[0][0].transcript.toLowerCase();
+      let cmd = e.results.transcript.toLowerCase();
       document.getElementById('textoVoz').innerText = '🗣️ Dijiste: "' + cmd + '"';
       if (cmd.includes('siguiente')) siguiente();
       else if (cmd.includes('anterior')) anterior();
-      else if (cmd.includes('pausa') || cmd.includes('para')) { if (player) player.pauseVideo(); }
+      else if (cmd.includes('pausa') || cmd.includes('para')) { if (apiLista && player) player.pauseVideo(); }
       else if (cmd.includes('play') || cmd.includes('pon')) darPlay();
     };
     rec.onend = () => btn.classList.remove('escuchando');
