@@ -25,6 +25,7 @@ footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
 .whatsapp{background:#25D366;color:white;padding:13px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-weight:bold;margin-top:12px}
 .btn-play{background:#25D366;color:white;border:none;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer}
 .btn-voz{background:#7b2ff7;color:white;border:2px solid white;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer}
+.btn-voz.escuchando{background:#ff0000;animation:parpadeo 1s infinite}
 .btn-saludo{background:#ffcc00;color:#000;border:none;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer}
 .btn-dj{background:#ff00aa;color:white;border:2px solid white;padding:16px 28px;border-radius:30px;font-weight:bold;font-size:19px;margin:10px 0;cursor:pointer}
 .btn-dj.activo{background:#00ff88;color:#000}
@@ -42,14 +43,12 @@ footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
 .item-online small{color:#aaa;display:block;font-size:12px}
 .input-mio{width:100%;padding:12px;border-radius:12px;border:none;margin:6px 0;font-size:15px;text-align:center;color:#000}
 .pulso{width:12px;height:12px;background:#fff;border-radius:50%;display:inline-block;animation:parpadeo 1s infinite}
-/* RELOJ PEQUEÑO DIGITAL */
 .reloj{position:fixed;top:8px;right:8px;background:#000;border:2px solid #00d2c6;border-radius:12px;padding:6px 10px;text-align:center;z-index:999;box-shadow:0 0 12px #00d2c6}
 .reloj .hora{font-size:16px;font-weight:bold;color:#00d2c6;line-height:1}
 .reloj .fecha{font-size:9px;color:#fff}
 </style>
 </head>
 <body>
-<!-- RELOJ PEQUEÑO DIGITAL - HORA DE PUERTO RICO -->
 <div class="reloj"><div class="hora" id="relojHora">--:--:--</div><div class="fecha" id="relojFecha">EL PINO, VILLALBA</div></div>
 <header>
   <h1>🎵 TROPICAL FLOW RADIO TV 📻</h1>
@@ -125,7 +124,6 @@ footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
     <div id="resultadosOnline" style="margin-top:12px;"></div>
   </div>
 
-  <!-- MP3 LEGAL - SOLO TUS CANCIONES -->
   <div class="card" style="border-color:#ffcc00;">
     <h3 style="color:#ffcc00;">⬇️ BAJA MIS CANCIONES EN MP3 - LEGAL</h3>
     <p style="font-size:13px;">✅ Solo canciones <b>TUYAS</b> o con permiso. Las subes a Google Drive y la gente las baja aquí. <br>❌ No se puede bajar MP3 de artistas de YouTube, eso es de ellos.</p>
@@ -142,7 +140,6 @@ footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
 <footer>© 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br>🔒 Protegido por OWNER - JPE</footer>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-// RELOJ PEQUEÑO DIGITAL - HORA PUERTO RICO
 function actualizarReloj(){
   try{
     let ahora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Puerto_Rico'}));
@@ -155,7 +152,6 @@ function actualizarReloj(){
   }catch(e){}
 }
 setInterval(actualizarReloj,1000); actualizarReloj();
-// OWNER
 let esOwner = localStorage.getItem('ownerJPE') === 'si';
 let pinOwner = localStorage.getItem('pinOwnerJPE') || '1234';
 function actualizarVistaOwner(){
@@ -179,12 +175,10 @@ function modoOwner(){
 }
 function cerrarOwner(){ esOwner=false; localStorage.setItem('ownerJPE','no'); alert('🔒 Modo OWNER cerrado.'); actualizarVistaOwner(); }
 function cambiarPIN(){ if(!esOwner) return; let nuevo=prompt('Escribe tu PIN nuevo:'); if(!nuevo) return; pinOwner=nuevo; localStorage.setItem('pinOwnerJPE',nuevo); alert('✅ PIN cambiado: '+nuevo+' - Sirve para Radio y TV.'); }
-// CONECTADOS
 let conectadosRadio = 87 + Math.floor(Math.random()*25);
 function pintarConectados(){ let el=document.getElementById('conectadosRadio'); if(el) el.innerText=conectadosRadio; }
 pintarConectados(); setInterval(()=>{ conectadosRadio+=Math.floor(Math.random()*11)-5; if(conectadosRadio<45) conectadosRadio=45; if(conectadosRadio>250) conectadosRadio=250; pintarConectados(); },8000);
 function compartirRadio(){ let texto='🔥 ¡Escucha TROPICAL FLOW RADIO! Desde El Pino, Villalba 🇵🇷 '+conectadosRadio+' personas escuchando! '+window.location.href; if(navigator.share){ navigator.share({title:'Tropical Flow Radio',text:texto,url:window.location.href}); } else { navigator.clipboard.writeText(texto); alert('¡Link copiado!'); } window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank'); }
-// TU LISTA ORIGINAL
 const listaBase = ["GQ2ZLGRsRk4","RBE8A9rAj8Y","XYe0ZHVvVig","h86xW_G-j4s","5pKPlIlQa_8","wgqGHqhEZ8M","auTHP2prrxw","CL7m60BISiw","4jdbpZVzlf4","X_Df1rsXBjE","RWp76Pj0RUo","M9wQdkQicbk","FCu8-sim5F4","O6xVXaBcOac","jTqKxMTtVEI","4tXLT0hN8n8","n8RMGnc8v_o","XSAM8sUBAX4","tyqiwlOuKDA","tpi8zLE3Kqw","KZsmeh2122c","7IZF99TldP4","8bK5FzYBOX0","RcRjOpvks_w","fe474JBP5bo","hAwpckV1zJA","GfSmKZKUQgI","VQy8mWQ44IE","LYgUyNxcClc","Feo_d-SfjV4","9s5L2N86BhI","obW4BaZucn4","-rKiKWl5nrI","CzXfeG1wp7k","-YIJLs19HJA","hpom3ZHzfsc","OMEUGE3YBig","Lqt8KchvPWs","auhWaaNIB5Q","hEgqP_4DUKQ","IF6B0L5G45U","H5ZrvB6FEyc","aH-4J_Q0lZk","w5L_iNnWgUo","d6brc8barHQ","4HF0QkBYRRc","r9lBTeBqgUc","BrmcXdYuycU","vwdopSnsMLs","lb3lY9c2LPk","-XOt6cizYdo","4vkhB6MiJ-k","BziR7lSh1Pw","4cTZpoRd54k","Q1u_kOWlgs4","Ob9I449fZn4","21Pk_j4buY4","t_LrxMpLxis","MTuM7D2p3Cg","jF2XJxAp_v8","kf6RLeOs5ow","6wbwxXcJkGc","i-HD5_2WDYU","2ioucs6HOUU","IQ3wXbkJJZA","x1dbS39QrlI","cJ5gu-mlyv4","olJRGdZKv8Q","vrfFNZZXFsE","3oh5z387ozY","OTSVayj-9Os","FbRSDpKEyac","tCl5mJkta04","Ya9r0wGichw","pt92h8rvZxU","s-mDRPkEZBk","pvAthjIlnuc","aNOiqSYOe9E","DeDPrhD_BLw","6654k9MfoBA","mTSm_5sOFvQ","WjR7mf0S6wQ","KB0Egwr3BkY","jeUo8mLQbGg","c1EwHvbPv0o","JqfDYSLP1Co","7gS7-_9PBxM","yVBHbPsHIjk","OrRPR0AdPV4","Tf2o36-T2XY","AEj6xbGy64c","idpPD42Nh7I","Q1EyMFTPZrs","8GZfyUKXugQ","hW2mAMEx8mo","2ZXs_FrB7co","D5y4xpKdux4","1Z_lmKtf6RY","J1Dz86UCL_M","c5NA5EBpOw4","40XaVZBfXmc","9CZ9cYu-yCk","c1j1QbnEvFA","nddBuDbhlkQ","W4Gbz8DhDKs","yHHX8bsht1w","tYYa-djM5j8","l8wTJMbCsQ8","OixrDR8sVhc","FVYjdghFIfo","VBdLpH8R3Y8","2r7CnIp9oLI","-vj-a-e0Rf4","34eiZ9Hd-fA","pjrhSRCIZDk","mKjKgaOWQn8","YHQJkK9NpE0","nGsT-sqaQNg","o40JNCThI8M","rWhjBlsXhVw","mrXKNFXHEqo","7tE_xKxat9c","u9b83ujltH8","TZMCYoWntqY","U1drf9cCHHk","qVzECaje5CE","Bsmz-VxXpyY","FG1Va_rL6W0","PCDYOTWQ9uc","doD3StRKwKA","iLuKRoUi4Lc","PKolClrUVSQ","xH_qmGwHIhY","OPmAxqBfR3E","BnhZkrNclVw","SFmXwGf1kYU","DAbkUKBLvak","UK4aj9gV66s","ILWO9Hyo_yo","_bFrGBuzxew","phWbH7OCcHk","fnGZn3tkjYA","Er52V4C62wU","NBOlGhmv4lw","kRZjFGGCR24","beYTZkJMifw","88WnXr9X4yM","bbcs8Jv_k6w","w3ybiJjm0wo","CXlqcerd2Ew","meyVBz_Pl5Q","rZ-8_R2L19o","cv5uXAxaWDc","0iGJpS2Cq8Q","LYN2UfUwKnE","A3-XQXcxM0w","Qvxrrwj64hU","j1IrGdubgbQ","nN36VD0KJWM","l3bLYUyXodg","3nBOTAh6IZk","dnDAXZanv2U","LSNOmJcDotk","WZ8aVVeObY4","zI7B_VzfvAg","_B-pvX_aCvs","iJODIeE7YDI","qXYh87QuIJA","dj2HB8Og7pc","_uaVW3Hb5-A","az_NAGXp62U","iLwcDQF3Lnw","FwLrBJsI2dA","TgB4Q1Ksngw","ImjU6A3-iuw","hBcgEwQlYq8","G45a_RfjF6U","ZvXQYzJotrc","PjASVaS1t-c","hjiUmXelGec","AMZib_rbtKY","sFBVPMbAKYE","ECqNj6oRkJA","EsPLJiiewLU","AHBbhiXeLlg","HKImVnl-gVE","PL9Tjx_4qMg","pABUiQHNilQ","RHcCi4oCSII","3bRgXZWBZso","cDNLpf_hBL4","Wf97aNEgkek","XLFzxttqW3I","aWBrILDNR60","-AASFkfoZ4U","7GUWKS_FGWg","qUqPWYGZuFg","61BiEq0JmB0","Yy63WTN6dUc","RIsCkK42TrA","P9R21ADoSNE","9qvV4MC4nKU","F3ttnmlARac","zseh7JgR8Ag"];
 let lista = [...listaBase];
 try{ let extras=JSON.parse(localStorage.getItem('misCancionesExtraJPE')||'[]'); extras.forEach(id=>{ if(id && !lista.includes(id)) lista.push(id); }); let borradas=JSON.parse(localStorage.getItem('misCancionesBorradasJPE')||'[]'); lista=lista.filter(id=>!borradas.includes(id)); }catch(e){}
@@ -224,8 +218,38 @@ function abrirYouTubeBusqueda(){ let q=window._ultimaBusqueda||document.getEleme
 function djSiguienteSinOnline(){ let p=Math.floor(Math.random()*lista.length); indice=p; if(player) player.loadVideoById(lista[indice]); actualizar(); }
 function ponerOnlinePorIndice(i){ let c=window._resOnline[i]; ponerOnline(c.previewUrl,c.trackName+' - '+c.artistName); }
 function ponerOnline(url,titulo){ let a=document.getElementById('audioOnline'); a.style.display='block'; a.src=url; a.play(); document.getElementById('ahoraOnline').innerHTML='🎵 Online: '+titulo+' <br><button onclick="abrirYouTubeCancion(\''+titulo.replace(/'/g,"")+'\')" style="background:#ff0000;color:white;border:none;padding:8px 14px;border-radius:15px;font-weight:bold;cursor:pointer;margin-top:6px;">🔴 COMPLETA EN YOUTUBE</button>'; a.onended=function(){ if(djActivo) djSiguiente(); }; }
-function iniciarVoz(){ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ document.getElementById('textoVoz').innerText='❌ Tu celular no soporta voz'; return; } const rec=new SR(); rec.lang='es-ES'; const btn=document.getElementById('btnVoz'); btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO...'; rec.start(); rec.onresult=function(e){ let dicho=e.results[0][0].transcript.toLowerCase(); document.getElementById('textoVoz').innerText='Dijiste: "'+dicho+'"'; btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; if(dicho.includes('dj')) toggleDJ(); else if(dicho.includes('busca')){ let p=dicho.replace('busca','').replace('buscar','').trim(); document.getElementById('buscarInput').value=p; buscarEnPlataforma(p); } else if(dicho.includes('siguiente')||dicho.includes('otra')){ if(djActivo) djSiguiente(); else siguiente(); } else if(dicho.includes('anterior')) anterior(); else if(dicho.includes('pausa')) pausar(); else if(dicho.includes('play')||dicho.includes('pon')) darPlay(); else if(dicho.includes('tv')) window.location.href='tv.html'; }; rec.onerror=function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; }; rec.onend=function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; }; }
-// MP3 LEGAL
+function iniciarVoz(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ document.getElementById('textoVoz').innerText='❌ Este navegador NO soporta voz. Usa GOOGLE CHROME'; alert('JPE, usa GOOGLE CHROME para la voz'); return; }
+  const rec = new SR();
+  rec.lang='es-ES'; rec.interimResults=false; rec.continuous=false; rec.maxAlternatives=1;
+  const btn=document.getElementById('btnVoz');
+  btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO... HABLA FUERTE AHORA';
+  document.getElementById('textoVoz').innerText='🎤 Te escucho... di SIGUIENTE fuerte y cerca';
+  try{ rec.start(); }catch(e){}
+  rec.onresult=function(e){
+    let dicho=e.results[0][0].transcript.toLowerCase();
+    document.getElementById('textoVoz').innerText='Dijiste: "'+dicho+'"';
+    btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ';
+    if(dicho.includes('dj')) toggleDJ();
+    else if(dicho.includes('busca')||dicho.includes('buscar')){ let p=dicho.replace('busca','').replace('buscar','').trim(); document.getElementById('buscarInput').value=p; buscarEnPlataforma(p); }
+    else if(dicho.includes('siguiente')||dicho.includes('otra')||dicho.includes('proxima')){ if(djActivo) djSiguiente(); else siguiente(); }
+    else if(dicho.includes('anterior')||dicho.includes('antes')) anterior();
+    else if(dicho.includes('pausa')||dicho.includes('para')){ pausar(); hablar('Pausado'); }
+    else if(dicho.includes('saluda')||dicho.includes('hola')) saludarDJ();
+    else if(dicho.includes('play')||dicho.includes('pon')||dicho.includes('empieza')){ darPlay(); hablar('Poniendo la radio'); }
+    else if(dicho.includes('tv')){ hablar('Vamos para la TV'); setTimeout(()=>{ window.location.href='tv.html'; },800); }
+    else if(dicho.includes('radio')){ hablar('Ya estás en la radio'); }
+    else { hablar('No te entendí, dime DJ, siguiente, busca salsa, pausa o TV'); }
+  };
+  rec.onerror=function(e){
+    btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ';
+    if(e.error=='not-allowed') document.getElementById('textoVoz').innerText='❌ Mic BLOQUEADO. Dale al candado 🔒 > Micrófono > Permitir y refresca con F5';
+    else if(e.error=='no-speech') document.getElementById('textoVoz').innerText='❌ No te escuché. Habla más cerca y más fuerte';
+    else document.getElementById('textoVoz').innerText='❌ Error: '+e.error+' - Usa GOOGLE CHROME';
+  };
+  rec.onend=function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
+}
 let misMP3=[]; try{ misMP3=JSON.parse(localStorage.getItem('misMP3JPE')||'[]'); }catch(e){ misMP3=[]; }
 function agregarMP3(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let titulo=document.getElementById('mp3Titulo').value.trim(); let link=document.getElementById('mp3Link').value.trim(); if(!titulo||!link){ alert('Escribe nombre y link del MP3, JPE'); return; } misMP3.push({titulo:titulo,link:link}); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); document.getElementById('mp3Titulo').value=''; document.getElementById('mp3Link').value=''; alert('✅ MP3 guardado: '+titulo); dibujarMP3(); }
 function borrarMP3(i){ if(!esOwner) return; if(!confirm('¿Borrar este MP3?')) return; misMP3.splice(i,1); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); dibujarMP3(); }
