@@ -5,477 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tropical Flow TV - El Pino, Villalba</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#0f0f1a;color:white}
-  .section{padding:20px 15px;max-width:950px;margin:auto}
-  .video-box{background:#000;border:3px solid #00d2c6;border-radius:18px;overflow:hidden}
-  #player{width:100%;height:280px}
-  .titulo-video{text-align:center;margin:14px 0 6px;font-size:20px;color:#ffcc00}
-  .sub-video{text-align:center;color:#ccc;font-size:14px}
-  .btn-play{display:block;margin:14px auto;background:#25D366;color:white;border:none;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer}
-  .btn-voz{display:block;margin:10px auto;background:#7b2ff7;color:white;border:2px solid white;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer;box-shadow:0 0 15px #7b2ff7}
-  .btn-saludo{display:block;margin:10px auto;background:#ffcc00;color:#000;border:none;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer}
-  .btn-dj{display:block;margin:12px auto;background:#ff00aa;color:white;border:2px solid white;padding:16px 30px;border-radius:30px;font-weight:bold;font-size:19px;cursor:pointer;box-shadow:0 0 20px #ff00aa}
-  .btn-dj.activo{background:#00ff88;color:#000;box-shadow:0 0 20px #00ff88}
-  .btn-voz.escuchando{background:#ff0000;animation:parpadeo 1s infinite}
-  @keyframes parpadeo{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
-  #textoVoz{text-align:center;color:#ffcc00;font-weight:bold;margin:8px 0;min-height:20px}
-  #textoDJTV{text-align:center;color:#00ff88;font-weight:bold;margin:8px 0;min-height:20px}
-  .controles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-  .controles button{border:none;padding:11px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
-  .btn-ant{background:white;color:#000}
-  .btn-sig{background:#FFD700;color:#000}
-  .categorias{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0}
-  .categorias button{border:2px solid #ff5c8a;background:#1a1a2e;color:white;padding:11px 16px;border-radius:30px;font-weight:bold;cursor:pointer;font-size:14px}
-  .categorias button.activo{background:#ff5c8a;color:white}
-  .btn-genero{background:#222;color:white;border:2px solid #ffcc00;padding:10px 16px;border-radius:25px;font-weight:bold;cursor:pointer;margin:4px}
-  .btn-genero.activo{background:#ffcc00;color:#000}
-  .card{background:#1a1a2e;border:2px solid #00d2c6;border-radius:15px;padding:16px;margin-bottom:18px;text-align:center}
-  .card h3{color:#00d2c6;font-size:20px;margin-bottom:8px}
-  .card p{font-size:14px;line-height:1.6;color:#ddd}
-  .recomendados{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-  .rec{background:#222;border-radius:14px;padding:12px;text-align:center;cursor:pointer;border:1px solid #444}
-  .rec span{font-size:38px;display:block}
-  .rec b{display:block;margin-top:6px;color:#ffcc00;font-size:14px}
-  .rec small{color:#aaa;font-size:12px}
-  .lista-videos{margin-top:12px;text-align:left}
-  .item-video{display:flex;gap:10px;align-items:center;background:#222;border-radius:12px;padding:10px;margin-bottom:8px;cursor:pointer;border:1px solid #444}
-  .item-video.activo{background:#ff5c8a;border-color:white}
-  .item-video .emoji{font-size:28px}
-  .item-video b{font-size:14px}
-  .item-video small{display:block;color:#ccc;font-size:12px}
-  .buscador{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-  .buscador input{padding:12px;border-radius:25px;border:none;width:60%;font-size:15px;text-align:center}
-  .buscador button{background:#0050ff;color:white;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;cursor:pointer}
-  .item-online{background:#222;border-radius:12px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:center;text-align:left;cursor:pointer;border:1px solid #444}
-  .item-online img{width:60px;height:80px;border-radius:10px;object-fit:cover}
-  .item-online b{font-size:14px}
-  .item-online small{color:#aaa;display:block;font-size:12px}
-  .planes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
-  .plan{background:#222;border:2px solid #444;border-radius:15px;padding:16px;text-align:center}
-  .plan.destacado{border-color:#ffcc00;background:#2a2200;transform:scale(1.02)}
-  .plan .precio{font-size:32px;font-weight:bold;color:#00ff88;margin:8px 0}
-  .plan ul{list-style:none;text-align:left;font-size:13px;line-height:1.8;color:#ddd;margin:10px 0}
-  .plan button{width:100%;border:none;padding:12px;border-radius:25px;font-weight:bold;cursor:pointer;font-size:15px}
-  .input-anuncio{width:100%;padding:12px;border-radius:12px;border:none;margin:6px 0;font-size:15px;text-align:center}
-  .auspiciador{background:linear-gradient(135deg,#222,#333);border:2px solid #ffcc00;border-radius:15px;padding:14px;margin:8px 0;display:flex;gap:12px;align-items:center;text-align:left}
-  footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
-  .whatsapp{background:#25D366;color:white;padding:13px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-weight:bold;margin-top:12px}
-  .btn{display:inline-block;margin-top:14px;background:#ff0000;color:white;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:bold}
-  @media(max-width:600px){ .recomendados{grid-template-columns:1fr} #player{height:220px} .planes{grid-template-columns:1fr} }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:white}
+header{background:linear-gradient(90deg,#ff0000,#ffcc00,#0050ff);padding:18px 15px;text-align:center}
+header h1{font-size:30px;text-shadow:2px 2px 0 #000}
+.btn-tv{display:inline-block;margin-top:12px;background:#25D366;color:white;padding:11px 24px;border-radius:30px;text-decoration:none;font-weight:bold}
+.card{background:#1a1a1a;border:2px solid #ffcc00;border-radius:15px;padding:20px;margin:18px auto;max-width:900px;text-align:center}
+.card h3{color:#ffcc00;font-size:21px;margin-bottom:10px}
+.card p{font-size:15px;line-height:1.6}
+.btn-play{background:#25D366;color:white;border:none;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer}
+.btn-voz{background:#7b2ff7;color:white;border:2px solid white;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer}
+.input-mio{width:100%;padding:12px;border-radius:12px;border:none;margin:6px 0;font-size:15px;text-align:center;color:#000}
+.item-online{background:#222;border-radius:12px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:center;text-align:left;border:1px solid #444}
+.item-online img{width:90px;height:60px;border-radius:10px;object-fit:cover}
+.item-online b{font-size:14px}
+.item-online small{color:#aaa;display:block;font-size:12px}
+.pulso{width:12px;height:12px;background:#fff;border-radius:50%;display:inline-block;animation:parpadeo 1s infinite}
+@keyframes parpadeo{0%{opacity:1}50%{opacity:.6}100%{opacity:1}}
+footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
+.whatsapp{background:#25D366;color:white;padding:13px 24px;border-radius:30px;text-decoration:none;display:inline-block;font-weight:bold;margin-top:12px}
+.reloj{position:fixed;top:8px;right:8px;background:#000;border:2px solid #00d2c6;border-radius:12px;padding:6px 10px;text-align:center;z-index:999;box-shadow:0 0 12px #00d2c6}
+.reloj .hora{font-size:16px;font-weight:bold;color:#00d2c6;line-height:1}
+.reloj .fecha{font-size:9px;color:#fff}
 </style>
 </head>
 <body>
-
-<!-- ===== ENCABEZADO PROFESIONAL ===== -->
-<header style="background:linear-gradient(135deg,#0f0f1a 0%,#1a0033 50%,#001a33 100%);padding:0;overflow:hidden;border-bottom:4px solid #00d2c6;">
-  <div style="background:#00d2c6;color:#000;display:flex;justify-content:space-between;align-items:center;padding:6px 15px;font-size:12px;font-weight:bold;">
-    <span>🇵🇷 DESDE, VILLALBA • PUERTO RICO 🇵🇷</span>
-    <span>👨‍👩‍👧 PARA TODA LA FAMILIA</span>
+<div class="reloj"><div class="hora" id="relojHora">--:--:--</div><div class="fecha" id="relojFecha">EL PINO, VILLALBA</div></div>
+<header><h1>📺 TROPICAL FLOW TV 📺</h1><p>DESDE EL PINO, VILLALBA - PARA TODO PUERTO RICO 🇵🇷 Y EL MUNDO</p><a class="btn-tv" href="index.html">📻 IR A RADIO</a><div style="margin-top:10px;"><button id="btnOwner" onclick="modoOwner()" style="background:#000;color:#ffcc00;border:2px solid #ffcc00;padding:8px 18px;border-radius:20px;font-weight:bold;cursor:pointer;">🔒 SOY EL OWNER - JPE</button><p id="textoOwner" style="font-size:12px;color:#fff;margin-top:5px;">👀 Visitante: Solo puede ver</p></div></header>
+<div class="card" style="border-color:#ff0000;">
+  <h3>📺 TV EN VIVO</h3>
+  <div style="background:linear-gradient(135deg,#ff0000,#ff6600);border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 0 25px #ff0000;">
+    <div style="font-size:13px;font-weight:bold;"><span class="pulso"></span> 🔴 EN VIVO • EL PINO, VILLALBA</div>
+    <div style="font-size:42px;font-weight:bold;"><span id="conectadosTV">112</span> <span style="font-size:18px;">personas</span></div>
+    <div style="font-size:14px;font-weight:bold;">👀 VIENDO LA TV AHORA</div>
+    <button onclick="compartirTV()" style="background:white;color:#ff0000;border:none;padding:10px 20px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:10px;">📲 COMPARTIR TV</button>
   </div>
-  <div style="display:flex;align-items:center;justify-content:center;gap:15px;padding:20px 15px 10px;flex-wrap:wrap;text-align:center;">
-    <div style="background:linear-gradient(135deg,#ff5c8a,#00d2c6);width:70px;height:70px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 0 25px #00d2c6;border:3px solid white;flex-shrink:0;">📺</div>
-    <div>
-      <h1 style="font-size:34px;line-height:1;color:white;text-shadow:3px 3px 0 #ff5c8a, 0 0 20px #00d2c6;margin:0;">TROPICAL <span style="color:#00d2c6;">FLOW</span> <span style="color:#ffcc00;">TV</span></h1>
-      <p style="font-size:16px;letter-spacing:4px;color:#fff;font-weight:bold;margin:5px 0 0;">MUÑEQUITOS • PELÍCULAS • FAMILIA</p>
-      <p style="font-size:12px;color:#ffcc00;margin:4px 0 0;">DESDE , VILLALBA - PARA EL MUNDO</p>
-    </div>
-    <div style="background:#ff0000;color:white;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px;display:flex;align-items:center;gap:6px;box-shadow:0 0 15px #ff0000;">
-      <span style="width:10px;height:10px;background:white;border-radius:50%;display:inline-block;animation:parpadeo 1s infinite;"></span> EN VIVO
-    </div>
-  </div>
-  <div style="display:flex;justify-content:center;gap:10px;padding:0 15px 18px;flex-wrap:wrap;">
-    <a href="index.html" style="background:#ff0000;color:white;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold;font-size:14px;">📻 IR A RADIO</a>
-    <a href="https://wa.me/19393142657" style="background:#25D366;color:white;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold;font-size:14px;">💬 WHATSAPP</a>
-    <a href="#anuncios" style="background:#ffcc00;color:#000;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold;font-size:14px;">📢 ANUNCIA AQUÍ</a>
-  </div>
-</header>
-
-<div class="section">
-   <div class="card">
-  <h3>🧒 MUÑEQUITOS BIBLIA - TV</h3>
-  <p>Escoge tu muñequito y dale PLAY</p>
-  <div class="video-box"><div id="player"></div></div>
-  <h2 class="titulo-video" id="ahoraSuena">🌈 Arca de Noé - Muñequitos Biblia</h2>
-  <p class="sub-video">Video <span id="numero">1</span> de <span id="total"></span> • Tropical Flow TV • El Pino, Villalba</p>
-  <div style="background:#111;border:2px solid #00d2c6;border-radius:15px;padding:12px;margin:12px 0;display:flex;justify-content:center;gap:15px;align-items:center;flex-wrap:wrap;">
-    <span style="font-size:22px;">👀</span>
-    <div style="text-align:left;">
-      <div style="font-size:22px;font-weight:bold;color:#00d2c6;"><span id="conectadosTV">64</span> personas viendo TV</div>
-      <div style="font-size:12px;color:#aaa;">🌸 Muñequitos Biblia • En vivo ahora</div>
-    </div>
-    <div style="background:#ff0000;color:white;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:12px;">🔴 EN VIVO</div>
-  </div>
-  <button class="btn-play" onclick="darPlay()">▶️ DARLE PLAY A LA TV</button>
-  <button class="btn-saludo" onclick="saludarNenes()">👋 SALUDAR A LOS NENES</button>
-  <button class="btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 HABLAR - COMANDO POR VOZ</button>
-  <p id="textoVoz">👆 Dale a HABLAR y di: "Siguiente", "Muñequitos", "Películas", "DJ TV", "Busca Noé"</p>
-  <div class="controles">
-    <button class="btn-ant" onclick="anterior()">⏮️ ANTERIOR</button>
-    <button class="btn-sig" onclick="siguiente()">SIGUIENTE ⏭️</button>
-  </div>
-  <div class="categorias">
-    <button id="cat-todos" class="activo" onclick="filtrar('todos')">✨ TODOS</button>
-    <button id="cat-munequitos" onclick="filtrar('munequitos')">🧒 Muñequitos Biblia</button>
-    <button id="cat-ensenanzas" onclick="filtrar('ensenanzas')">📖 Enseñanzas</button>
-    <button id="cat-peliculas" onclick="filtrar('peliculas')">🎬 Películas</button>
-    <button id="cat-programas" onclick="filtrar('programas')">📺 Programas</button>
-    <button id="cat-anuncios" onclick="filtrar('anuncios')">📢 Anuncios</button>
-  </div>
-  <div class="lista-videos" id="listaVideos"></div>
-  </div>
-
-  <!-- ===== AUSPICIADORES QUE YA PAGARON - EJEMPLO ===== -->
-  <div class="card" style="border-color:#ffcc00;">
-    <h3 style="color:#ffcc00;">🏆 NUESTROS AUSPICIADORES - EL PINO, VILLALBA</h3>
-    <p>Gracias a ellos, esta TV es gratis para tu familia 🙏</p>
-    <div class="auspiciador">
-      <span style="font-size:40px;">🛒</span>
-      <div style="flex:1;"><b style="color:#ffcc00;">COLMADO EL PINO</b><br><small style="color:#ddd;">Todo fresco, al mejor precio. Carr. 149, El Pino, Villalba • Tel: 939-000-0000</small></div>
-      <a href="https://wa.me/19393142657?text=Quiero%20pedir%20en%20Colmado%20El%20Pino" style="background:#25D366;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:12px;">PEDIR</a>
-    </div>
-    <div class="auspiciador">
-      <span style="font-size:40px;">💈</span>
-      <div style="flex:1;"><b style="color:#ffcc00;">BARBERÍA FLOW - VILLALBA</b><br><small style="color:#ddd;">Recorte, barba y estilo. Los mejores de Villalba. ¡Ven y ponte ready!</small></div>
-      <a href="https://wa.me/19393142657?text=Quiero%20cita%20en%20Barbería%20Flow" style="background:#25D366;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:12px;">CITA</a>
-    </div>
-    <div style="background:#ffcc00;color:#000;border-radius:12px;padding:10px;font-weight:bold;font-size:13px;margin-top:8px;">👆 ¿Quieres que TU negocio salga aquí? Baja y escoge tu plan. ¡Desde $10!</div>
-  </div>
-
-  <!-- ===== ANUNCIOS PAGADOS ===== -->
-  <div class="card" id="anuncios" style="border-color:#ffcc00;background:linear-gradient(180deg,#1a1a2e,#2a2200);">
-    <h3 style="color:#ffcc00;font-size:24px;">📢 ANUNCIA TU NEGOCIO AQUÍ - ¡DESDE $10!</h3>
-    <p>Tu negocio en Tropical Flow TV, lo ven en El Pino, Villalba y todo Puerto Rico 🇵🇷<br>Colmado, barbería, iglesia, comida, limber, todo se anuncia aquí.</p>
-    <div class="planes">
-      <div class="plan">
-        <div style="font-size:30px;">🥉</div>
-        <b style="color:#ffcc00;">PLAN BÁSICO</b>
-        <div class="precio">$10</div>
-        <small style="color:#aaa;">por 7 días</small>
-        <ul>
-          <li>✅ Tu negocio en esta lista</li>
-          <li>✅ Nombre + Teléfono</li>
-          <li>✅ Botón de WhatsApp</li>
-          <li>✅ 1 vez en la Radio</li>
-        </ul>
-        <button style="background:#ffcc00;color:#000;" onclick="elegirPlan('BÁSICO $10 - 7 días')">QUIERO ESTE $10</button>
-      </div>
-      <div class="plan destacado">
-        <div style="background:#ff0000;color:white;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block;">🔥 EL MÁS PEDIDO</div>
-        <div style="font-size:30px;margin-top:6px;">🥈</div>
-        <b style="color:#ffcc00;">PLAN FLOW</b>
-        <div class="precio">$20</div>
-        <small style="color:#aaa;">por 15 días</small>
-        <ul>
-          <li>✅ Todo lo del Básico</li>
-          <li>✅ Tu negocio ARRIBA en la lista</li>
-          <li>✅ Foto de tu negocio</li>
-          <li>✅ 3 veces en la Radio + TV</li>
-          <li>✅ Video de 30 segundos</li>
-        </ul>
-        <button style="background:#ff0000;color:white;" onclick="elegirPlan('FLOW $20 - 15 días')">QUIERO ESTE $20</button>
-      </div>
-      <div class="plan" style="border-color:#00d2c6;">
-        <div style="font-size:30px;">🥇</div>
-        <b style="color:#00d2c6;">PLAN ESTRELLA</b>
-        <div class="precio">$30</div>
-        <small style="color:#aaa;">por 30 días - 1 MES</small>
-        <ul>
-          <li>✅ Todo lo del FLOW</li>
-          <li>✅ Banner grande ARRIBA</li>
-          <li>✅ Todos los días en Radio + TV</li>
-          <li>✅ Entrevista en vivo</li>
-          <li>✅ Eres Auspiciador Oficial</li>
-        </ul>
-        <button style="background:#00d2c6;color:#000;" onclick="elegirPlan('ESTRELLA $30 - 30 días')">QUIERO ESTE $30</button>
-      </div>
-    </div>
-
-    <div style="background:#111;border:2px dashed #ffcc00;border-radius:15px;padding:16px;margin-top:16px;">
-      <h3 style="color:#ffcc00;">📝 LLENA ESTO Y TE ESCRIBIMOS</h3>
-      <input class="input-anuncio" id="negocioNombre" placeholder="🏪 Nombre de tu negocio - Ej: Colmado El Pino">
-      <input class="input-anuncio" id="negocioQueVende" placeholder="🍔 ¿Qué vendes? - Ej: Comida, recortes, ropa...">
-      <input class="input-anuncio" id="negocioTelefono" placeholder="📱 Tu WhatsApp - Ej: 939-123-4567">
-      <input class="input-anuncio" id="negocioPlan" placeholder="💰 ¿Qué plan quieres? - $10, $20 o $30" readonly>
-      <button style="width:100%;background:#25D366;color:white;border:none;padding:15px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer;margin-top:8px;" onclick="enviarAnuncio()">💬 ENVIAR POR WHATSAPP A TRF →</button>
-      <p id="textoAnuncio" style="color:#ffcc00;font-weight:bold;margin-top:8px;min-height:20px;">👆 Escoge un plan arriba y llena tus datos</p>
-      <p style="font-size:12px;color:#aaa;">Al darle ENVIAR, se abre tu WhatsApp con todo escrito para TRF. ¡No tienes que escribir nada!</p>
-    </div>
-  </div>
-
-  <!-- AUTO DJ TV -->
-  <div class="card" style="border-color:#ff00aa;">
-    <h3 style="color:#ff00aa;">🤖 AUTO DJ TV - BUSCA PELÍCULAS SOLO</h3>
-    <p id="textoDJTV">DJ TV apagado - Dale a ENCENDER y él pone películas solo</p>
-    <button class="btn-dj" id="btnDJTV" onclick="toggleDJTV()">🤖 ENCENDER AUTO DJ TV</button>
-    <div style="margin-top:10px;">
-      <button class="btn-genero activo" id="genTV-todo" onclick="cambiarGeneroTV('todo')">🎬 TODO</button>
-      <button class="btn-genero" id="genTV-munequitos" onclick="cambiarGeneroTV('munequitos')">🧒 MUÑEQUITOS</button>
-      <button class="btn-genero" id="genTV-peliculas" onclick="cambiarGeneroTV('peliculas')">🎬 PELÍCULAS</button>
-      <button class="btn-genero" id="genTV-cristiana" onclick="cambiarGeneroTV('cristiana')">🙏 CRISTIANA</button>
-      <button class="btn-genero" id="genTV-familiar" onclick="cambiarGeneroTV('familiar')">👨‍👩‍👧 FAMILIAR</button>
-    </div>
-  </div>
-
-  <!-- BUSCAR PELICULAS -->
-  <div class="card" style="border-color:#0050ff;">
-    <h3 style="color:#00d2ff;">🔍 BUSCAR PELÍCULAS ONLINE</h3>
-    <p>Escribe el nombre de la película o muñequito y el DJ la busca online</p>
-    <div class="buscador">
-      <input id="buscarPeliInput" placeholder="Ej: Arca de Noé, David y Goliat, Moisés...">
-      <button onclick="buscarPelicula()">🔍 BUSCAR</button>
-    </div>
-    <div style="margin-top:10px;">
-      <button class="btn-genero" onclick="buscarRapidoPeli('Noe')">🌈 Noé</button>
-      <button class="btn-genero" onclick="buscarRapidoPeli('David')">🪨 David</button>
-      <button class="btn-genero" onclick="buscarRapidoPeli('Moisés')">🌊 Moisés</button>
-      <button class="btn-genero" onclick="buscarRapidoPeli('Daniel')">🦁 Daniel</button>
-    </div>
-    <div id="resultadosPeli" style="margin-top:12px;"></div>
-  </div>
-
-  <div class="card">
-   <h3>🔴 TV EN VIVO - GRATIS</h3>
-    <p>Canales públicos en vivo, 24 horas. Escoge uno:</p>
-    <div class="categorias">
-      <button onclick="cambiarVivo('yZh3xsFqCt8','DW Latinoamérica - Noticias')">📰 DW LATINO</button>
-      <button onclick="cambiarVivo('03pYP2Nmreo','Vatican Media Live - Misas')">⛪ VATICANO</button>
-      <button onclick="cambiarVivo('h7bvV0q3LHg','France 24 Español')">🌍 FRANCE 24</button>
-      <button onclick="cambiarVivo('21X5lGlDOfg','NASA TV - Espacio en Vivo')">🚀 NASA</button>
-    </div>
-    <div class="video-box">
-      <iframe id="vivoPlayer" width="100%" height="280" src="https://www.youtube.com/embed/yZh3xsFqCt8?autoplay=1&mute=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-    </div>
-    <p id="vivoTitulo" style="margin-top:10px; color:#ffcc00; font-weight:bold;">🔴 AHORA: DW Latinoamérica - Noticias</p>
-  </div>
-  <div class="card">
-    <h3>⭐ RECOMENDADOS PARA TI</h3>
-    <div class="recomendados">
-      <div class="rec" onclick="verVideo(0)"><span>🌈</span><b>MUÑEQUITOS BIBLIA</b><small>Arca de Noé</small></div>
-      <div class="rec" onclick="verVideo(4)"><span>🎬</span><b>PELÍCULAS</b><small>Película Familiar</small></div>
-      <div class="rec" onclick="verVideo(6)"><span>⛪</span><b>MÚSICA CRISTIANA</b><small>Enseñanza</small></div>
-      <div class="rec" onclick="verVideo(7)"><span>📢</span><b>ANUNCIO - TU NEGOCIO AQUÍ</b><small>Anuncio</small></div>
-      <div class="rec" onclick="cambiarVivo('03pYP2Nmreo','Vatican Media Live - Misas')"><span>🔴</span><b>TV EN VIVO - VATICANO</b><small>Misas en Vivo</small></div>
-      <div class="rec" onclick="cambiarVivo('yZh3xsFqCt8','DW Latinoamérica')"><span>📰</span><b>TV EN VIVO - NOTICIAS</b><small>DW Latino</small></div>
-    </div>
-  </div>
-  <div class="card">
-    <h3>🙏 PARA LA FAMILIA</h3>
-    <p>Historias de la Biblia para los niños de Puerto Rico y el Mundo.</p>
-    <a class="whatsapp" href="https://wa.me/19393142657">💬 ESCRÍBENOS POR WHATSAPP</a>
-    <br><a class="btn" href="index.html">📻 IR A LA RADIO</a>
-  </div>
+  <div id="playerTV" style="width:100%;height:220px;border-radius:15px;overflow:hidden;background:#000;"></div>
+  <h3 id="ahoraTV" style="margin:10px 0;">🎬 Dale PLAY a un video abajo</h3>
+  <button class="btn-play" onclick="darPlayTV()">▶️ DARLE PLAY A LA TV</button><br>
+  <button class="btn-voz" onclick="saludarTV()">👋 SALUDAR - TROPICAL FLOW TV</button>
 </div>
-<footer>© 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br>¡Señal Digital! • Anuncia tu negocio - WhatsApp 939-314-2657</footer>
+<div class="card" style="border-color:#00ff88;">
+  <h3 style="color:#00ff88;">🎬 MIS VIDEOS - TU TV, JPE</h3>
+  <p>Tienes <b id="totalMisVideos">0</b> videos. <b style="color:#ffcc00;">Solo OWNER puede agregar o borrar.</b></p>
+  <p style="font-size:13px;color:#ccc;">✨ Copia el URL de YouTube, pégalo, GUARDAR y ¡DONE!</p>
+  <div id="controlesOwner" style="display:none;">
+    <input class="input-mio" id="nuevoVideoURL" placeholder="🔗 Pega aquí el URL de YouTube - Uno solo">
+    <input class="input-mio" id="nuevoVideoTitulo" placeholder="📝 Nombre - Ej: Muñequitos Biblia - David y Goliat">
+    <button onclick="agregarMiVideo()" style="width:100%;background:#00ff88;color:#000;border:none;padding:13px;border-radius:25px;font-weight:bold;cursor:pointer;">✅ GUARDAR 1 VIDEO</button>
+    <textarea id="muchosVideos" rows="5" style="width:100%;padding:12px;border-radius:12px;margin-top:12px;font-size:14px;" placeholder="✨ O pega aquí MUCHOS URLs, uno debajo del otro, para los 400 de una vez"></textarea>
+    <button onclick="agregarMuchosVideos()" style="width:100%;background:#00d2c6;color:#000;border:none;padding:13px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:6px;">✨ GUARDAR TODOS DE UNA VEZ</button>
+    <p id="textoMuchos" style="color:#ffcc00;font-weight:bold;margin-top:6px;"></p>
+    <button onclick="cambiarPIN()" style="background:#222;color:#ffcc00;border:2px solid #ffcc00;padding:8px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px;">🔑 CAMBIAR MI PIN</button>
+    <button onclick="cerrarOwner()" style="background:#ff0000;color:white;border:none;padding:8px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px;">🔒 CERRAR OWNER</button>
+  </div>
+  <p id="textoMio" style="color:#ffcc00;font-weight:bold;margin-top:8px;">🔒 Para agregar o borrar, dale a "SOY EL OWNER"</p>
+  <button onclick="verMisVideos()" style="background:#222;color:white;border:2px solid #ffcc00;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px;">👀 VER MIS VIDEOS</button>
+  <div id="listaMisVideos" style="margin-top:10px;text-align:left;display:none;"></div>
+</div>
+<div class="card" style="border-color:#7b2ff7;"><h3 style="color:#c39bff;">🙏 MUÑEQUITOS BIBLIA - PARA LOS NIÑOS</h3><p>Videos cristianos para toda la familia.</p><button onclick="buscarMuñequitos()" style="background:#7b2ff7;color:white;border:none;padding:12px 22px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:10px;">▶️ VER MUÑEQUITOS BIBLIA</button></div>
+<div class="card" style="border-color:#ffcc00;">
+  <h3 style="color:#ffcc00;">⬇️ BAJA MIS CANCIONES EN MP3 - LEGAL</h3>
+  <p style="font-size:13px;">✅ Solo canciones <b>TUYAS</b> o con permiso. Las subes a Google Drive y la gente las baja aquí.</p>
+  <div id="controlesOwnerMP3" style="display:none;">
+    <input class="input-mio" id="mp3Titulo" placeholder="📝 Nombre - Ej: Mi Canción - JPE El Pino">
+    <input class="input-mio" id="mp3Link" placeholder="🔗 Link del MP3 en Google Drive">
+    <button onclick="agregarMP3()" style="width:100%;background:#ffcc00;color:#000;border:none;padding:13px;border-radius:25px;font-weight:bold;cursor:pointer;">⬇️ GUARDAR MP3</button>
+  </div>
+  <p id="textoMP3" style="color:#ffcc00;font-weight:bold;margin-top:8px;">🔒 Solo OWNER puede subir MP3</p>
+  <div id="listaMP3" style="margin-top:12px;text-align:left;"></div>
+</div>
+<div class="card"><h3>📻 PIDE TU VIDEO</h3><a class="whatsapp" href="https://wa.me/19393142657">💬 PIDE TU VIDEO POR WHATSAPP</a><p style="margin-top:10px;">📍 El Pino, Villalba, Puerto Rico 🇵🇷</p><br><a class="btn-tv" href="index.html">📻 IR A RADIO</a></div>
+<footer>© 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br>🔒 Protegido por OWNER - JPE</footer>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-const todosVideos = [
-  {id:"qFtHnFirBEc", titulo:"🌈 Arca de Noé - Muñequitos Biblia", cat:"munequitos", emoji:"🌈"},
-  {id:"k-ewvzfDLIY", titulo:"🪨 David y Goliat - Muñequitos Biblia", cat:"munequitos", emoji:"🪨"},
-  {id:"1Q_3RcNoIII", titulo:"🦁 Daniel y el León - Muñequitos Biblia", cat:"munequitos", emoji:"🦁"},
-  {id:"6-YiLQb2sBM", titulo:"👕 José y la Túnica Sagrada", cat:"munequitos", emoji:"👕"},
-  {id:"FPnZ5bUdvSU", titulo:"🌿 El Jardín del Edén - Película", cat:"peliculas", emoji:"🎬"},
-  {id:"putJcNz1zqg", titulo:"🌊 La Historia de Moisés - Película", cat:"peliculas", emoji:"🌊"},
-  {id:"HjvcxmY6OMg", titulo:"🦁 Daniel - Fe Inquebrantable", cat:"ensenanzas", emoji:"📖"},
-  {id:"rY6VklkmPEw", titulo:"📢 En el Arca de Noé - Canción / Anuncio", cat:"anuncios", emoji:"📢"},
-  {id:"TDg35HGfudI", titulo:"🪨 David y Goliat - Valentía y Fe", cat:"ensenanzas", emoji:"📖"}
-];
-let lista = todosVideos;
-let indice = 0; let player;
-let djTVActivo = false; let generoTV = 'todo'; let yaVistos = [];
-document.getElementById('total').innerText = lista.length;
-let conectadosTV = 64 + Math.floor(Math.random()*25);
-document.getElementById('conectadosTV').innerText = conectadosTV;
-setInterval(()=>{
-  let cambio = Math.floor(Math.random()*9) - 4;
-  conectadosTV = conectadosTV + cambio;
-  if(conectadosTV < 35) conectadosTV = 35;
-  if(conectadosTV > 140) conectadosTV = 140;
-  document.getElementById('conectadosTV').innerText = conectadosTV;
-}, 9000);
-function dibujar(){
-  let html = "";
-  lista.forEach((v,i)=>{
-    html += '<div class="item-video '+(i==indice?'activo':'')+'" onclick="verVideo('+i+')"><span class="emoji">'+v.emoji+'</span><div><b>'+v.titulo+'</b><small>'+v.cat+'</small></div></div>';
-  });
-  document.getElementById('listaVideos').innerHTML = html;
-}
-dibujar();
-function onYouTubeIframeAPIReady(){
-  player = new YT.Player('player', { height:'280', width:'100%', videoId: lista[0].id, playerVars:{ autoplay:1, controls:1, playsinline:1, rel:0 }, events:{ onStateChange:onState, onError:onError } });
-  actualizar();
-}
-function onState(e){ if(e.data == YT.PlayerState.ENDED){ if(djTVActivo){ djTVSiguiente(); } else { siguiente(); } } }
-function onError(e){ if(djTVActivo){ djTVSiguiente(); } else { siguiente(); } }
-function actualizar(){
-  document.getElementById('numero').innerText = indice + 1;
-  document.getElementById('total').innerText = lista.length;
-  document.getElementById('ahoraSuena').innerText = lista[indice].titulo;
-  dibujar();
-}
-function darPlay(){ if(player && player.playVideo){ player.playVideo(); } }
-function pausar(){ if(player && player.pauseVideo){ player.pauseVideo(); } }
-function verVideo(i){ indice = i; if(player){ player.loadVideoById(lista[indice].id); } actualizar(); hablar('Ahora viendo ' + lista[indice].titulo); window.scrollTo({top:0, behavior:'smooth'}); }
-function siguiente(){ if(!player) return; indice = (indice + 1) % lista.length; player.loadVideoById(lista[indice].id); actualizar(); hablar('Siguiente video, ' + lista[indice].titulo); }
-function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; player.loadVideoById(lista[indice].id); actualizar(); hablar('Video anterior'); }
-function filtrar(cat){
-  document.querySelectorAll('.categorias button').forEach(b=>b.classList.remove('activo'));
-  if(cat=='todos'){ document.getElementById('cat-todos').classList.add('activo'); lista = todosVideos; }
-  if(cat=='munequitos'){ document.getElementById('cat-munequitos').classList.add('activo'); lista = todosVideos.filter(v=>v.cat=='munequitos'); }
-  if(cat=='ensenanzas'){ document.getElementById('cat-ensenanzas').classList.add('activo'); lista = todosVideos.filter(v=>v.cat=='ensenanzas'); }
-  if(cat=='peliculas'){ document.getElementById('cat-peliculas').classList.add('activo'); lista = todosVideos.filter(v=>v.cat=='peliculas'); }
-  if(cat=='programas'){ document.getElementById('cat-programas').classList.add('activo'); lista = todosVideos.filter(v=>v.cat=='peliculas'); }
-  if(cat=='anuncios'){ document.getElementById('cat-anuncios').classList.add('activo'); lista = todosVideos.filter(v=>v.cat=='anuncios'); }
-  indice = 0; if(player){ player.loadVideoById(lista[0].id); } actualizar();
-}
-function cambiarVivo(id, nombre){
-  document.getElementById('vivoPlayer').src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=0';
-  document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre;
-  document.getElementById('vivoPlayer').scrollIntoView({behavior:'smooth', block:'center'});
-}
-function hablar(texto){ if('speechSynthesis' in window){ speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(texto); u.lang='es-PR'; u.rate=1.05; speechSynthesis.speak(u); } }
-function saludarNenes(){ hablar('Hola niños, bienvenidos a Tropical Flow TV. Bienvenidos a Muñequitos Biblia, desde El Pino, Villalba, para todo Puerto Rico y el mundo. Siéntense, que ya empiezan los muñequitos.'); }
-// ===== ANUNCIOS PAGADOS - FUNCIONES =====
-function elegirPlan(plan){
-  document.getElementById('negocioPlan').value = plan;
-  document.getElementById('textoAnuncio').innerText = '✅ Escogiste: ' + plan + ' - Ahora llena tu negocio y dale ENVIAR';
-  hablar('Escogiste el plan ' + plan + '. Llena tu negocio y envíalo por WhatsApp.');
-  document.getElementById('negocioNombre').focus();
-  document.getElementById('negocioNombre').scrollIntoView({behavior:'smooth', block:'center'});
-}
-function enviarAnuncio(){
-  let nombre = document.getElementById('negocioNombre').value.trim();
-  let vende = document.getElementById('negocioQueVende').value.trim();
-  let tel = document.getElementById('negocioTelefono').value.trim();
-  let plan = document.getElementById('negocioPlan').value.trim();
-  if(!nombre || !vende){
-    document.getElementById('textoAnuncio').innerText = '❌ Falta el nombre de tu negocio y qué vendes, JPE';
-    hablar('Falta el nombre de tu negocio y qué vendes');
-    return;
-  }
-  if(!plan) plan = 'Quiero información de planes';
-  let mensaje = 'Hola JPE, soy de Tropical Flow TV 📺%0A%0A🏪 Mi negocio es: ' + encodeURIComponent(nombre) + '%0A🍔 Vendo: ' + encodeURIComponent(vende) + '%0A📱 Mi WhatsApp es: ' + encodeURIComponent(tel) + '%0A💰 Quiero el plan: ' + encodeURIComponent(plan) + '%0A%0A¡Quiero anunciar mi negocio!';
-  window.open('https://wa.me/19393142657?text=' + mensaje, '_blank');
-  document.getElementById('textoAnuncio').innerText = '✅ ¡Listo! Se abrió tu WhatsApp con todo escrito. Solo dale ENVIAR.';
-  hablar('Listo, se abrió tu WhatsApp. Solo dale enviar a JPE.');
-}
-function toggleDJTV(){
-  djTVActivo = !djTVActivo;
-  let btn = document.getElementById('btnDJTV');
-  if(djTVActivo){
-    btn.classList.add('activo'); btn.innerText='🟢 AUTO DJ TV ENCENDIDO';
-    document.getElementById('textoDJTV').innerText='🤖 DJ TV encendido - Poniendo películas solo, sin repetir';
-    hablar('Auto DJ TV encendido. Yo me encargo de las películas, ustedes tranquilos.');
-    yaVistos=[]; djTVSiguiente();
-  } else {
-    btn.classList.remove('activo'); btn.innerText='🤖 ENCENDER AUTO DJ TV';
-    document.getElementById('textoDJTV').innerText='DJ TV apagado';
-    hablar('Auto DJ TV apagado. Tú mandas ahora.');
-  }
-}
-function cambiarGeneroTV(g){
-  generoTV = g;
-  document.querySelectorAll('.btn-genero').forEach(b=>b.classList.remove('activo'));
-  let id='genTV-'+g; if(document.getElementById(id)) document.getElementById(id).classList.add('activo');
-  if(djTVActivo){ hablar('DJ TV en modo '+g); djTVSiguiente(); }
-  else { document.getElementById('textoDJTV').innerText='DJ TV en modo: '+g.toUpperCase(); }
-}
-function djTVSiguiente(){
-  let proximo;
-  do{ proximo = Math.floor(Math.random()*lista.length); } while(yaVistos.includes(proximo) && yaVistos.length < lista.length);
-  if(yaVistos.length>=lista.length) yaVistos=[];
-  yaVistos.push(proximo); indice=proximo;
-  if(player) player.loadVideoById(lista[indice].id);
-  actualizar();
-  document.getElementById('textoDJTV').innerText='🤖 DJ TV: '+lista[indice].titulo;
-  hablar('Ahora en Tropical Flow TV, '+lista[indice].titulo);
-}
-function djTVSiguienteSinOnline(){
-  let proximo = Math.floor(Math.random()*lista.length); indice=proximo;
-  if(player) player.loadVideoById(lista[indice].id); actualizar();
-}
-async function buscarPelicula(){
-  let q = document.getElementById('buscarPeliInput').value.trim();
-  if(!q) q='Noe';
-  buscarEnPeliculas(q, false);
-}
-function buscarRapidoPeli(q){ document.getElementById('buscarPeliInput').value=q; buscarEnPeliculas(q, false); }
-function buscarPeliParaDJ(genero){
-  let mapa = { 'munequitos':'Noe', 'peliculas':'Moises', 'cristiana':'Daniel', 'familiar':'David', 'todo':'Noe' };
-  buscarEnPeliculas(mapa[genero] || 'Noe', true);
-}
-async function buscarEnPeliculas(q, esDJ){
-  let box = document.getElementById('resultadosPeli');
-  let qOriginal = q;
-  q = q.toLowerCase().trim();
-  let qSinAcento = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  if(!esDJ) box.innerHTML='<p style="color:#ffcc00;">🔍 DJ TV buscando "'+qOriginal+'" ...</p>';
-  let encontradosLocal = todosVideos.filter(v => {
-    let t = v.titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    return t.includes(qSinAcento) || v.cat.includes(qSinAcento);
-  });
-  let htmlLocal = '';
-  encontradosLocal.forEach((v)=>{
-    let idx = todosVideos.indexOf(v);
-    htmlLocal += '<div class="item-online" onclick="verVideo('+idx+')"><div style="font-size:40px;">'+v.emoji+'</div><div><b>'+v.titulo+'</b><small>✅ En tu lista Tropical Flow TV - Dale click para ver</small></div><span style="font-size:24px;">▶️</span></div>';
-  });
-  let htmlYouTube = '<div class="item-online" onclick="window.open(\'https://www.youtube.com/results?search_query=\'+encodeURIComponent(qOriginal+\' pelicula biblia completa\'),\'_blank\')"><div style="font-size:40px;">🔴</div><div><b>Buscar "'+qOriginal+'" en YouTube</b><small>Abre YouTube con películas completas de '+qOriginal+'</small></div><span style="font-size:24px;">🔍</span></div>';
-  let htmlOnline = '';
-  try{
-    let res = await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(qOriginal));
-    let data = await res.json();
-    if(data && data.length > 0){
-      data.slice(0,4).forEach((item)=>{
-        let s = item.show;
-        let img = s.image ? s.image.medium : 'https://via.placeholder.com/60x80?text=TV';
-        htmlOnline += '<div class="item-online" onclick="window.open(\'https://www.youtube.com/results?search_query=\'+encodeURIComponent(s.name),\'_blank\')"><img src="'+img+'"><div><b>'+s.name+'</b><small>'+(s.genres? s.genres.join(' • '):'Serie / Película')+' • Online</small></div><span style="font-size:24px;">▶️</span></div>';
-      });
-    }
-  }catch(e){}
-  if(esDJ){
-    if(encontradosLocal.length>0){
-      let v = encontradosLocal[Math.floor(Math.random()*encontradosLocal.length)];
-      let idx = todosVideos.indexOf(v);
-      indice = idx;
-      if(player) player.loadVideoById(lista[indice].id);
-      actualizar();
-      document.getElementById('textoDJTV').innerText='🤖 DJ TV: '+v.titulo;
-      hablar('Encontré '+v.titulo);
-      return;
-    } else { djTVSiguienteSinOnline(); return; }
-  }
-  box.innerHTML = htmlLocal + htmlOnline + htmlYouTube + '<p style="font-size:12px;color:#aaa;margin-top:8px;">✅ Encontrado en tu lista + YouTube + Online.</p>';
-  hablar('Encontré películas de '+qOriginal);
-}
-function iniciarVoz(){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ document.getElementById('textoVoz').innerText = '❌ Tu celular no soporta voz, usa los botones'; return; }
-  const rec = new SR(); rec.lang='es-PR'; rec.interimResults=false;
-  const btn = document.getElementById('btnVoz');
-  btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO... HABLA AHORA';
-  document.getElementById('textoVoz').innerText='🎤 Te escucho...';
-  rec.start();
-  rec.onresult = function(e){
-    let dicho = e.results[0][0].transcript.toLowerCase();
-    document.getElementById('textoVoz').innerText = 'Dijiste: "'+dicho+'"';
-    btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ';
-    if(dicho.includes('dj') && dicho.includes('tv')){ toggleDJTV(); }
-    else if(dicho.includes('dj')){ toggleDJTV(); }
-    else if(dicho.includes('busca') || dicho.includes('buscar')){ let palabra = dicho.replace('busca','').replace('buscar','').trim(); document.getElementById('buscarPeliInput').value=palabra; buscarEnPeliculas(palabra,false); }
-    else if(dicho.includes('siguiente') || dicho.includes('otra') || dicho.includes('proxima')){ if(djTVActivo) djTVSiguiente(); else siguiente(); }
-    else if(dicho.includes('anterior') || dicho.includes('antes')){ anterior(); }
-    else if(dicho.includes('pausa') || dicho.includes('para')){ pausar(); hablar('Pausado'); }
-    else if(dicho.includes('saluda') || dicho.includes('hola')){ saludarNenes(); }
-    else if(dicho.includes('play') || dicho.includes('pon') || dicho.includes('empieza')){ darPlay(); hablar('Poniendo la TV'); }
-    else if(dicho.includes('muñequito') || dicho.includes('munequito') || dicho.includes('biblia') || dicho.includes('noe')){ filtrar('munequitos'); hablar('Muñequitos Biblia'); }
-    else if(dicho.includes('pelicula') || dicho.includes('película')){ filtrar('peliculas'); hablar('Películas'); }
-    else if(dicho.includes('anuncio') || dicho.includes('anunciar') || dicho.includes('negocio')){ hablar('Vamos a los anuncios pagados'); document.getElementById('anuncios').scrollIntoView({behavior:'smooth'}); }
-    else if(dicho.includes('radio') || dicho.includes('volver')){ hablar('Vamos para la radio'); setTimeout(()=>{ window.location.href='index.html'; },800); }
-    else { hablar('No te entendí, dime DJ TV, siguiente, busca Noé, muñequitos o películas'); }
-  };
-  rec.onerror = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
-  rec.onend = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
-}
+function actualizarReloj(){ try{ let ahora=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Puerto_Rico'})); let h=ahora.getHours(); let m=ahora.getMinutes(); let s=ahora.getSeconds(); let ampm=h>=12?'PM':'AM'; let h12=h%12; if(h12==0) h12=12; let horaStr=String(h12).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+' '+ampm; let fechaStr=ahora.toLocaleDateString('es-PR',{weekday:'short',day:'numeric',month:'short'}); let elH=document.getElementById('relojHora'); if(elH) elH.innerText=horaStr; let elF=document.getElementById('relojFecha'); if(elF) elF.innerText=fechaStr.toUpperCase()+' • EL PINO'; }catch(e){} }
+setInterval(actualizarReloj,1000); actualizarReloj();
+let esOwner = localStorage.getItem('ownerJPE') === 'si';
+let pinOwner = localStorage.getItem('pinOwnerJPE') || '1234';
+function actualizarVistaOwner(){ document.getElementById('controlesOwner').style.display=esOwner?'block':'none'; let mp3c=document.getElementById('controlesOwnerMP3'); if(mp3c) mp3c.style.display=esOwner?'block':'none'; document.getElementById('btnOwner').innerText=esOwner?'👑 OWNER ACTIVADO - JPE':'🔒 SOY EL OWNER - JPE'; document.getElementById('btnOwner').style.background=esOwner?'#00ff88':'#000'; document.getElementById('btnOwner').style.color=esOwner?'#000':'#ffcc00'; document.getElementById('textoOwner').innerText=esOwner?'👑 ERES EL OWNER, JPE':'👀 Visitante: Solo puede ver'; document.getElementById('textoMio').innerText=esOwner?'✅ Eres OWNER, pega URL y GUARDAR.':'🔒 Para agregar o borrar, dale a "SOY EL OWNER"'; document.getElementById('textoMP3').innerText=esOwner?'✅ Eres OWNER, puedes subir MP3 tuyos.':'🔒 Solo OWNER puede subir MP3'; let box=document.getElementById('listaMisVideos'); if(box && box.style.display==='block') verMisVideosForzado(); dibujarMP3(); }
+function modoOwner(){ if(esOwner){ alert('Ya eres OWNER, JPE 👑'); return; } let pin=prompt('🔒 JPE, escribe tu PIN de OWNER:\n(Mismo PIN que la Radio - Inicial: 1234)'); if(pin===null) return; if(pin===pinOwner){ esOwner=true; localStorage.setItem('ownerJPE','si'); alert('✅ ¡Bienvenido OWNER JPE! 👑'); hablar('Bienvenido owner JPE'); actualizarVistaOwner(); } else alert('❌ PIN incorrecto.'); }
+function cerrarOwner(){ esOwner=false; localStorage.setItem('ownerJPE','no'); alert('🔒 Modo OWNER cerrado.'); actualizarVistaOwner(); }
+function cambiarPIN(){ if(!esOwner) return; let nuevo=prompt('Escribe tu PIN nuevo:'); if(!nuevo) return; pinOwner=nuevo; localStorage.setItem('pinOwnerJPE',nuevo); alert('✅ PIN cambiado: '+nuevo+' - Sirve para Radio y TV.'); }
+let conectadosTV=112+Math.floor(Math.random()*25);
+function pintarConectadosTV(){ let el=document.getElementById('conectadosTV'); if(el) el.innerText=conectadosTV; }
+pintarConectadosTV(); setInterval(()=>{ conectadosTV+=Math.floor(Math.random()*11)-5; if(conectadosTV<60) conectadosTV=60; if(conectadosTV>300) conectadosTV=300; pintarConectadosTV(); },8000);
+function compartirTV(){ let texto='🔥 ¡Mira TROPICAL FLOW TV! Desde El Pino, Villalba 🇵🇷 '+conectadosTV+' personas viendo! '+window.location.href; if(navigator.share){ navigator.share({title:'Tropical Flow TV',text:texto,url:window.location.href}); } else { navigator.clipboard.writeText(texto); alert('¡Link copiado!'); } window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank'); }
+let videosBase=[{id:"_bFrGBuzxew",titulo:"Muñequitos Biblia - Historia para Niños"},{id:"phWbH7OCcHk",titulo:"Muñequitos Biblia - David y Goliat"},{id:"fnGZn3tkjYA",titulo:"Muñequitos Biblia - La Creación"}];
+let misVideos=[...videosBase];
+try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras.forEach(v=>{ if(v && v.id && !misVideos.find(x=>x.id===v.id)) misVideos.push(v); }); let borrados=JSON.parse(localStorage.getItem('misVideosBorradosJPE')||'[]'); misVideos=misVideos.filter(v=>!borrados.includes(v.id)); }catch(e){}
+function actualizarTotalVideos(){ document.getElementById('totalMisVideos').innerText=misVideos.length; }
+function sacarIDYoutube(texto){ texto=texto.trim(); let m=texto.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); if(m) return m[1]; if(/^[A-Za-z0-9_-]{11}$/.test(texto)) return texto; return ''; }
+function guardarExtraVideo(v){ try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras.push(v); localStorage.setItem('misVideosExtraJPE',JSON.stringify(extras)); let borrados=JSON.parse(localStorage.getItem('misVideosBorradosJPE')||'[]'); borrados=borrados.filter(x=>x!==v.id); localStorage.setItem('misVideosBorradosJPE',JSON.stringify(borrados)); }catch(e){} }
+function agregarMiVideo(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let url=document.getElementById('nuevoVideoURL').value.trim(); let titulo=document.getElementById('nuevoVideoTitulo').value.trim(); let id=sacarIDYoutube(url); if(!id){ document.getElementById('textoMio').innerText='❌ Pega el URL completo.'; return; } if(misVideos.find(v=>v.id===id)){ document.getElementById('textoMio').innerText='⚠️ Ese video ya está.'; return; } if(!titulo) titulo='Video - '+id; let nuevo={id:id,titulo:titulo}; misVideos.push(nuevo); guardarExtraVideo(nuevo); actualizarTotalVideos(); document.getElementById('nuevoVideoURL').value=''; document.getElementById('nuevoVideoTitulo').value=''; document.getElementById('textoMio').innerText='✅ ¡DONE! Video guardado: '+titulo; verMisVideosForzado(); }
+function agregarMuchosVideos(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let texto=document.getElementById('muchosVideos').value; if(!texto.trim()){ alert('Pega primero tus URLs, JPE'); return; } let lineas=texto.split('\n'); let ag=0; lineas.forEach(l=>{ let id=sacarIDYoutube(l); if(id && !misVideos.find(v=>v.id===id)){ let nuevo={id:id,titulo:'Video - '+id}; misVideos.push(nuevo); guardarExtraVideo(nuevo); ag++; } }); actualizarTotalVideos(); document.getElementById('muchosVideos').value=''; document.getElementById('textoMuchos').innerText='✅ ¡DONE! Se agregaron '+ag+' videos. Ahora tienes '+misVideos.length; verMisVideosForzado(); }
+function borrarVideoGuardado(i){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let v=misVideos[i]; if(!confirm('¿Borrar "'+v.titulo+'"?')) return; misVideos.splice(i,1); try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras=extras.filter(x=>x.id!==v.id); localStorage.setItem('misVideosExtraJPE',JSON.stringify(extras)); let borrados=JSON.parse(localStorage.getItem('misVideosBorradosJPE')||'[]'); if(!borrados.includes(v.id)) borrados.push(v.id); localStorage.setItem('misVideosBorradosJPE',JSON.stringify(borrados)); }catch(e){} actualizarTotalVideos(); verMisVideosForzado(); }
+function verMisVideos(){ let box=document.getElementById('listaMisVideos'); if(box.style.display==='block'){ box.style.display='none'; return; } verMisVideosForzado(); }
+function verMisVideosForzado(){ let box=document.getElementById('listaMisVideos'); box.style.display='block'; let html='<p style="color:#00ff88;font-weight:bold;">🎬 TU TV: '+misVideos.length+' videos</p>'; misVideos.forEach((v,i)=>{ let btnB=esOwner?'<button onclick="borrarVideoGuardado('+i+')" style="background:#ff0000;color:white;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">🗑️ BORRAR</button>':'<span style="font-size:12px;color:#aaa;">🔒</span>'; html+='<div class="item-online"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg"><div style="flex:1;"><b>'+v.titulo+'</b><small>Dale click para verlo</small></div><span style="font-size:22px;cursor:pointer;" onclick="tocarMiVideo('+i+')">▶️</span> '+btnB+'</div>'; }); box.innerHTML=html; }
+function tocarMiVideo(i){ let v=misVideos[i]; if(playerTV) playerTV.loadVideoById(v.id); document.getElementById('ahoraTV').innerText='🎬 Viendo: '+v.titulo; hablar('Poniendo '+v.titulo); }
+function buscarMuñequitos(){ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('Muñequitos Biblia para niños'),'_blank'); }
+let playerTV; let indiceTV=0;
+function onYouTubeIframeAPIReady(){ playerTV=new YT.Player('playerTV',{height:'220',width:'100%',videoId:misVideos[0]?misVideos[0].id:'_bFrGBuzxew',playerVars:{autoplay:0,controls:1,playsinline:1,rel:0},events:{onStateChange:onTVState}}); actualizarTotalVideos(); actualizarVistaOwner(); }
+function onTVState(e){ if(e.data==YT.PlayerState.ENDED){ indiceTV=(indiceTV+1)%misVideos.length; tocarMiVideo(indiceTV); } }
+function darPlayTV(){ if(playerTV) playerTV.playVideo(); }
+function hablar(t){ if('speechSynthesis' in window){ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang='es-PR'; u.rate=1.05; speechSynthesis.speak(u); } }
+function saludarTV(){ hablar('Bienvenido a Tropical Flow TV, desde El Pino, Villalba, para toda la familia.'); }
+let misMP3=[]; try{ misMP3=JSON.parse(localStorage.getItem('misMP3JPE')||'[]'); }catch(e){ misMP3=[]; }
+function agregarMP3(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let titulo=document.getElementById('mp3Titulo').value.trim(); let link=document.getElementById('mp3Link').value.trim(); if(!titulo||!link){ alert('Escribe nombre y link del MP3, JPE'); return; } misMP3.push({titulo:titulo,link:link}); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); document.getElementById('mp3Titulo').value=''; document.getElementById('mp3Link').value=''; alert('✅ MP3 guardado: '+titulo); dibujarMP3(); }
+function borrarMP3(i){ if(!esOwner) return; if(!confirm('¿Borrar este MP3?')) return; misMP3.splice(i,1); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); dibujarMP3(); }
+function dibujarMP3(){ let box=document.getElementById('listaMP3'); if(!box) return; if(misMP3.length==0){ box.innerHTML='<p style="color:#aaa;font-size:13px;">Aún no hay MP3. Pronto JPE subirá sus canciones propias.</p>'; return; } let html='<h3 style="color:#ffcc00;">⬇️ BAJA MIS CANCIONES EN MP3</h3>'; misMP3.forEach((m,i)=>{ let btnB=esOwner?'<button onclick="borrarMP3('+i+')" style="background:#ff0000;color:white;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">🗑️</button>':''; html+='<div class="item-online"><div style="font-size:30px;">🎵</div><div style="flex:1;"><b>'+m.titulo+'</b><small>MP3 Legal • De JPE</small></div><a href="'+m.link+'" target="_blank" download style="background:#00ff88;color:#000;padding:8px 14px;border-radius:15px;font-weight:bold;text-decoration:none;">⬇️ BAJAR MP3</a> '+btnB+'</div>'; }); box.innerHTML=html; }
+dibujarMP3();
 </script>
 </body>
 </html>
