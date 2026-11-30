@@ -130,6 +130,38 @@
   <div class="lista-videos" id="listaVideos"></div>
   </div>
 
+  <!-- BUSCAR PELICULAS - SUBIDO ARRIBA -->
+  <div class="card" style="border-color:#0050ff;">
+    <h3 style="color:#00d2ff;">🔍 BUSCAR PELÍCULAS ONLINE</h3>
+    <p>Escribe el nombre de la película o muñequito y el DJ la busca online</p>
+    <div class="buscador">
+      <input id="buscarPeliInput" placeholder="Ej: Arca de Noé, David y Goliat, Moisés...">
+      <button onclick="buscarPelicula()">🔍 BUSCAR</button>
+    </div>
+    <div style="margin-top:10px;">
+      <button class="btn-genero" onclick="buscarRapidoPeli('Noe')">🌈 Noé</button>
+      <button class="btn-genero" onclick="buscarRapidoPeli('David')">🪨 David</button>
+      <button class="btn-genero" onclick="buscarRapidoPeli('Moisés')">🌊 Moisés</button>
+      <button class="btn-genero" onclick="buscarRapidoPeli('Daniel')">🦁 Daniel</button>
+     <button class="btn-genero" onclick="buscarRapidoPeli('Muñequitos Biblia Mix Completo')">🎬 MIX MUÑEQUITOS</button>
+    </div>
+    <div id="resultadosPeli" style="margin-top:12px;"></div>
+  </div>
+
+  <!-- AUTO DJ TV - SUBIDO ARRIBA -->
+  <div class="card" style="border-color:#ff00aa;">
+    <h3 style="color:#ff00aa;">🤖 AUTO DJ TV - BUSCA PELÍCULAS SOLO</h3>
+    <p id="textoDJTV">DJ TV apagado - Dale a ENCENDER y él pone películas solo</p>
+    <button class="btn-dj" id="btnDJTV" onclick="toggleDJTV()">🤖 ENCENDER AUTO DJ TV</button>
+    <div style="margin-top:10px;">
+      <button class="btn-genero activo" id="genTV-todo" onclick="cambiarGeneroTV('todo')">🎬 TODO</button>
+      <button class="btn-genero" id="genTV-munequitos" onclick="cambiarGeneroTV('munequitos')">🧒 MUÑEQUITOS</button>
+      <button class="btn-genero" id="genTV-peliculas" onclick="cambiarGeneroTV('peliculas')">🎬 PELÍCULAS</button>
+      <button class="btn-genero" id="genTV-cristiana" onclick="cambiarGeneroTV('cristiana')">🙏 CRISTIANA</button>
+      <button class="btn-genero" id="genTV-familiar" onclick="cambiarGeneroTV('familiar')">👨‍👩‍👧 FAMILIAR</button>
+    </div>
+  </div>
+
   <!-- MIS VIDEOS - AÑADIDO SIN CAMBIAR TU DISEÑO -->
   <div class="card" style="border-color:#00ff88;">
     <h3 style="color:#00ff88;">🎬 MIS VIDEOS - TU TV, JPE</h3>
@@ -150,24 +182,7 @@
     <div id="listaMisVideos" style="margin-top:10px;text-align:left;display:none;"></div>
   </div>
 
-  <!-- ===== AUSPICIADORES QUE YA PAGARON - EJEMPLO ===== -->
-  <div class="card" style="border-color:#ffcc00;">
-    <h3 style="color:#ffcc00;">🏆 NUESTROS AUSPICIADORES - EL PINO, VILLALBA</h3>
-    <p>Gracias a ellos, esta TV es gratis para tu familia 🙏</p>
-    <div class="auspiciador">
-      <span style="font-size:40px;">🛒</span>
-      <div style="flex:1;"><b style="color:#ffcc00;">COLMADO EL PINO</b><br><small style="color:#ddd;">Todo fresco, al mejor precio. Carr. 149, El Pino, Villalba • Tel: 939-000-0000</small></div>
-      <a href="https://wa.me/19393142657?text=Quiero%20pedir%20en%20Colmado%20El%20Pino" style="background:#25D366;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:12px;">PEDIR</a>
-    </div>
-    <div class="auspiciador">
-      <span style="font-size:40px;">💈</span>
-      <div style="flex:1;"><b style="color:#ffcc00;">BARBERÍA FLOW - VILLALBA</b><br><small style="color:#ddd;">Recorte, barba y estilo. Los mejores de Villalba. ¡Ven y ponte ready!</small></div>
-      <a href="https://wa.me/19393142657?text=Quiero%20cita%20en%20Barbería%20Flow" style="background:#25D366;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:12px;">CITA</a>
-    </div>
-    <div style="background:#ffcc00;color:#000;border-radius:12px;padding:10px;font-weight:bold;font-size:13px;margin-top:8px;">👆 ¿Quieres que TU negocio salga aquí? Baja y escoge tu plan. ¡Desde $10!</div>
-  </div>
-
-  <!-- ===== ANUNCIOS PAGADOS ===== -->
+  <!-- ===== ANUNCIOS PAGADOS - SUBIDO PARA QUE SE VEA RAPIDO ===== -->
   <div class="card" id="anuncios" style="border-color:#ffcc00;background:linear-gradient(180deg,#1a1a2e,#2a2200);">
     <h3 style="color:#ffcc00;font-size:24px;">📢 ANUNCIA TU NEGOCIO AQUÍ - ¡DESDE $10!</h3>
     <p>Tu negocio en Tropical Flow TV, lo ven en El Pino, Villalba y todo Puerto Rico 🇵🇷<br>Colmado, barbería, iglesia, comida, limber, todo se anuncia aquí.</p>
@@ -227,36 +242,21 @@
     </div>
   </div>
 
-  <!-- AUTO DJ TV -->
-  <div class="card" style="border-color:#ff00aa;">
-    <h3 style="color:#ff00aa;">🤖 AUTO DJ TV - BUSCA PELÍCULAS SOLO</h3>
-    <p id="textoDJTV">DJ TV apagado - Dale a ENCENDER y él pone películas solo</p>
-    <button class="btn-dj" id="btnDJTV" onclick="toggleDJTV()">🤖 ENCENDER AUTO DJ TV</button>
-    <div style="margin-top:10px;">
-      <button class="btn-genero activo" id="genTV-todo" onclick="cambiarGeneroTV('todo')">🎬 TODO</button>
-      <button class="btn-genero" id="genTV-munequitos" onclick="cambiarGeneroTV('munequitos')">🧒 MUÑEQUITOS</button>
-      <button class="btn-genero" id="genTV-peliculas" onclick="cambiarGeneroTV('peliculas')">🎬 PELÍCULAS</button>
-      <button class="btn-genero" id="genTV-cristiana" onclick="cambiarGeneroTV('cristiana')">🙏 CRISTIANA</button>
-      <button class="btn-genero" id="genTV-familiar" onclick="cambiarGeneroTV('familiar')">👨‍👩‍👧 FAMILIAR</button>
+  <!-- ===== AUSPICIADORES QUE YA PAGARON - EJEMPLO ===== -->
+  <div class="card" style="border-color:#ffcc00;">
+    <h3 style="color:#ffcc00;">🏆 NUESTROS AUSPICIADORES - EL PINO, VILLALBA</h3>
+    <p>Gracias a ellos, esta TV es gratis para tu familia 🙏</p>
+    <div class="auspiciador">
+      <span style="font-size:40px;">🛒</span>
+      <div style="flex:1;"><b style="color:#ffcc00;">COLMADO EL PINO</b><br><small style="color:#ddd;">Todo fresco, al mejor precio. Carr. 149, El Pino, Villalba • Tel: 939-000-0000</small></div>
+      <a href="https://wa.me/19393142657?text=Quiero%20pedir%20en%20Colmado%20El%20Pino" style="background:#25D366;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:12px;">PEDIR</a>
     </div>
-  </div>
-
-  <!-- BUSCAR PELICULAS -->
-  <div class="card" style="border-color:#0050ff;">
-    <h3 style="color:#00d2ff;">🔍 BUSCAR PELÍCULAS ONLINE</h3>
-    <p>Escribe el nombre de la película o muñequito y el DJ la busca online</p>
-    <div class="buscador">
-      <input id="buscarPeliInput" placeholder="Ej: Arca de Noé, David y Goliat, Moisés...">
-      <button onclick="buscarPelicula()">🔍 BUSCAR</button>
+    <div class="auspiciador">
+      <span style="font-size:40px;">💈</span>
+      <div style="flex:1;"><b style="color:#ffcc00;">BARBERÍA FLOW - VILLALBA</b><br><small style="color:#ddd;">Recorte, barba y estilo. Los mejores de Villalba. ¡Ven y ponte ready!</small></div>
+      <a href="https://wa.me/19393142657?text=Quiero%20cita%20en%20Barbería%20Flow" style="background:#25D366;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:12px;">CITA</a>
     </div>
-    <div style="margin-top:10px;">
-      <button class="btn-genero" onclick="buscarRapidoPeli('Noe')">🌈 Noé</button>
-      <button class="btn-genero" onclick="buscarRapidoPeli('David')">🪨 David</button>
-      <button class="btn-genero" onclick="buscarRapidoPeli('Moisés')">🌊 Moisés</button>
-      <button class="btn-genero" onclick="buscarRapidoPeli('Daniel')">🦁 Daniel</button>
-     <button class="btn-genero" onclick="buscarRapidoPeli('Muñequitos Biblia Mix Completo')">🎬 MIX MUÑEQUITOS</button>
-    </div>
-    <div id="resultadosPeli" style="margin-top:12px;"></div>
+    <div style="background:#ffcc00;color:#000;border-radius:12px;padding:10px;font-weight:bold;font-size:13px;margin-top:8px;">👆 ¿Quieres que TU negocio salga aquí? Baja y escoge tu plan. ¡Desde $10!</div>
   </div>
 
   <!-- MP3 LEGAL -->
