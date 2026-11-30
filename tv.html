@@ -94,7 +94,6 @@
   </div>
   <div style="padding:0 10px 9px;"><button id="btnOwner" onclick="modoOwner()" style="background:#000;color:#ffcc00;border:2px solid #ffcc00;padding:6px 12px;border-radius:16px;font-weight:bold;cursor:pointer;font-size:12px;">🔒 SOY EL OWNER - JPE</button><p id="textoOwner" style="font-size:11px;color:#fff;margin-top:3px;">👀 Visitante: Solo puede ver</p></div>
 </header>
-
 <div class="section">
    <div class="card">
   <h3>🧒 MUÑEQUITOS BIBLIA - TV</h3>
@@ -128,8 +127,6 @@
   </div>
   <div class="lista-videos" id="listaVideos"></div>
   </div>
-
-  <!-- BUSCAR PELICULAS - SUBIDO ARRIBA -->
   <div class="card" style="border-color:#0050ff;">
     <h3 style="color:#00d2ff;">🔍 BUSCAR PELÍCULAS ONLINE</h3>
     <p>Escribe el nombre de la película o muñequito y el DJ la busca online</p>
@@ -146,8 +143,6 @@
     </div>
     <div id="resultadosPeli" style="margin-top:8px;"></div>
   </div>
-
-  <!-- AUTO DJ TV - SUBIDO ARRIBA -->
   <div class="card" style="border-color:#ff00aa;">
     <h3 style="color:#ff00aa;">🤖 AUTO DJ TV - BUSCA PELÍCULAS SOLO</h3>
     <p id="textoDJTV">DJ TV apagado - Dale a ENCENDER y él pone películas solo</p>
@@ -160,8 +155,6 @@
       <button class="btn-genero" id="genTV-familiar" onclick="cambiarGeneroTV('familiar')">👨‍👩‍👧 FAMILIAR</button>
     </div>
   </div>
-
-  <!-- MIS VIDEOS -->
   <div class="card" style="border-color:#00ff88;">
     <h3 style="color:#00ff88;">🎬 MIS VIDEOS - TU TV, JPE</h3>
     <p>Tienes <b id="totalMisVideos">0</b> videos. <b style="color:#ffcc00;">Solo OWNER puede agregar o borrar.</b></p>
@@ -178,10 +171,9 @@
     </div>
     <p id="textoMio" style="color:#ffcc00;font-weight:bold;margin-top:6px;font-size:12px;">🔒 Para agregar o borrar, dale arriba a "SOY EL OWNER"</p>
     <button onclick="verMisVideosLista()" style="background:#222;color:white;border:2px solid #ffcc00;padding:8px 14px;border-radius:16px;font-weight:bold;cursor:pointer;margin-top:6px;font-size:12px;">👀 VER MIS VIDEOS GUARDADOS</button>
+    <button onclick="restaurarVideos()" style="background:#ff0000;color:white;border:none;padding:8px 14px;border-radius:16px;font-weight:bold;cursor:pointer;margin-top:6px;font-size:12px;">♻️ RESTAURAR TODOS LOS VIDEOS</button>
     <div id="listaMisVideos" style="margin-top:8px;text-align:left;display:none;"></div>
   </div>
-
-  <!-- ANUNCIOS PAGADOS - SUBIDO -->
   <div class="card" id="anuncios" style="border-color:#ffcc00;background:linear-gradient(180deg,#1a1a2e,#2a2200);">
     <h3 style="color:#ffcc00;font-size:17px;">📢 ANUNCIA TU NEGOCIO AQUÍ - ¡DESDE $10!</h3>
     <p>Tu negocio en Tropical Flow TV, lo ven en El Pino, Villalba y todo Puerto Rico 🇵🇷<br>Colmado, barbería, iglesia, comida, limber, todo se anuncia aquí.</p>
@@ -240,8 +232,6 @@
       <p style="font-size:11px;color:#aaa;">Al darle ENVIAR, se abre tu WhatsApp con todo escrito para TRF. ¡No tienes que escribir nada!</p>
     </div>
   </div>
-
-  <!-- AUSPICIADORES -->
   <div class="card" style="border-color:#ffcc00;">
     <h3 style="color:#ffcc00;">🏆 NUESTROS AUSPICIADORES - EL PINO, VILLALBA</h3>
     <p>Gracias a ellos, esta TV es gratis para tu familia 🙏</p>
@@ -257,8 +247,6 @@
     </div>
     <div style="background:#ffcc00;color:#000;border-radius:10px;padding:8px;font-weight:bold;font-size:12px;margin-top:6px;">👆 ¿Quieres que TU negocio salga aquí? Baja y escoge tu plan. ¡Desde $10!</div>
   </div>
-
-  <!-- MP3 LEGAL -->
   <div class="card" style="border-color:#ffcc00;">
     <h3 style="color:#ffcc00;">⬇️ BAJA MIS CANCIONES EN MP3 - LEGAL</h3>
     <p>✅ Solo canciones <b>TUYAS</b> o con permiso. Las subes a Google Drive y la gente las baja aquí.<br>❌ No se puede bajar MP3 de artistas de YouTube.</p>
@@ -270,7 +258,6 @@
     <p id="textoMP3" style="color:#ffcc00;font-weight:bold;margin-top:6px;font-size:12px;">🔒 Solo OWNER puede subir MP3</p>
     <div id="listaMP3" style="margin-top:8px;text-align:left;"></div>
   </div>
-
   <div class="card">
    <h3>🔴 TV EN VIVO - GRATIS</h3>
     <p>Canales públicos en vivo, 24 horas. Escoge uno:</p>
@@ -337,15 +324,18 @@ const todosVideosBase = [
   {id:"TDg35HGfudI", titulo:"🪨 David y Goliat - Valentía y Fe", cat:"ensenanzas", emoji:"📖"}
 ];
 let todosVideos = [...todosVideosBase];
-try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras.forEach(v=>{ if(v && v.id && !todosVideos.find(x=>x.id===v.id)) todosVideos.push(v); }); let borrados=JSON.parse(localStorage.getItem('misVideosBorradosJPE')||'[]'); todosVideos=todosVideos.filter(v=>!borrados.includes(v.id)); }catch(e){}
+// JEMELO FIX: Los 9 base NUNCA se borran. Limpiamos la lista vieja de borrados que te dejaba en 0.
+localStorage.removeItem('misVideosBorradosJPE');
+try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras.forEach(v=>{ if(v && v.id && !todosVideos.find(x=>x.id===v.id)) todosVideos.push(v); }); }catch(e){}
+function restaurarVideos(){ localStorage.removeItem('misVideosBorradosJPE'); localStorage.removeItem('misVideosExtraJPE'); alert('✅ ¡Listo JPE! Se restauraron los 9 muñequitos base.'); location.reload(); }
 function sacarIDYoutube(texto){ texto=texto.trim(); let m=texto.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); if(m) return m[1]; if(/^[A-Za-z0-9_-]{11}$/.test(texto)) return texto; return ''; }
 function actualizarTotalVideos(){ let el=document.getElementById('totalMisVideos'); if(el) el.innerText=todosVideos.length; }
-function guardarExtraVideo(v){ try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras.push(v); localStorage.setItem('misVideosExtraJPE',JSON.stringify(extras)); let borrados=JSON.parse(localStorage.getItem('misVideosBorradosJPE')||'[]'); borrados=borrados.filter(x=>x!==v.id); localStorage.setItem('misVideosBorradosJPE',JSON.stringify(borrados)); }catch(e){} }
+function guardarExtraVideo(v){ try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras.push(v); localStorage.setItem('misVideosExtraJPE',JSON.stringify(extras)); }catch(e){} }
 function agregarMiVideo(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let url=document.getElementById('nuevoVideoURL').value.trim(); let titulo=document.getElementById('nuevoVideoTitulo').value.trim(); let id=sacarIDYoutube(url); if(!id){ document.getElementById('textoMio').innerText='❌ Pega el URL completo.'; return; } if(todosVideos.find(v=>v.id===id)){ document.getElementById('textoMio').innerText='⚠️ Ese video ya está.'; return; } if(!titulo) titulo='🎬 Video - '+id; let nuevo={id:id,titulo:titulo,cat:'munequitos',emoji:'🎬'}; todosVideos.push(nuevo); guardarExtraVideo(nuevo); actualizarTotalVideos(); document.getElementById('nuevoVideoURL').value=''; document.getElementById('nuevoVideoTitulo').value=''; document.getElementById('textoMio').innerText='✅ ¡DONE! Video guardado: '+titulo; lista=todosVideos; dibujar(); actualizar(); verMisVideosForzado(); }
 function agregarMuchosVideos(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let texto=document.getElementById('muchosVideos').value; if(!texto.trim()){ alert('Pega primero tus URLs, JPE'); return; } let lineas=texto.split('\n'); let ag=0; lineas.forEach(l=>{ let id=sacarIDYoutube(l); if(id && !todosVideos.find(v=>v.id===id)){ let nuevo={id:id,titulo:'🎬 Video - '+id,cat:'munequitos',emoji:'🎬'}; todosVideos.push(nuevo); guardarExtraVideo(nuevo); ag++; } }); actualizarTotalVideos(); document.getElementById('muchosVideos').value=''; document.getElementById('textoMuchos').innerText='✅ ¡DONE! Se agregaron '+ag+' videos. Ahora tienes '+todosVideos.length; lista=todosVideos; dibujar(); actualizar(); verMisVideosForzado(); }
-function borrarVideoGuardado(id){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } if(!confirm('¿Borrar este video de tu TV?')) return; todosVideos=todosVideos.filter(v=>v.id!==id); try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras=extras.filter(x=>x.id!==id); localStorage.setItem('misVideosExtraJPE',JSON.stringify(extras)); let borrados=JSON.parse(localStorage.getItem('misVideosBorradosJPE')||'[]'); if(!borrados.includes(id)) borrados.push(id); localStorage.setItem('misVideosBorradosJPE',JSON.stringify(borrados)); }catch(e){} actualizarTotalVideos(); lista=todosVideos; dibujar(); actualizar(); verMisVideosForzado(); }
+function borrarVideoGuardado(id){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } if(todosVideosBase.find(v=>v.id===id)){ alert('🛡️ JPE, los 9 muñequitos base NO se pueden borrar. Son de la TV.'); return; } if(!confirm('¿Borrar este video de tu TV?')) return; todosVideos=todosVideos.filter(v=>v.id!==id); try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras=extras.filter(x=>x.id!==id); localStorage.setItem('misVideosExtraJPE',JSON.stringify(extras)); }catch(e){} actualizarTotalVideos(); lista=todosVideos; dibujar(); actualizar(); verMisVideosForzado(); }
 function verMisVideosLista(){ let box=document.getElementById('listaMisVideos'); if(box.style.display==='block'){ box.style.display='none'; return; } verMisVideosForzado(); }
-function verMisVideosForzado(){ let box=document.getElementById('listaMisVideos'); box.style.display='block'; let html='<p style="color:#00ff88;font-weight:bold;">🎬 TU TV: '+todosVideos.length+' videos</p>'; todosVideos.forEach((v)=>{ let btnB=esOwner?'<button onclick="borrarVideoGuardado(\''+v.id+'\')" style="background:#ff0000;color:white;border:none;padding:6px 10px;border-radius:12px;font-weight:bold;cursor:pointer;">🗑️ BORRAR</button>':'<span style="font-size:12px;color:#aaa;">🔒</span>'; let idx=todosVideos.indexOf(v); html+='<div class="item-online"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" style="width:70px;height:45px;"><div style="flex:1;"><b>'+v.titulo+'</b><small>'+v.cat+'</small></div><span style="font-size:20px;cursor:pointer;" onclick="verVideo('+idx+')">▶️</span> '+btnB+'</div>'; }); box.innerHTML=html; }
+function verMisVideosForzado(){ let box=document.getElementById('listaMisVideos'); box.style.display='block'; let html='<p style="color:#00ff88;font-weight:bold;">🎬 TU TV: '+todosVideos.length+' videos</p>'; todosVideos.forEach((v)=>{ let esBase=todosVideosBase.find(x=>x.id===v.id); let btnB=esOwner? (esBase? '<span style="font-size:12px;color:#00ff88;">🛡️ BASE</span>' : '<button onclick="borrarVideoGuardado(\''+v.id+'\')" style="background:#ff0000;color:white;border:none;padding:6px 10px;border-radius:12px;font-weight:bold;cursor:pointer;">🗑️ BORRAR</button>') : '<span style="font-size:12px;color:#aaa;">🔒</span>'; let idx=todosVideos.indexOf(v); html+='<div class="item-online"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" style="width:70px;height:45px;"><div style="flex:1;"><b>'+v.titulo+'</b><small>'+v.cat+'</small></div><span style="font-size:20px;cursor:pointer;" onclick="verVideo('+idx+')">▶️</span> '+btnB+'</div>'; }); box.innerHTML=html; }
 let lista = todosVideos;
 let indice = 0; let player;
 let djTVActivo = false; let generoTV = 'todo'; let yaVistos = [];
@@ -356,7 +346,8 @@ setInterval(()=>{ let cambio = Math.floor(Math.random()*9) - 4; conectadosTV = c
 function dibujar(){
   let html = "";
   lista.forEach((v,i)=>{
-    let btnBorrar = esOwner ? '<button onclick="borrarVideoGuardado(\''+v.id+'\')" style="background:#ff0000;color:white;border:none;padding:4px 8px;border-radius:12px;font-weight:bold;cursor:pointer;margin-left:5px;font-size:12px;">🗑️</button>' : '';
+    let esBase=todosVideosBase.find(x=>x.id===v.id);
+    let btnBorrar = (esOwner && !esBase) ? '<button onclick="borrarVideoGuardado(\''+v.id+'\')" style="background:#ff0000;color:white;border:none;padding:4px 8px;border-radius:12px;font-weight:bold;cursor:pointer;margin-left:5px;font-size:12px;">🗑️</button>' : '';
     html += '<div class="item-video '+(i==indice?'activo':'')+'" onclick="verVideo('+i+')"><span class="emoji">'+v.emoji+'</span><div style="flex:1;"><b>'+v.titulo+'</b><small>'+v.cat+'</small></div>'+btnBorrar+'</div>';
   });
   document.getElementById('listaVideos').innerHTML = html;
@@ -491,7 +482,6 @@ function iniciarVoz(){
   };
   rec.onend = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
 }
-// MP3 LEGAL
 let misMP3=[]; try{ misMP3=JSON.parse(localStorage.getItem('misMP3JPE')||'[]'); }catch(e){ misMP3=[]; }
 function agregarMP3(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let titulo=document.getElementById('mp3Titulo').value.trim(); let link=document.getElementById('mp3Link').value.trim(); if(!titulo||!link){ alert('Escribe nombre y link del MP3, JPE'); return; } misMP3.push({titulo:titulo,link:link}); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); document.getElementById('mp3Titulo').value=''; document.getElementById('mp3Link').value=''; alert('✅ MP3 guardado: '+titulo); dibujarMP3(); }
 function borrarMP3(i){ if(!esOwner) return; if(!confirm('¿Borrar este MP3?')) return; misMP3.splice(i,1); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); dibujarMP3(); }
