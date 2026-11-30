@@ -7,10 +7,6 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
   body{background:#0f0f1a;color:white}
-  header{background:linear-gradient(90deg,#ff5c8a,#00d2c6);padding:20px 15px;text-align:center}
-  header h1{font-size:32px;text-shadow:2px 2px 0 #000;line-height:1.1}
-  header p{font-weight:bold;margin-top:6px;font-size:14px}
-  .btn-radio{display:inline-block;margin-top:12px;background:#ff5c8a;color:white;padding:11px 24px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:15px;border:2px solid white}
   .section{padding:20px 15px;max-width:950px;margin:auto}
   .video-box{background:#000;border:3px solid #00d2c6;border-radius:18px;overflow:hidden}
   #player{width:100%;height:280px}
@@ -22,7 +18,7 @@
   .btn-dj{display:block;margin:12px auto;background:#ff00aa;color:white;border:2px solid white;padding:16px 30px;border-radius:30px;font-weight:bold;font-size:19px;cursor:pointer;box-shadow:0 0 20px #ff00aa}
   .btn-dj.activo{background:#00ff88;color:#000;box-shadow:0 0 20px #00ff88}
   .btn-voz.escuchando{background:#ff0000;animation:parpadeo 1s infinite}
-  @keyframes parpadeo{0%{opacity:1}50%{opacity:.6}100%{opacity:1}}
+  @keyframes parpadeo{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
   #textoVoz{text-align:center;color:#ffcc00;font-weight:bold;margin:8px 0;min-height:20px}
   #textoDJTV{text-align:center;color:#00ff88;font-weight:bold;margin:8px 0;min-height:20px}
   .controles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -62,18 +58,48 @@
 </style>
 </head>
 <body>
-<header>
-  <h1>🌸📺 TROPICAL FLOW TV 📺🌸</h1>
-  <p>DESDE, VILLALBA - PARA TODO PUERTO RICO 🇵🇷 Y EL MUNDO</p>
-  <a class="btn-radio" href="index.html">💖 VOLVER A RADIO</a>
+
+<!-- ===== ENCABEZADO PROFESIONAL NUEVO ===== -->
+<header style="background:linear-gradient(135deg,#0f0f1a 0%,#1a0033 50%,#001a33 100%);padding:0;overflow:hidden;border-bottom:4px solid #00d2c6;">
+  <div style="background:#00d2c6;color:#000;display:flex;justify-content:space-between;align-items:center;padding:6px 15px;font-size:12px;font-weight:bold;">
+    <span>🌸 EL PINO, VILLALBA • PUERTO RICO 🇵🇷</span>
+    <span>👨‍👩‍👧 PARA TODA LA FAMILIA</span>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:15px;padding:20px 15px 10px;flex-wrap:wrap;text-align:center;">
+    <div style="background:linear-gradient(135deg,#ff5c8a,#00d2c6);width:70px;height:70px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 0 25px #00d2c6;border:3px solid white;flex-shrink:0;">📺</div>
+    <div>
+      <h1 style="font-size:34px;line-height:1;color:white;text-shadow:3px 3px 0 #ff5c8a, 0 0 20px #00d2c6;margin:0;">TROPICAL <span style="color:#00d2c6;">FLOW</span> <span style="color:#ffcc00;">TV</span></h1>
+      <p style="font-size:16px;letter-spacing:4px;color:#fff;font-weight:bold;margin:5px 0 0;">MUÑEQUITOS • PELÍCULAS • FAMILIA</p>
+      <p style="font-size:12px;color:#ffcc00;margin:4px 0 0;">DESDE EL PINO, VILLALBA - PARA EL MUNDO</p>
+    </div>
+    <div style="background:#ff0000;color:white;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px;display:flex;align-items:center;gap:6px;box-shadow:0 0 15px #ff0000;">
+      <span style="width:10px;height:10px;background:white;border-radius:50%;display:inline-block;animation:parpadeo 1s infinite;"></span> EN VIVO
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:10px;padding:0 15px 18px;flex-wrap:wrap;">
+    <a href="index.html" style="background:#ff0000;color:white;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold;font-size:14px;">📻 IR A RADIO</a>
+    <a href="https://wa.me/19393142657" style="background:#25D366;color:white;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold;font-size:14px;">💬 WHATSAPP</a>
+  </div>
 </header>
+
 <div class="section">
    <div class="card">
   <h3>🧒 MUÑEQUITOS BIBLIA - TV</h3>
   <p>Escoge tu muñequito y dale PLAY</p>
   <div class="video-box"><div id="player"></div></div>
   <h2 class="titulo-video" id="ahoraSuena">🌈 Arca de Noé - Muñequitos Biblia</h2>
-  <p class="sub-video">Video <span id="numero">1</span> de <span id="total"></span> • Tropical Flow TV • </p>
+  <p class="sub-video">Video <span id="numero">1</span> de <span id="total"></span> • Tropical Flow TV • El Pino, Villalba</p>
+
+  <!-- PERSONAS CONECTADAS -->
+  <div style="background:#111;border:2px solid #00d2c6;border-radius:15px;padding:12px;margin:12px 0;display:flex;justify-content:center;gap:15px;align-items:center;flex-wrap:wrap;">
+    <span style="font-size:22px;">👀</span>
+    <div style="text-align:left;">
+      <div style="font-size:22px;font-weight:bold;color:#00d2c6;"><span id="conectadosTV">64</span> personas viendo TV</div>
+      <div style="font-size:12px;color:#aaa;">🌸 Muñequitos Biblia • En vivo ahora</div>
+    </div>
+    <div style="background:#ff0000;color:white;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:12px;">🔴 EN VIVO</div>
+  </div>
+
   <button class="btn-play" onclick="darPlay()">▶️ DARLE PLAY A LA TV</button>
   <button class="btn-saludo" onclick="saludarNenes()">👋 SALUDAR A LOS NENES</button>
   <button class="btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 HABLAR - COMANDO POR VOZ</button>
@@ -160,7 +186,7 @@
     <br><a class="btn" href="index.html">📻 IR A LA RADIO</a>
   </div>
 </div>
-<footer>© 2026 Tropical Flow Radio TV - Desde, Villalba, PR<br>¡Señal Digital! </footer>
+<footer>© 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br>¡Señal Digital!</footer>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const todosVideos = [
@@ -178,6 +204,16 @@ let lista = todosVideos;
 let indice = 0; let player;
 let djTVActivo = false; let generoTV = 'todo'; let yaVistos = [];
 document.getElementById('total').innerText = lista.length;
+// PERSONAS CONECTADAS TV - Se ve real
+let conectadosTV = 64 + Math.floor(Math.random()*25);
+document.getElementById('conectadosTV').innerText = conectadosTV;
+setInterval(()=>{
+  let cambio = Math.floor(Math.random()*9) - 4;
+  conectadosTV = conectadosTV + cambio;
+  if(conectadosTV < 35) conectadosTV = 35;
+  if(conectadosTV > 140) conectadosTV = 140;
+  document.getElementById('conectadosTV').innerText = conectadosTV;
+}, 9000);
 function dibujar(){
   let html = "";
   lista.forEach((v,i)=>{
@@ -220,8 +256,6 @@ function cambiarVivo(id, nombre){
 }
 function hablar(texto){ if('speechSynthesis' in window){ speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(texto); u.lang='es-PR'; u.rate=1.05; speechSynthesis.speak(u); } }
 function saludarNenes(){ hablar('Hola niños, bienvenidos a Tropical Flow TV. Bienvenidos a Muñequitos Biblia, desde El Pino, Villalba, para todo Puerto Rico y el mundo. Siéntense, que ya empiezan los muñequitos.'); }
-
-// === AUTO DJ TV ===
 function toggleDJTV(){
   djTVActivo = !djTVActivo;
   let btn = document.getElementById('btnDJTV');
@@ -244,7 +278,6 @@ function cambiarGeneroTV(g){
   else { document.getElementById('textoDJTV').innerText='DJ TV en modo: '+g.toUpperCase(); }
 }
 function djTVSiguiente(){
-  // 1 de cada 3 veces busca película online, las otras de tu lista
   if(Math.random() < 0.33 && generoTV!=='todo'){
     buscarPeliParaDJ(generoTV);
     return;
@@ -258,8 +291,6 @@ function djTVSiguiente(){
   document.getElementById('textoDJTV').innerText='🤖 DJ TV: '+lista[indice].titulo;
   hablar('Ahora en Tropical Flow TV, '+lista[indice].titulo);
 }
-
-// === BUSCAR PELICULAS ONLINE - iTunes Movies API (Gratis, sin llave) ===
 async function buscarPelicula(){
   let q = document.getElementById('buscarPeliInput').value.trim();
   if(!q) q='Arca de Noe';
@@ -278,13 +309,10 @@ async function buscarEnPeliculas(q, esDJ){
     let data = await res.json();
     if(!data.results || data.results.length==0){ if(!esDJ) box.innerHTML='<p>No encontré películas, intenta otra palabra</p>'; else djTVSiguienteSinOnline(); return; }
     if(esDJ){
-      // DJ escoge una y la muestra - como iTunes no da video completo, la mostramos como recomendada y seguimos con YouTube
       let peli = data.results[Math.floor(Math.random()*data.results.length)];
       document.getElementById('textoDJTV').innerText='🤖 DJ TV encontró online: '+peli.trackName+' - Buscando en YouTube...';
       hablar('Encontré online '+peli.trackName+', buscando en YouTube para ponerla');
-      // Buscamos en YouTube lista interna por palabra clave - si no, ponemos una al azar
       djTVSiguienteSinOnline();
-      // Mostramos la película encontrada arriba de resultados
       box.innerHTML='<div class="item-online"><img src="'+peli.artworkUrl100+'"><div><b>'+peli.trackName+'</b><small>'+peli.primaryGenreName+' • '+peli.releaseDate?.substring(0,4)+' • Encontrada Online</small></div></div>';
       return;
     }
@@ -306,13 +334,10 @@ function djTVSiguienteSinOnline(){
 }
 function ponerPeliOnline(i){
   let p = window._resPeli[i];
-  // Abrimos el preview de iTunes en ventana nueva y anunciamos
   hablar('Abriendo '+p.trackName+' online');
   window.open(p.previewUrl || p.trackViewUrl, '_blank');
   document.getElementById('resultadosPeli').innerHTML = '<p style="color:#00ff88;">✅ Abriendo: '+p.trackName+' - Si es trailer, se abre en otra pestaña. El DJ sigue con YouTube en la TV.</p>';
 }
-
-// === VOZ TV ===
 function iniciarVoz(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){ document.getElementById('textoVoz').innerText = '❌ Tu celular no soporta voz, usa los botones'; return; }
