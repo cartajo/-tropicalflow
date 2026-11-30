@@ -395,7 +395,7 @@ function cambiarVivo(id, nombre){
   document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre;
   document.getElementById('vivoPlayer').scrollIntoView({behavior:'smooth', block:'center'});
 }
-function hablar(texto){ if('speechSynthesis' in window){ speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(texto); u.lang='es-PR'; u.rate=1.05; speechSynthesis.speak(u); } }
+function hablar(texto){ if('speechSynthesis' in window){ speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(texto); u.lang='es-ES'; u.rate=1.05; speechSynthesis.speak(u); } }
 function saludarNenes(){ hablar('Hola niños, bienvenidos a Tropical Flow TV. Bienvenidos a Muñequitos Biblia, desde El Pino, Villalba, para todo Puerto Rico y el mundo. Siéntense, que ya empiezan los muñequitos.'); }
 function elegirPlan(plan){
   document.getElementById('negocioPlan').value = plan;
@@ -460,7 +460,7 @@ async function buscarEnPeliculas(q, esDJ){
 function iniciarVoz(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){ document.getElementById('textoVoz').innerText = '❌ Tu celular no soporta voz, usa los botones'; return; }
-  const rec = new SR(); rec.lang='es-PR'; rec.interimResults=false;
+  const rec = new SR(); rec.lang='es-ES'; rec.interimResults=false;
   const btn = document.getElementById('btnVoz');
   btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO... HABLA AHORA';
   document.getElementById('textoVoz').innerText='🎤 Te escucho...';
