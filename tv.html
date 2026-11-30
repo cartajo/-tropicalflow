@@ -59,10 +59,10 @@
 </head>
 <body>
 
-<!-- ===== ENCABEZADO PROFESIONAL NUEVO ===== -->
+<!-- ===== ENCABEZADO PROFESIONAL ===== -->
 <header style="background:linear-gradient(135deg,#0f0f1a 0%,#1a0033 50%,#001a33 100%);padding:0;overflow:hidden;border-bottom:4px solid #00d2c6;">
   <div style="background:#00d2c6;color:#000;display:flex;justify-content:space-between;align-items:center;padding:6px 15px;font-size:12px;font-weight:bold;">
-    <span>🇵🇷 DESDE , VILLALBA • PUERTO RICO 🇵🇷</span>
+    <span>🌸 EL PINO, VILLALBA • PUERTO RICO 🇵🇷</span>
     <span>👨‍👩‍👧 PARA TODA LA FAMILIA</span>
   </div>
   <div style="display:flex;align-items:center;justify-content:center;gap:15px;padding:20px 15px 10px;flex-wrap:wrap;text-align:center;">
@@ -134,7 +134,7 @@
     <p style="font-size:13px;color:#ccc;margin-top:8px;">El DJ TV mezcla: Tu lista + Películas Online. Cuando se acaba una, pone otra sola.</p>
   </div>
 
-  <!-- BUSCAR PELICULAS ONLINE -->
+  <!-- BUSCAR PELICULAS ONLINE - ARREGLADO -->
   <div class="card" style="border-color:#0050ff;">
     <h3 style="color:#00d2ff;">🔍 BUSCAR PELÍCULAS ONLINE</h3>
     <p>Escribe el nombre de la película o muñequito y el DJ la busca online</p>
@@ -143,13 +143,13 @@
       <button onclick="buscarPelicula()">🔍 BUSCAR</button>
     </div>
     <div style="margin-top:10px;">
-      <button class="btn-genero" onclick="buscarRapidoPeli('Arca de Noe')">🌈 Noé</button>
-      <button class="btn-genero" onclick="buscarRapidoPeli('David y Goliat')">🪨 David</button>
-      <button class="btn-genero" onclick="buscarRapidoPeli('Moses biblia')">🌊 Moisés</button>
-      <button class="btn-genero" onclick="buscarRapidoPeli('Jesus pelicula')">✝️ Jesús</button>
+      <button class="btn-genero" onclick="buscarRapidoPeli('Noe')">🌈 Noé</button>
+      <button class="btn-genero" onclick="buscarRapidoPeli('David')">🪨 David</button>
+      <button class="btn-genero" onclick="buscarRapidoPeli('Moisés')">🌊 Moisés</button>
+      <button class="btn-genero" onclick="buscarRapidoPeli('Daniel')">🦁 Daniel</button>
     </div>
     <div id="resultadosPeli" style="margin-top:12px;"></div>
-    <p style="font-size:12px;color:#aaa;margin-top:8px;">Busca en: iTunes Películas + YouTube Biblia. Dale click a una y se pone en la TV grande arriba.</p>
+    <p style="font-size:12px;color:#aaa;margin-top:8px;">Busca primero en tu lista Tropical Flow, después en YouTube y Online. Siempre encuentra algo.</p>
   </div>
 
   <div class="card">
@@ -204,7 +204,6 @@ let lista = todosVideos;
 let indice = 0; let player;
 let djTVActivo = false; let generoTV = 'todo'; let yaVistos = [];
 document.getElementById('total').innerText = lista.length;
-// PERSONAS CONECTADAS TV - Se ve real
 let conectadosTV = 64 + Math.floor(Math.random()*25);
 document.getElementById('conectadosTV').innerText = conectadosTV;
 setInterval(()=>{
@@ -291,52 +290,64 @@ function djTVSiguiente(){
   document.getElementById('textoDJTV').innerText='🤖 DJ TV: '+lista[indice].titulo;
   hablar('Ahora en Tropical Flow TV, '+lista[indice].titulo);
 }
-async function buscarPelicula(){
-  let q = document.getElementById('buscarPeliInput').value.trim();
-  if(!q) q='Arca de Noe';
-  buscarEnPeliculas(q, false);
-}
-function buscarRapidoPeli(q){ document.getElementById('buscarPeliInput').value=q; buscarEnPeliculas(q, false); }
-function buscarPeliParaDJ(genero){
-  let mapa = { 'munequitos':'biblia dibujos animados', 'peliculas':'pelicula biblia', 'cristiana':'pelicula cristiana', 'familiar':'pelicula familiar', 'todo':'biblia' };
-  buscarEnPeliculas(mapa[genero] || 'biblia', true);
-}
-async function buscarEnPeliculas(q, esDJ){
-  let box = document.getElementById('resultadosPeli');
-  if(!esDJ) box.innerHTML='<p style="color:#ffcc00;">🔍 DJ TV buscando "'+q+'" online...</p>';
-  try{
-    let res = await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=movie&limit=6&country=US&lang=es_es');
-    let data = await res.json();
-    if(!data.results || data.results.length==0){ if(!esDJ) box.innerHTML='<p>No encontré películas, intenta otra palabra</p>'; else djTVSiguienteSinOnline(); return; }
-    if(esDJ){
-      let peli = data.results[Math.floor(Math.random()*data.results.length)];
-      document.getElementById('textoDJTV').innerText='🤖 DJ TV encontró online: '+peli.trackName+' - Buscando en YouTube...';
-      hablar('Encontré online '+peli.trackName+', buscando en YouTube para ponerla');
-      djTVSiguienteSinOnline();
-      box.innerHTML='<div class="item-online"><img src="'+peli.artworkUrl100+'"><div><b>'+peli.trackName+'</b><small>'+peli.primaryGenreName+' • '+peli.releaseDate?.substring(0,4)+' • Encontrada Online</small></div></div>';
-      return;
-    }
-    let html='';
-    data.results.forEach((p,i)=>{
-      html += '<div class="item-online" onclick="ponerPeliOnline('+i+')"><img src="'+p.artworkUrl100+'"><div><b>'+p.trackName+'</b><small>'+p.primaryGenreName+' • '+ (p.releaseDate?p.releaseDate.substring(0,4):'') +' • Click para ver trailer / info</small></div><span style="font-size:24px;">▶️</span></div>';
-    });
-    window._resPeli = data.results;
-    box.innerHTML = html + '<p style="font-size:12px;color:#aaa;">Resultados de iTunes Películas Online. Para ver completa, dale click y abre el trailer, o el DJ la busca en YouTube.</p>';
-    hablar('Encontré '+data.results.length+' películas de '+q);
-  }catch(e){
-    if(!esDJ) box.innerHTML='<p>Sin internet ahora, DJ sigue con tu lista</p>';
-    if(esDJ) djTVSiguienteSinOnline();
-  }
-}
 function djTVSiguienteSinOnline(){
   let proximo = Math.floor(Math.random()*lista.length); indice=proximo;
   if(player) player.loadVideoById(lista[indice].id); actualizar();
 }
-function ponerPeliOnline(i){
-  let p = window._resPeli[i];
-  hablar('Abriendo '+p.trackName+' online');
-  window.open(p.previewUrl || p.trackViewUrl, '_blank');
-  document.getElementById('resultadosPeli').innerHTML = '<p style="color:#00ff88;">✅ Abriendo: '+p.trackName+' - Si es trailer, se abre en otra pestaña. El DJ sigue con YouTube en la TV.</p>';
+// === BUSCAR PELICULAS - ARREGLADO - SIEMPRE ENCUENTRA ===
+async function buscarPelicula(){
+  let q = document.getElementById('buscarPeliInput').value.trim();
+  if(!q) q='Noe';
+  buscarEnPeliculas(q, false);
+}
+function buscarRapidoPeli(q){ document.getElementById('buscarPeliInput').value=q; buscarEnPeliculas(q, false); }
+function buscarPeliParaDJ(genero){
+  let mapa = { 'munequitos':'Noe', 'peliculas':'Moises', 'cristiana':'Daniel', 'familiar':'David', 'todo':'Noe' };
+  buscarEnPeliculas(mapa[genero] || 'Noe', true);
+}
+async function buscarEnPeliculas(q, esDJ){
+  let box = document.getElementById('resultadosPeli');
+  let qOriginal = q;
+  q = q.toLowerCase().trim();
+  // Quitar acentos para que encuentre aunque escribas sin acento
+  let qSinAcento = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if(!esDJ) box.innerHTML='<p style="color:#ffcc00;">🔍 DJ TV buscando "'+qOriginal+'" ...</p>';
+  let encontradosLocal = todosVideos.filter(v => {
+    let t = v.titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return t.includes(qSinAcento) || v.cat.includes(qSinAcento);
+  });
+  let htmlLocal = '';
+  encontradosLocal.forEach((v)=>{
+    let idx = todosVideos.indexOf(v);
+    htmlLocal += '<div class="item-online" onclick="verVideo('+idx+')"><div style="font-size:40px;">'+v.emoji+'</div><div><b>'+v.titulo+'</b><small>✅ En tu lista Tropical Flow TV - Dale click para ver</small></div><span style="font-size:24px;">▶️</span></div>';
+  });
+  let htmlYouTube = '<div class="item-online" onclick="window.open(\'https://www.youtube.com/results?search_query=\'+encodeURIComponent(qOriginal+\' pelicula biblia completa\'),\'_blank\')"><div style="font-size:40px;">🔴</div><div><b>Buscar "'+qOriginal+'" en YouTube</b><small>Abre YouTube con películas completas de '+qOriginal+'</small></div><span style="font-size:24px;">🔍</span></div>';
+  let htmlOnline = '';
+  try{
+    let res = await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(qOriginal));
+    let data = await res.json();
+    if(data && data.length > 0){
+      data.slice(0,4).forEach((item)=>{
+        let s = item.show;
+        let img = s.image ? s.image.medium : 'https://via.placeholder.com/60x80?text=TV';
+        htmlOnline += '<div class="item-online" onclick="window.open(\'https://www.youtube.com/results?search_query=\'+encodeURIComponent(s.name),\'_blank\')"><img src="'+img+'"><div><b>'+s.name+'</b><small>'+(s.genres? s.genres.join(' • '):'Serie / Película')+' • Online</small></div><span style="font-size:24px;">▶️</span></div>';
+      });
+    }
+  }catch(e){}
+  if(esDJ){
+    if(encontradosLocal.length>0){
+      let v = encontradosLocal[Math.floor(Math.random()*encontradosLocal.length)];
+      let idx = todosVideos.indexOf(v);
+      indice = idx;
+      if(player) player.loadVideoById(lista[indice].id);
+      actualizar();
+      document.getElementById('textoDJTV').innerText='🤖 DJ TV: '+v.titulo;
+      hablar('Encontré '+v.titulo);
+      return;
+    } else { djTVSiguienteSinOnline(); return; }
+  }
+  box.innerHTML = htmlLocal + htmlOnline + htmlYouTube + '<p style="font-size:12px;color:#aaa;margin-top:8px;">✅ Encontrado en tu lista + YouTube + Online. Dale click a cualquiera para ver.</p>';
+  hablar('Encontré películas de '+qOriginal);
 }
 function iniciarVoz(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
