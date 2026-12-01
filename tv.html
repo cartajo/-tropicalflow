@@ -409,8 +409,46 @@ function cambiarVivo(id, nombre){
   document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre;
   document.getElementById('vivoPlayer').scrollIntoView({behavior:'smooth', block:'center'});
 }
+// --- VOZ ARREGLADA PARA DESKTOP - GEMELO ---
 let vozActiva = false;
-function hablar(texto){ try{ if('speechSynthesis' in window){ if(vozActiva) return; speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(texto); u.lang='es-ES'; u.rate=1.05; speechSynthesis.speak(u); } }catch(e){} }
+let vozBloqueadaHasta = 0;
+function hablar(texto){
+  try{
+    if(!('speechSynthesis' in window)){ alert('Este navegador no tiene voz. Usa Chrome.'); return; }
+    // Si el mic está escuchando, no hables encima, espera 1 seg
+    if(vozActiva){
+      setTimeout(()=>hablar(texto), 1200);
+      return;
+    }
+    speechSynthesis.cancel();
+    // Truco para Desktop Chrome: a veces la primera voz no suena si no hay pausa
+    setTimeout(()=>{
+      let u = new SpeechSynthesisUtterance(texto);
+      u.lang = 'es-ES';
+      u.rate = 1.0;
+      u.volume = 1;
+      // Busca una voz en español si hay
+      let voces = speechSynthesis.getVoices();
+      let vozES = voces.find(v => v.lang && v.lang.toLowerCase().includes('es'));
+      if(vozES) u.voice = vozES;
+      u.onend = ()=>{ vozBloqueadaHasta = 0; };
+      u.onerror = ()=>{ vozBloqueadaHasta = 0; };
+      speechSynthesis.speak(u);
+    }, 100);
+  }catch(e){ console.log('Error voz', e); }
+}
+function forzarVoz(){
+  // Esto desbloquea la voz en Desktop - Chrome exige 1 click primero
+  try{ if('speechSynthesis' in window){ speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } }catch(e){}
+}
+function saludarNenes(){
+  forzarVoz();
+  hablar('Hola niños, bienvenidos a Tropical Flow TV. Bienvenidos a Muñequitos Biblia, desde El Pino, Villalba, para todo Puerto Rico y el mundo. Siéntense, que ya empiezan los muñequitos.');
+}
+function saludarDJ(){
+  forzarVoz();
+  hablar('Bienvenido a Tropical Flow Radio, desde El Pino, Villalba, para todo Puerto Rico y el mundo.');
+}
 function saludarNenes(){ hablar('Hola niños, bienvenidos a Tropical Flow TV. Bienvenidos a Muñequitos Biblia, desde El Pino, Villalba, para todo Puerto Rico y el mundo. Siéntense, que ya empiezan los muñequitos.'); }
 function elegirPlan(plan){
   document.getElementById('negocioPlan').value = plan;
@@ -524,9 +562,10 @@ function procesarComandoVoz(dicho){
   else { hablar('No te entendí, dime DJ TV, siguiente, busca Noé, muñequitos o películas'); }
 }
 function iniciarVoz(){
+  forzarVoz();
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){
-    document.getElementById('textoVoz').innerText = '⚠️ iPhone no tiene voz. Usa el botón de ESCRIBIR COMANDO abajo.';
+    document.getElementById('textoVoz').innerText = '⚠️ Desktop sin voz? Usa GOOGLE CHROME. En iPhone usa ESCRIBIR COMANDO.';
     toggleCajaComando();
     return;
   }
@@ -545,10 +584,10 @@ function iniciarVoz(){
     procesarComandoVoz(dicho);
   };
   rec.onerror = function(e){
-    if(e.error=='not-allowed') document.getElementById('textoVoz').innerText='❌ Mic BLOQUEADO. Dale al candado 🔒 > Micrófono > Permitir y refresca con F5';
+    if(e.error=='not-allowed') document.getElementById('textoVoz').innerText='❌ Mic BLOQUEADO. Arriba en la barra, dale al candado 🔒 > Micrófono > Permitir y dale F5';
     else if(e.error=='no-speech') document.getElementById('textoVoz').innerText='❌ No te escuché. Habla más cerca y más fuerte';
     else if(e.error=='aborted') document.getElementById('textoVoz').innerText='Se cortó. Dale otra vez a HABLAR.';
-    else document.getElementById('textoVoz').innerText='❌ Error: '+e.error+' - Usa GOOGLE CHROME';
+    else document.getElementById('textoVoz').innerText='❌ Error: '+e.error+' - Usa GOOGLE CHROME en Desktop';
   };
   rec.onend = function(){ vozActiva=false; btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
 }
