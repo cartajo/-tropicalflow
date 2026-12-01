@@ -15,7 +15,6 @@
   nav a{color:#ffcc00;text-decoration:none;font-weight:bold}
   .hero{text-align:center;padding:25px 15px;background:#1a1a1a}
   .hero h2{font-size:32px;color:#ffcc00;text-shadow:3px 3px 0 #000;line-height:1.1}
-  .hero p{margin-top:10px}
   .btn{display:inline-block;margin-top:18px;background:#ff0000;color:white;padding:13px 26px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:17px}
   .btn2{background:#ffcc00;color:black;margin-left:10px}
   .section{padding:22px 15px;max-width:900px;margin:auto}
@@ -27,31 +26,28 @@
   .btn-play{background:#25D366;color:white;border:none;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:12px 0;cursor:pointer}
   .btn-voz{background:#7b2ff7;color:white;border:2px solid white;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer;box-shadow:0 0 15px #7b2ff7}
   .btn-voz.escuchando{background:#ff0000;animation:parpadeo 1s infinite}
+  .btn-saludo{background:#ffcc00;color:#000;border:none;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:18px;margin:8px 0;cursor:pointer}
   @keyframes parpadeo{0%{opacity:1}50%{opacity:.6}100%{opacity:1}}
   #textoVoz{font-size:14px;color:#ffcc00;min-height:20px;margin-top:8px;font-weight:bold}
 </style>
 </head>
 <body>
-
 <header>
   <h1>🎵 TROPICAL FLOW RADIO TV 📻</h1>
   <p>DESDE , VILLALBA - PARA TODO PUERTO RICO 🇵🇷 Y EL MUNDO</p>
   <a class="btn-tv" href="tv.html">📺 IR A TV - Muñequitos Biblia</a>
 </header>
-
 <nav>
   <a href="#inicio">INICIO</a>
   <a href="#musica">MÚSICA</a>
   <a href="#contacto">CONTACTO</a>
   <a href="tv.html">📺 TV</a>
 </nav>
-
 <div class="hero" id="inicio">
   <h2>🎶 TROPICAL FLOW RADIO 🎶</h2>
   <a class="btn" href="#musica">▶️ ESCUCHAR AHORA</a>
   <a class="btn btn2" href="tv.html">📺 VER TV</a>
 </div>
-
 <div class="section" id="musica">
   <div class="card">
     <h3>🎧 AHORA SONANDO</h3>
@@ -59,6 +55,7 @@
 <h3 id="ahoraSuena" style="color:#fff; margin:10px 0; text-align:center;">🎵 Cargando Radio...</h3>
 <div style="text-align:center;">
 <button class="btn-play" onclick="darPlay()">▶️ DARLE PLAY A LA RADIO</button><br>
+<button class="btn-saludo" onclick="saludarDJ()">👋 SALUDAR - DJ TROPICAL</button><br>
 <button class="btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 HABLAR - COMANDO POR VOZ</button>
 <p id="textoVoz">👆 Dale a HABLAR y di: "Siguiente", "Pausa", "Play", "Ir a TV"</p>
 <br>
@@ -72,16 +69,15 @@ const lista = ["GQ2ZLGRsRk4","RBE8A9rAj8Y","XYe0ZHVvVig","h86xW_G-j4s","5pKPlIlQ
 let indice = 0; let player;
 document.getElementById('total').innerText = lista.length;
 function onYouTubeIframeAPIReady(){ player = new YT.Player('player', { height: '220', width: '100%', videoId: lista[0], playerVars: { autoplay: 1, controls: 1, playsinline: 1, rel: 0 }, events: { onStateChange: onPlayerStateChange, onError: onPlayerError } }); actualizar(); }
-function onPlayerStateChange(event){ if(event.data == YT.PlayerState.ENDED){ siguiente(); } }
-function onPlayerError(event){ siguiente(); }
+function onPlayerStateChange(event){ if(event.data == YT.PlayerState.ENDED){ siguiente(true); } }
+function onPlayerError(event){ siguiente(true); }
 function actualizar(){ document.getElementById('numero').innerText = indice + 1; document.getElementById('ahoraSuena').innerText = '🎵 Sonando ahora: Canción ' + (indice+1); }
 function darPlay(){ if(player && player.playVideo){ player.playVideo(); } }
 function pausar(){ if(player && player.pauseVideo){ player.pauseVideo(); } }
-function siguiente(){ if(!player) return; indice = (indice + 1) % lista.length; player.loadVideoById(lista[indice]); actualizar(); }
-function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; player.loadVideoById(lista[indice]); actualizar(); }
-
-// --- COMANDOS POR VOZ - RADIO ---
-function hablar(texto){ if('speechSynthesis' in window){ let u = new SpeechSynthesisUtterance(texto); u.lang='es-PR'; u.rate=1.1; speechSynthesis.speak(u); } }
+function siguiente(auto=false){ if(!player) return; indice = (indice + 1) % lista.length; player.loadVideoById(lista[indice]); actualizar(); if(!auto) hablar('Ahora sonando, canción número ' + (indice+1) + ', en Tropical Flow'); }
+function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; player.loadVideoById(lista[indice]); actualizar(); hablar('Canción anterior, número ' + (indice+1)); }
+function hablar(texto){ if('speechSynthesis' in window){ speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(texto); u.lang='es-PR'; u.rate=1.05; speechSynthesis.speak(u); } }
+function saludarDJ(){ hablar('Bienvenido a Tropical Flow Radio, desde El Pino, Villalba, para todo Puerto Rico y el mundo. Tu radio, tu familia. Dale play y goza con nosotros.'); document.getElementById('textoVoz').innerText='🎤 DJ Tropical saludando...'; }
 function iniciarVoz(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){ document.getElementById('textoVoz').innerText = '❌ Tu celular no soporta voz, usa los botones'; return; }
@@ -94,12 +90,13 @@ function iniciarVoz(){
     let dicho = e.results[0][0].transcript.toLowerCase();
     document.getElementById('textoVoz').innerText = 'Dijiste: "'+dicho+'"';
     btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ';
-    if(dicho.includes('siguiente') || dicho.includes('otra') || dicho.includes('proxima') || dicho.includes('próxima')){ siguiente(); hablar('Siguiente canción'); }
-    else if(dicho.includes('anterior') || dicho.includes('antes') || dicho.includes('atras')){ anterior(); hablar('Canción anterior'); }
+    if(dicho.includes('siguiente') || dicho.includes('otra') || dicho.includes('proxima') || dicho.includes('próxima')){ siguiente(); }
+    else if(dicho.includes('anterior') || dicho.includes('antes') || dicho.includes('atras')){ anterior(); }
     else if(dicho.includes('pausa') || dicho.includes('para') || dicho.includes('deten') || dicho.includes('silencio')){ pausar(); hablar('Pausado'); }
+    else if(dicho.includes('saluda') || dicho.includes('hola') || dicho.includes('saludo')){ saludarDJ(); }
     else if(dicho.includes('play') || dicho.includes('pon') || dicho.includes('suena') || dicho.includes('musica') || dicho.includes('música') || dicho.includes('empieza')){ darPlay(); hablar('Poniendo la radio'); }
     else if(dicho.includes('tv') || dicho.includes('tele') || dicho.includes('muñequito') || dicho.includes('biblia')){ hablar('Vamos para la TV'); setTimeout(()=>{ window.location.href='tv.html'; },800); }
-    else { hablar('No te entendí, dime siguiente, anterior, play o pausa'); }
+    else { hablar('No te entendí, dime siguiente, anterior, play, saluda o pausa'); }
   };
   rec.onerror = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; document.getElementById('textoVoz').innerText='No te escuché, inténtalo otra vez'; };
   rec.onend = function(){ btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
@@ -107,7 +104,6 @@ function iniciarVoz(){
 </script>
   </div>
 </div>
-
 <div class="section" id="contacto" style="text-align:center;">
   <div class="card">
     <h3>📻 PIDE TU CANCIÓN</h3>
@@ -118,11 +114,7 @@ function iniciarVoz(){
     <a class="btn" href="tv.html">📺 IR A TROPICAL FLOW TV</a>
   </div>
 </div>
-
-<footer>
-  © 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br>
-</footer>
-
+<footer>© 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br></footer>
 </body>
 </html>
 
