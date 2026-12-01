@@ -214,8 +214,46 @@ function darPlay(){ if(player) player.playVideo(); else alert('Dale PLAY en el v
 function pausar(){ if(player) player.pauseVideo(); }
 function siguiente(auto=false){ if(!player) return; indice=(indice+1)%lista.length; player.loadVideoById(lista[indice]); actualizar(); if(!auto) hablar('Ahora sonando, canción '+(indice+1)); }
 function anterior(){ if(!player) return; indice=(indice-1+lista.length)%lista.length; player.loadVideoById(lista[indice]); actualizar(); }
-let vozActiva=false;
-function hablar(t){ try{ if('speechSynthesis' in window){ if(vozActiva) return; speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang='es-ES'; u.rate=1.05; speechSynthesis.speak(u); } }catch(e){} }
+// --- VOZ ARREGLADA PARA DESKTOP - GEMELO ---
+let vozActiva = false;
+let vozBloqueadaHasta = 0;
+function hablar(texto){
+  try{
+    if(!('speechSynthesis' in window)){ alert('Este navegador no tiene voz. Usa Chrome.'); return; }
+    // Si el mic está escuchando, no hables encima, espera 1 seg
+    if(vozActiva){
+      setTimeout(()=>hablar(texto), 1200);
+      return;
+    }
+    speechSynthesis.cancel();
+    // Truco para Desktop Chrome: a veces la primera voz no suena si no hay pausa
+    setTimeout(()=>{
+      let u = new SpeechSynthesisUtterance(texto);
+      u.lang = 'es-ES';
+      u.rate = 1.0;
+      u.volume = 1;
+      // Busca una voz en español si hay
+      let voces = speechSynthesis.getVoices();
+      let vozES = voces.find(v => v.lang && v.lang.toLowerCase().includes('es'));
+      if(vozES) u.voice = vozES;
+      u.onend = ()=>{ vozBloqueadaHasta = 0; };
+      u.onerror = ()=>{ vozBloqueadaHasta = 0; };
+      speechSynthesis.speak(u);
+    }, 100);
+  }catch(e){ console.log('Error voz', e); }
+}
+function forzarVoz(){
+  // Esto desbloquea la voz en Desktop - Chrome exige 1 click primero
+  try{ if('speechSynthesis' in window){ speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } }catch(e){}
+}
+function saludarNenes(){
+  forzarVoz();
+  hablar('Hola niños, bienvenidos a Tropical Flow TV. Bienvenidos a Muñequitos Biblia, desde El Pino, Villalba, para todo Puerto Rico y el mundo. Siéntense, que ya empiezan los muñequitos.');
+}
+function saludarDJ(){
+  forzarVoz();
+  hablar('Bienvenido a Tropical Flow Radio, desde El Pino, Villalba, para todo Puerto Rico y el mundo.');
+}
 function saludarDJ(){ hablar('Bienvenido a Tropical Flow Radio, desde El Pino, Villalba, para todo Puerto Rico y el mundo.'); }
 function toggleDJ(){ djActivo=!djActivo; let btn=document.getElementById('btnDJ'); if(djActivo){ btn.classList.add('activo'); btn.innerText='🟢 AUTO DJ ENCENDIDO'; hablar('Auto DJ encendido.'); yaSonaron=[]; djSiguiente(); } else { btn.classList.remove('activo'); btn.innerText='🤖 ENCENDER AUTO DJ'; hablar('Auto DJ apagado.'); } }
 function cambiarGenero(g){ generoActual=g; document.querySelectorAll('.btn-genero').forEach(b=>b.classList.remove('activo')); let id='gen-'+g; if(document.getElementById(id)) document.getElementById(id).classList.add('activo'); if(djActivo) djSiguiente(); }
@@ -277,29 +315,34 @@ function procesarComandoVoz(dicho){
   else { hablar('No te entendí, dime DJ, siguiente, busca salsa, pausa o TV'); }
 }
 function iniciarVoz(){
+  forzarVoz();
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ document.getElementById('textoVoz').innerText='⚠️ iPhone no tiene voz. Usa el botón de ESCRIBIR COMANDO abajo.'; toggleCajaComando(); return; }
+  if(!SR){
+    document.getElementById('textoVoz').innerText = '⚠️ Desktop sin voz? Usa GOOGLE CHROME. En iPhone usa ESCRIBIR COMANDO.';
+    toggleCajaComando();
+    return;
+  }
   if(vozActiva){ document.getElementById('textoVoz').innerText='⚠️ Ya estoy escuchando, habla ahora...'; return; }
   try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
   const rec = new SR();
   rec.lang='es-ES'; rec.interimResults=false; rec.continuous=false; rec.maxAlternatives=1;
-  const btn=document.getElementById('btnVoz');
-  vozActiva=true;
+  const btn = document.getElementById('btnVoz');
+  vozActiva = true;
   btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO... HABLA FUERTE AHORA';
   document.getElementById('textoVoz').innerText='🎤 Te escucho... di SIGUIENTE fuerte y cerca';
   try{ rec.start(); }catch(e){ vozActiva=false; btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; return; }
-  rec.onresult=function(e){
-    let dicho=e.results[0][0].transcript.toLowerCase();
-    document.getElementById('textoVoz').innerText='Dijiste: "'+dicho+'"';
+  rec.onresult = function(e){
+    let dicho = e.results[0][0].transcript.toLowerCase();
+    document.getElementById('textoVoz').innerText = 'Dijiste: "'+dicho+'"';
     procesarComandoVoz(dicho);
   };
-  rec.onerror=function(e){
-    if(e.error=='not-allowed') document.getElementById('textoVoz').innerText='❌ Mic BLOQUEADO. Dale al candado 🔒 > Micrófono > Permitir y refresca con F5';
+  rec.onerror = function(e){
+    if(e.error=='not-allowed') document.getElementById('textoVoz').innerText='❌ Mic BLOQUEADO. Arriba en la barra, dale al candado 🔒 > Micrófono > Permitir y dale F5';
     else if(e.error=='no-speech') document.getElementById('textoVoz').innerText='❌ No te escuché. Habla más cerca y más fuerte';
     else if(e.error=='aborted') document.getElementById('textoVoz').innerText='Se cortó. Dale otra vez a HABLAR.';
-    else document.getElementById('textoVoz').innerText='❌ Error: '+e.error+' - Usa GOOGLE CHROME';
+    else document.getElementById('textoVoz').innerText='❌ Error: '+e.error+' - Usa GOOGLE CHROME en Desktop';
   };
-  rec.onend=function(){ vozActiva=false; btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
+  rec.onend = function(){ vozActiva=false; btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
 }
 let misMP3=[]; try{ misMP3=JSON.parse(localStorage.getItem('misMP3JPE')||'[]'); }catch(e){ misMP3=[]; }
 function agregarMP3(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let titulo=document.getElementById('mp3Titulo').value.trim(); let link=document.getElementById('mp3Link').value.trim(); if(!titulo||!link){ alert('Escribe nombre y link del MP3, JPE'); return; } misMP3.push({titulo:titulo,link:link}); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); document.getElementById('mp3Titulo').value=''; document.getElementById('mp3Link').value=''; alert('✅ MP3 guardado: '+titulo); dibujarMP3(); }
