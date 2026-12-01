@@ -1,0 +1,24 @@
+{
+  "name": "Tropical Flow TV - El Pino, Villalba",
+  "short_name": "Flow TV",
+  "description": "Muñequitos Biblia, Películas y Familia - Desde El Pino, Villalba para el mundo",
+  "start_url": "./tv.html",
+  "display": "standalone",
+  "background_color": "#0f0f1a",
+  "theme_color": "#00d2c6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
