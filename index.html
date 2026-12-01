@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff2d92">
+<link rel="apple-touch-icon" href="tropical-flow.jpg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Tropical Flow Radio - El Pino, Villalba</title>
@@ -47,9 +50,7 @@ footer{background:#111;text-align:center;padding:12px 8px;font-size:11px;color:#
 .reloj{position:fixed;top:4px;right:4px;background:#000;border:1px solid #00d2c6;border-radius:9px;padding:4px 6px;text-align:center;z-index:999;box-shadow:0 0 8px #00d2c6}
 .reloj .hora{font-size:12px;font-weight:bold;color:#00d2c6;line-height:1}
 .reloj .fecha{font-size:8px;color:#fff;line-height:1.2}
-/* COMPACTO DESKTOP - queda finito como APP */
 @media(min-width:768px){ .section{max-width:540px} header h1{font-size:22px} .hero h2{font-size:22px} }
-/* iPhone chiquito y Android chiquito */
 @media(max-width:360px){ header h1{font-size:17px} header p{font-size:10px} .hero h2{font-size:17px} .card{padding:8px 7px} .btn-play,.btn-voz,.btn-saludo,.btn-dj{font-size:13px;padding:8px 12px} .buscador input{font-size:12px} }
 </style>
 </head>
@@ -59,6 +60,7 @@ footer{background:#111;text-align:center;padding:12px 8px;font-size:11px;color:#
   <h1>🎵 TROPICAL FLOW RADIO TV 📻</h1>
   <p>DESDE EL PINO, VILLALBA - PARA TODO PUERTO RICO 🇵🇷 Y EL MUNDO</p>
   <a class="btn-tv" href="tv.html">📺 IR A TV - Muñequitos Biblia</a>
+  <button id="btnInstalar" style="display:block; width:100%; max-width:320px; margin:8px auto 0; padding:12px; background:#ff2d92; color:white; border:2px solid white; border-radius:20px; font-weight:bold; font-size:14px; cursor:pointer;">📲 BAJAR APP - TROPICAL FLOW</button>
   <div style="margin-top:6px;"><button id="btnOwner" onclick="modoOwner()" style="background:#000;color:#ffcc00;border:2px solid #ffcc00;padding:6px 12px;border-radius:16px;font-weight:bold;cursor:pointer;font-size:12px;">🔒 SOY EL OWNER - JPE</button><p id="textoOwner" style="font-size:11px;color:#fff;margin-top:3px;">👀 Visitante: Solo puede escuchar</p></div>
 </header>
 <nav><a href="#inicio">INICIO</a><a href="#musica">MÚSICA</a><a href="#contacto">CONTACTO</a><a href="tv.html">📺 TV</a></nav>
@@ -260,6 +262,24 @@ function agregarMP3(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let tit
 function borrarMP3(i){ if(!esOwner) return; if(!confirm('¿Borrar este MP3?')) return; misMP3.splice(i,1); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); dibujarMP3(); }
 function dibujarMP3(){ let box=document.getElementById('listaMP3'); if(!box) return; if(misMP3.length==0){ box.innerHTML='<p style="color:#aaa;font-size:12px;">Aún no hay MP3. Pronto JPE subirá sus canciones propias.</p>'; return; } let html='<h3 style="color:#ffcc00;">⬇️ BAJA MIS CANCIONES EN MP3</h3>'; misMP3.forEach((m,i)=>{ let btnB=esOwner?'<button onclick="borrarMP3('+i+')" style="background:#ff0000;color:white;border:none;padding:6px 10px;border-radius:12px;font-weight:bold;cursor:pointer;font-size:12px;">🗑️</button>':''; html+='<div class="item-online"><div style="font-size:26px;">🎵</div><div style="flex:1;"><b>'+m.titulo+'</b><small>MP3 Legal • De JPE</small></div><a href="'+m.link+'" target="_blank" download style="background:#00ff88;color:#000;padding:7px 10px;border-radius:12px;font-weight:bold;text-decoration:none;font-size:12px;">⬇️ BAJAR MP3</a> '+btnB+'</div>'; }); box.innerHTML=html; }
 dibujarMP3();
+// --- BOTON BAJAR APP ---
+let deferredPrompt;
+const btnInstalar = document.getElementById('btnInstalar');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+if(btnInstalar){
+  btnInstalar.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      alert('Para bajar la App:\n\n1. Dale a los 3 puntitos de arriba ⋮\n2. Dale a "Agregar a pantalla principal"\n3. Dale a "Instalar"\n\n¡Y ya tienes Tropical Flow en tu celular! 🇵🇷');
+    }
+  });
+}
 </script>
 </body>
 </html>
