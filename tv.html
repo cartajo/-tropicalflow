@@ -38,7 +38,10 @@
   .rec span{font-size:38px;display:block}
   .rec b{display:block;margin-top:6px;color:#ffcc00;font-size:14px}
   .rec small{color:#aaa;font-size:12px}
-  .lista-videos{margin-top:12px;text-align:left}
+  .lista-videos{margin-top:12px;text-align:left;max-height:320px;overflow-y:auto;padding-right:4px}
+  .lista-videos::-webkit-scrollbar{width:8px}
+  .lista-videos::-webkit-scrollbar-thumb{background:#ff5c8a;border-radius:10px}
+  .btn-ver-lista{display:block;margin:12px auto;background:#ff5c8a;color:white;border:2px solid white;padding:12px 22px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 0 15px #ff5c8a}
   .item-video{display:flex;gap:10px;align-items:center;background:#222;border-radius:12px;padding:10px;margin-bottom:8px;cursor:pointer;border:1px solid #444}
   .item-video.activo{background:#ff5c8a;border-color:white}
   .item-video .emoji{font-size:28px}
@@ -136,11 +139,12 @@
     <button id="cat-anuncios" onclick="filtrar('anuncios')">📢 Anuncios</button>
   </div>
   <div class="lista-videos" id="listaVideos"></div>
+  <button class="btn-ver-lista" id="btnVerLista" onclick="toggleLista()">👁️ VER TODA LA LISTA</button>
   </div>
 
   <div class="card" style="border-color:#0050ff;">
     <h3 style="color:#00d2ff;">🔍 BUSCAR PELÍCULAS ONLINE</h3>
-    <p>Escribe el nombre de la película o muñequito y el DJ la busca online</p>
+    <p>Escribe el nombre y se pone directo en TU TV arriba, sin salirte.</p>
     <div class="buscador">
       <input id="buscarPeliInput" placeholder="Ej: Arca de Noé, David y Goliat, Moisés...">
       <button onclick="buscarPelicula()">🔍 BUSCAR</button>
@@ -356,13 +360,20 @@ document.getElementById('total').innerText = lista.length;
 let conectadosTV = 64 + Math.floor(Math.random()*25);
 document.getElementById('conectadosTV').innerText = conectadosTV;
 setInterval(()=>{ let cambio = Math.floor(Math.random()*9) - 4; conectadosTV = conectadosTV + cambio; if(conectadosTV < 35) conectadosTV = 35; if(conectadosTV > 140) conectadosTV = 140; document.getElementById('conectadosTV').innerText = conectadosTV; }, 9000);
+let listaExpandida = false;
+function toggleLista(){ listaExpandida = !listaExpandida; dibujar(); let btn=document.getElementById('btnVerLista'); if(listaExpandida){ btn.innerText='🙈 ESCONDER LISTA - DEJAR CORTITA'; } else { btn.innerText='👁️ VER TODA LA LISTA ( '+lista.length+' videos )'; document.getElementById('listaVideos').scrollIntoView({behavior:'smooth', block:'start'}); } }
 function dibujar(){
   let html = "";
-  lista.forEach((v,i)=>{
+  let cuantos = listaExpandida ? lista.length : 5;
+  for(let i=0; i<cuantos && i<lista.length; i++){
+    let v=lista[i];
     let btnBorrar = esOwner ? '<button onclick="borrarVideoGuardado(\''+v.id+'\')" style="background:#ff0000;color:white;border:none;padding:5px 10px;border-radius:15px;font-weight:bold;cursor:pointer;margin-left:6px;">🗑️</button>' : '';
     html += '<div class="item-video '+(i==indice?'activo':'')+'" onclick="verVideo('+i+')"><span class="emoji">'+v.emoji+'</span><div style="flex:1;"><b>'+v.titulo+'</b><small>'+v.cat+'</small></div>'+btnBorrar+'</div>';
-  });
+  }
+  if(!listaExpandida && lista.length > 5){ html += '<p style="text-align:center;color:#ffcc00;font-weight:bold;padding:10px;">... y ' + (lista.length - 5) + ' videos más abajo 👇<br>Dale a VER TODA LA LISTA</p>'; }
   document.getElementById('listaVideos').innerHTML = html;
+  let btnVer=document.getElementById('btnVerLista');
+  if(btnVer && !listaExpandida) btnVer.innerText='👁️ VER TODA LA LISTA ( '+lista.length+' videos )';
 }
 dibujar(); actualizarTotalVideos(); actualizarVistaOwner();
 function onYouTubeIframeAPIReady(){
@@ -379,9 +390,9 @@ function actualizar(){
 }
 function darPlay(){ if(player && player.playVideo){ player.playVideo(); } else { alert('Dale PLAY en el video, JPE'); } }
 function pausar(){ if(player && player.pauseVideo){ player.pauseVideo(); } }
-function verVideo(i){ indice = i; if(player){ player.loadVideoById(lista[indice].id); } actualizar(); hablar('Ahora viendo ' + lista[indice].titulo); window.scrollTo({top:0, behavior:'smooth'}); }
-function siguiente(){ if(!player) return; indice = (indice + 1) % lista.length; player.loadVideoById(lista[indice].id); actualizar(); hablar('Siguiente video, ' + lista[indice].titulo); }
-function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; player.loadVideoById(lista[indice].id); actualizar(); hablar('Video anterior'); }
+function verVideo(i){ indice = i; if(player){ if(lista[indice].id.startsWith('BUSQUEDA:')){ let q=lista[indice].id.replace('BUSQUEDA:',''); reproducirBusquedaYouTube(q); return; } player.loadVideoById(lista[indice].id); } actualizar(); hablar('Ahora viendo ' + lista[indice].titulo); window.scrollTo({top:0, behavior:'smooth'}); }
+function siguiente(){ if(!player) return; indice = (indice + 1) % lista.length; if(lista[indice].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[indice].id.replace('BUSQUEDA:','')); return; } player.loadVideoById(lista[indice].id); actualizar(); hablar('Siguiente video, ' + lista[indice].titulo); }
+function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; if(lista[indice].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[indice].id.replace('BUSQUEDA:','')); return; } player.loadVideoById(lista[indice].id); actualizar(); hablar('Video anterior'); }
 function filtrar(cat){
   document.querySelectorAll('.categorias button').forEach(b=>b.classList.remove('activo'));
   if(cat=='todos'){ document.getElementById('cat-todos').classList.add('activo'); lista = todosVideos; }
@@ -391,14 +402,13 @@ function filtrar(cat){
   if(cat=='programas'){ document.getElementById('cat-programas').classList.add('activo'); lista = todosVideos.filter(v=>v.cat=='peliculas'); }
   if(cat=='anuncios'){ document.getElementById('cat-anuncios').classList.add('activo'); lista = todosVideos.filter(v=>v.cat=='anuncios'); }
   if(lista.length==0) lista = todosVideos;
-  indice = 0; if(player){ player.loadVideoById(lista[0].id); } actualizar();
+  indice = 0; if(player){ if(lista[0].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[0].id.replace('BUSQUEDA:','')); } else { player.loadVideoById(lista[0].id); } } actualizar();
 }
 function cambiarVivo(id, nombre){
   document.getElementById('vivoPlayer').src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=0';
   document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre;
   document.getElementById('vivoPlayer').scrollIntoView({behavior:'smooth', block:'center'});
 }
-// --- VOZ ARREGLADA: no choca con hablar() ---
 let vozActiva = false;
 function hablar(texto){ try{ if('speechSynthesis' in window){ if(vozActiva) return; speechSynthesis.cancel(); let u = new SpeechSynthesisUtterance(texto); u.lang='es-ES'; u.rate=1.05; speechSynthesis.speak(u); } }catch(e){} }
 function saludarNenes(){ hablar('Hola niños, bienvenidos a Tropical Flow TV. Bienvenidos a Muñequitos Biblia, desde El Pino, Villalba, para todo Puerto Rico y el mundo. Siéntense, que ya empiezan los muñequitos.'); }
@@ -439,7 +449,7 @@ function djTVSiguiente(){
   do{ proximo = Math.floor(Math.random()*lista.length); } while(yaVistos.includes(proximo) && yaVistos.length < lista.length);
   if(yaVistos.length>=lista.length) yaVistos=[];
   yaVistos.push(proximo); indice=proximo;
-  if(player) player.loadVideoById(lista[indice].id);
+  if(player){ if(lista[indice].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[indice].id.replace('BUSQUEDA:','')); return; } player.loadVideoById(lista[indice].id); }
   actualizar();
   document.getElementById('textoDJTV').innerText='🤖 DJ TV: '+lista[indice].titulo;
   hablar('Ahora en Tropical Flow TV, '+lista[indice].titulo);
@@ -448,21 +458,43 @@ function djTVSiguienteSinOnline(){ let proximo = Math.floor(Math.random()*lista.
 async function buscarPelicula(){ let q = document.getElementById('buscarPeliInput').value.trim(); if(!q) q='Noe'; buscarEnPeliculas(q, false); }
 function buscarRapidoPeli(q){ document.getElementById('buscarPeliInput').value=q; buscarEnPeliculas(q, false); }
 function buscarPeliParaDJ(genero){ let mapa = { 'munequitos':'Noe', 'peliculas':'Moises', 'cristiana':'Daniel', 'familiar':'David', 'todo':'Noe' }; buscarEnPeliculas(mapa[genero] || 'Noe', true); }
+// --- NUEVO: REPRODUCE EN TU TV + GUARDA + VENDE ---
+function reproducirBusquedaYouTube(q){
+  document.getElementById('textoVoz').innerText = '▶️ Poniendo: ' + q + ' en tu TV...';
+  hablar('Poniendo ' + q + ' en tu TV');
+  if(player && player.loadPlaylist){ player.loadPlaylist({listType:'search', list:q}); } else { window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank'); }
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('ahoraSuena').innerText = '▶️ ' + q;
+}
+function guardarBusquedaEnMiTV(nombre, cat){
+  if(!esOwner){ alert('Solo JPE puede guardar, gemelo'); return; }
+  let q = nombre + ' pelicula completa';
+  todosVideos.push({id:'BUSQUEDA:'+q, titulo:nombre, cat:cat, emoji:'🎬'});
+  try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras.push({id:'BUSQUEDA:'+q, titulo:nombre, cat:cat, emoji:'🎬'}); localStorage.setItem('misVideosExtraJPE',JSON.stringify(extras)); }catch(e){}
+  actualizarTotalVideos(); lista=todosVideos; dibujar(); actualizar();
+  alert('✅ Guardado: ' + nombre + ' en tu TV');
+}
+function anuncioEnBusquedaTV(){
+  return '<div style="background:linear-gradient(135deg,#ff5c8a,#ffcc00);color:#000;padding:15px;border-radius:15px;margin-top:15px;text-align:center;border:3px solid white;">'
+    + '<b style="font-size:18px;">📢 ¿TU NEGOCIO AQUÍ?</b><br>'
+    + '<span>¡Que todo Villalba te vea cuando buscan películas!</span><br><br>'
+    + '<b>💛 $10 • ❤️ $20 • 👑 $30</b><br>'
+    + '<button onclick="window.open(\'https://wa.me/17874501425?text=Hola%20JPE,%20quiero%20anunciarme%20en%20Tropical%20Flow%20TV\')" style="background:#25D366;color:white;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;font-size:16px;margin-top:8px;cursor:pointer;">📲 ANUNCIARME AHORA</button></div>';
+}
 async function buscarEnPeliculas(q, esDJ){
   let box = document.getElementById('resultadosPeli');
   let qOriginal = q; q = q.toLowerCase().trim(); let qSinAcento = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   if(!esDJ) box.innerHTML='<p style="color:#ffcc00;">🔍 DJ TV buscando "'+qOriginal+'" ...</p>';
   let encontradosLocal = todosVideos.filter(v => { let t = v.titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return t.includes(qSinAcento) || v.cat.includes(qSinAcento); });
   let htmlLocal = '';
-  encontradosLocal.forEach((v)=>{ let idx = todosVideos.indexOf(v); htmlLocal += '<div class="item-online" onclick="verVideo('+idx+')"><div style="font-size:40px;">'+v.emoji+'</div><div><b>'+v.titulo+'</b><small>✅ En tu lista Tropical Flow TV - Dale click para ver</small></div><span style="font-size:24px;">▶️</span></div>'; });
-  let htmlYouTube = '<div class="item-online" onclick="window.open(\'https://www.youtube.com/results?search_query=\'+encodeURIComponent(qOriginal+\' pelicula biblia completa\'),\'_blank\')"><div style="font-size:40px;">🔴</div><div><b>Buscar "'+qOriginal+'" en YouTube</b><small>Abre YouTube con películas completas de '+qOriginal+'</small></div><span style="font-size:24px;">🔍</span></div>';
+  encontradosLocal.forEach((v)=>{ let idx = todosVideos.indexOf(v); htmlLocal += '<div class="item-online" onclick="verVideo('+idx+')"><div style="font-size:40px;">'+v.emoji+'</div><div style="flex:1;"><b>'+v.titulo+'</b><small>✅ En tu lista Tropical Flow TV - Dale click para ver</small></div><span style="font-size:24px;">▶️</span></div>'; });
+  let htmlYouTube = '<div class="item-online" onclick="reproducirBusquedaYouTube(\''+qOriginal.replace(/'/g,"")+' pelicula biblia completa\')"><div style="font-size:40px;">🔴</div><div style="flex:1;"><b>Ver "'+qOriginal+'" en tu TV</b><small>Dale click y se pone arriba en el reproductor grande</small></div><span style="font-size:24px;">▶️</span></div>';
   let htmlOnline = '';
-  try{ let res = await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(qOriginal)); let data = await res.json(); if(data && data.length > 0){ data.slice(0,4).forEach((item)=>{ let s = item.show; let img = s.image ? s.image.medium : 'https://via.placeholder.com/60x80?text=TV'; htmlOnline += '<div class="item-online" onclick="window.open(\'https://www.youtube.com/results?search_query=\'+encodeURIComponent(s.name),\'_blank\')"><img src="'+img+'"><div><b>'+s.name+'</b><small>'+(s.genres? s.genres.join(' • '):'Serie / Película')+' • Online</small></div><span style="font-size:24px;">▶️</span></div>'; }); } }catch(e){}
+  try{ let res = await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(qOriginal)); let data = await res.json(); if(data && data.length > 0){ data.slice(0,5).forEach((item)=>{ let s = item.show; let img = s.image ? s.image.medium : 'https://via.placeholder.com/60x80?text=TV'; let nombreLimpio = s.name.replace(/'/g,""); htmlOnline += '<div class="item-online"><img src="'+img+'"><div style="flex:1;"><b>'+s.name+'</b><small>'+(s.genres? s.genres.join(' • '):'Película / Serie')+' • Dale ▶️ para ver en tu TV</small></div><span style="font-size:24px;cursor:pointer;" onclick="reproducirBusquedaYouTube(\''+nombreLimpio+' pelicula completa\')">▶️</span> <button onclick="guardarBusquedaEnMiTV(\''+nombreLimpio+'\',\'peliculas\')" style="background:#00ff88;color:#000;border:none;padding:8px 10px;border-radius:15px;font-weight:bold;cursor:pointer;">➕ GUARDAR</button></div>'; }); } }catch(e){}
   if(esDJ){ if(encontradosLocal.length>0){ let v = encontradosLocal[Math.floor(Math.random()*encontradosLocal.length)]; let idx = todosVideos.indexOf(v); indice = idx; if(player) player.loadVideoById(lista[indice].id); actualizar(); document.getElementById('textoDJTV').innerText='🤖 DJ TV: '+v.titulo; hablar('Encontré '+v.titulo); return; } else { djTVSiguienteSinOnline(); return; } }
-  box.innerHTML = htmlLocal + htmlOnline + htmlYouTube + '<p style="font-size:12px;color:#aaa;margin-top:8px;">✅ Encontrado en tu lista + YouTube + Online.</p>';
+  box.innerHTML = htmlLocal + htmlOnline + htmlYouTube + anuncioEnBusquedaTV() + '<p style="font-size:12px;color:#aaa;margin-top:8px;">✅ Encontrado en tu lista + Online + suena en tu TV.</p>';
   hablar('Encontré películas de '+qOriginal);
 }
-// --- COMANDO DE VOZ RECUPERADO + MODO ESCRITO PARA iPHONE ---
 function toggleCajaComando(){
   let caja=document.getElementById('cajaComando');
   caja.style.display = (caja.style.display==='block'?'none':'block');
@@ -492,7 +524,6 @@ function procesarComandoVoz(dicho){
   else { hablar('No te entendí, dime DJ TV, siguiente, busca Noé, muñequitos o películas'); }
 }
 function iniciarVoz(){
-  // iPhone Safari NO tiene voz, abrir modo escrito
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){
     document.getElementById('textoVoz').innerText = '⚠️ iPhone no tiene voz. Usa el botón de ESCRIBIR COMANDO abajo.';
@@ -500,7 +531,6 @@ function iniciarVoz(){
     return;
   }
   if(vozActiva){ document.getElementById('textoVoz').innerText='⚠️ Ya estoy escuchando, habla ahora...'; return; }
-  // Parar la voz de la TV para que no se escuche a sí misma
   try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
   const rec = new SR();
   rec.lang='es-ES'; rec.interimResults=false; rec.continuous=false; rec.maxAlternatives=1;
@@ -522,7 +552,6 @@ function iniciarVoz(){
   };
   rec.onend = function(){ vozActiva=false; btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
 }
-// MP3 LEGAL
 let misMP3=[]; try{ misMP3=JSON.parse(localStorage.getItem('misMP3JPE')||'[]'); }catch(e){ misMP3=[]; }
 function agregarMP3(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let titulo=document.getElementById('mp3Titulo').value.trim(); let link=document.getElementById('mp3Link').value.trim(); if(!titulo||!link){ alert('Escribe nombre y link del MP3, JPE'); return; } misMP3.push({titulo:titulo,link:link}); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); document.getElementById('mp3Titulo').value=''; document.getElementById('mp3Link').value=''; alert('✅ MP3 guardado: '+titulo); dibujarMP3(); }
 function borrarMP3(i){ if(!esOwner) return; if(!confirm('¿Borrar este MP3?')) return; misMP3.splice(i,1); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); dibujarMP3(); }
