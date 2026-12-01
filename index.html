@@ -50,6 +50,8 @@ footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
 .caja-comando{display:none;background:#111;border:2px dashed #ffcc00;border-radius:15px;padding:12px;margin:10px 0}
 .caja-comando input{width:100%;padding:12px;border-radius:12px;border:none;text-align:center;font-size:15px;margin-bottom:8px;color:#000}
 .caja-comando button{width:100%;background:#ffcc00;color:#000;border:none;padding:12px;border-radius:20px;font-weight:bold;cursor:pointer}
+.btn-ver-lista{display:block;margin:12px auto;background:#ff5c8a;color:white;border:2px solid white;padding:12px 22px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer}
+.lista-corta{max-height:320px;overflow-y:auto;padding-right:4px}
 </style>
 </head>
 <body>
@@ -121,7 +123,7 @@ footer{background:#111;text-align:center;padding:20px;font-size:13px;color:#aaa}
 
   <div class="card" style="border-color:#0050ff;">
     <h3 style="color:#00d2ff;">🔍 BUSCAR MÚSICA - COMPLETA</h3>
-    <p>Preview = 30 seg. Para la completa, dale al botón ROJO de YouTube.</p>
+    <p>Ahora suena directo en TU RADIO arriba, no te saca para afuera.</p>
     <div class="buscador"><input id="buscarInput" placeholder="Ej: Elvis Crespo..."><button onclick="buscarOnline()">🔍 BUSCAR</button></div>
     <div style="margin-top:10px;">
       <button class="btn-genero" onclick="buscarRapido('DJ Mix Salsa Reggaeton Merengue')">🎧 DJ MIXES</button>
@@ -198,7 +200,9 @@ function agregarMiCancion(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } l
 function agregarMuchos(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let texto=document.getElementById('muchosLinks').value; if(!texto.trim()){ alert('Pega primero tus links, JPE'); return; } let lineas=texto.split('\n'); let ag=0; lineas.forEach(l=>{ let id=sacarIDYoutube(l); if(id && !lista.includes(id)){ lista.push(id); guardarExtra(id); ag++; } }); actualizarTotalMis(); document.getElementById('muchosLinks').value=''; document.getElementById('textoMuchos').innerText='✅ ¡DONE! Se agregaron '+ag+' canciones. Ahora tienes '+lista.length; verMisCancionesForzado(); }
 function borrarCancionGuardada(i){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } if(!confirm('¿Borrar la Canción '+(i+1)+'?')) return; let id=lista[i]; lista.splice(i,1); try{ let extras=JSON.parse(localStorage.getItem('misCancionesExtraJPE')||'[]'); extras=extras.filter(x=>x!==id); localStorage.setItem('misCancionesExtraJPE',JSON.stringify(extras)); let borradas=JSON.parse(localStorage.getItem('misCancionesBorradasJPE')||'[]'); if(!borradas.includes(id)) borradas.push(id); localStorage.setItem('misCancionesBorradasJPE',JSON.stringify(borradas)); }catch(e){} actualizarTotalMis(); verMisCancionesForzado(); }
 function verMisCanciones(){ let box=document.getElementById('listaMisCanciones'); if(box.style.display==='block'){ box.style.display='none'; return; } verMisCancionesForzado(); }
-function verMisCancionesForzado(){ let box=document.getElementById('listaMisCanciones'); box.style.display='block'; let html='<p style="color:#00ff88;font-weight:bold;">🎵 TU LISTA: '+lista.length+' canciones</p>'; lista.forEach((id,i)=>{ let btnBorrar=esOwner?'<button onclick="borrarCancionGuardada('+i+')" style="background:#ff0000;color:white;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">🗑️ BORRAR</button>':'<span style="font-size:12px;color:#aaa;">🔒</span>'; html+='<div class="item-online"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><div style="flex:1;"><b>Canción '+(i+1)+'</b><small>Dale click para sonarla</small></div><span style="font-size:22px;cursor:pointer;" onclick="tocarMiCancion('+i+')">▶️</span> '+btnBorrar+'</div>'; }); box.innerHTML=html; }
+let listaCancionesExpandida = false;
+function toggleListaCanciones(){ listaCancionesExpandida = !listaCancionesExpandida; verMisCancionesForzado(); }
+function verMisCancionesForzado(){ let box=document.getElementById('listaMisCanciones'); box.style.display='block'; box.classList.add('lista-corta'); let html='<p style="color:#00ff88;font-weight:bold;">🎵 TU LISTA: '+lista.length+' canciones</p>'; let cuantos = listaCancionesExpandida ? lista.length : 5; for(let i=0; i<cuantos && i<lista.length; i++){ let id=lista[i]; let btnBorrar=esOwner?'<button onclick="borrarCancionGuardada('+i+')" style="background:#ff0000;color:white;border:none;padding:8px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">🗑️ BORRAR</button>':'<span style="font-size:12px;color:#aaa;">🔒</span>'; html+='<div class="item-online"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><div style="flex:1;"><b>Canción '+(i+1)+'</b><small>Dale click para sonarla</small></div><span style="font-size:22px;cursor:pointer;" onclick="tocarMiCancion('+i+')">▶️</span> '+btnBorrar+'</div>'; } if(!listaCancionesExpandida && lista.length > 5){ html += '<p style="text-align:center;color:#ffcc00;font-weight:bold;padding:10px;">... y ' + (lista.length - 5) + ' canciones más 👇</p>'; } html += '<button class="btn-ver-lista" onclick="toggleListaCanciones()">' + (listaCancionesExpandida ? '🙈 ESCONDER LISTA' : '👁️ VER TODAS LAS ' + lista.length + ' CANCIONES') + '</button>'; box.innerHTML=html; }
 function tocarMiCancion(i){ indice=i; if(player) player.loadVideoById(lista[indice]); actualizar(); }
 let indice=0; let player; let djActivo=false; let generoActual='todo'; let yaSonaron=[];
 actualizarTotalMis(); actualizarVistaOwner();
@@ -219,16 +223,34 @@ function djSiguiente(){ let usarOnline=Math.random()<0.33; if(usarOnline && gene
 async function buscarOnline(){ let q=document.getElementById('buscarInput').value.trim(); if(!q) q='Elvis Crespo'; buscarEnPlataforma(q); }
 function buscarRapido(q){ document.getElementById('buscarInput').value=q; buscarEnPlataforma(q); }
 async function buscarParaDJ(g){ buscarEnPlataforma(g,true); }
+// --- NUEVO: BUSCADOR QUE SUENA EN TU RADIO + VENDE ---
+function anuncioEnBusquedaRadio(){
+  return '<div style="background:linear-gradient(135deg,#ff5c8a,#ffcc00);color:#000;padding:15px;border-radius:15px;margin-top:15px;text-align:center;border:3px solid white;">'
+    + '<b style="font-size:18px;">📢 ¿TU NEGOCIO SONANDO EN LA RADIO?</b><br>'
+    + '<span>¡Que todo Villalba escuche tu anuncio!</span><br><br>'
+    + '<b>💛 $10 • ❤️ $20 • 👑 $30</b><br>'
+    + '<button onclick="window.open(\'https://wa.me/17874501425?text=Hola%20JPE,%20quiero%20anunciarme%20en%20Tropical%20Flow%20Radio\')" style="background:#25D366;color:white;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;font-size:16px;margin-top:8px;cursor:pointer;">📲 ANUNCIARME AHORA</button></div>';
+}
+function reproducirBusquedaYouTube(q){
+  document.getElementById('textoVoz').innerText = '▶️ Poniendo: ' + q + ' en tu Radio...';
+  hablar('Poniendo ' + q + ' en tu Radio');
+  if(player && player.loadPlaylist){
+    player.loadPlaylist({listType:'search', list:q});
+  } else {
+    window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank');
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('ahoraSuena').innerText = '▶️ ' + q;
+}
 async function buscarEnPlataforma(q,esDJ=false){
   let box=document.getElementById('resultadosOnline'); if(!esDJ) box.innerHTML='<p style="color:#ffcc00;">🔍 Buscando "'+q+'"...</p>';
-  try{ let res=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=8&country=US&lang=es_es'); let data=await res.json(); if(!data.results||!data.results.length){ if(!esDJ) box.innerHTML='<p>No encontré nada</p>'; else djSiguienteSinOnline(); return; } if(esDJ){ let c=data.results[Math.floor(Math.random()*data.results.length)]; ponerOnline(c.previewUrl,c.trackName+' - '+c.artistName); return; } let html=''; data.results.forEach((c,i)=>{ let nombre=(c.artistName+' '+c.trackName).replace(/'/g,""); html+='<div class="item-online"><img src="'+c.artworkUrl100+'"><div style="flex:1;"><b>'+c.trackName+'</b><small>'+c.artistName+'</small><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;"><button onclick="ponerOnlinePorIndice('+i+')" style="background:#0050ff;color:white;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">▶️ PREVIEW 30 SEG</button><button onclick="abrirYouTubeCancion(\''+nombre+'\')" style="background:#ff0000;color:white;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">🔴 COMPLETA EN YOUTUBE</button></div></div></div>'; }); window._resOnline=data.results; window._ultimaBusqueda=q; box.innerHTML=html+'<button onclick="abrirYouTubeBusqueda()" style="background:#ff0000;color:white;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px;">🔴 VER TODAS COMPLETAS EN YOUTUBE →</button>'; }catch(e){ if(!esDJ) box.innerHTML='<p>Sin internet</p>'; if(esDJ) djSiguienteSinOnline(); }
+  try{ let res=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=8&country=US&lang=es_es'); let data=await res.json(); if(!data.results||!data.results.length){ if(!esDJ) box.innerHTML='<p>No encontré nada</p>'; else djSiguienteSinOnline(); return; } if(esDJ){ let c=data.results[Math.floor(Math.random()*data.results.length)]; ponerOnline(c.previewUrl,c.trackName+' - '+c.artistName); return; } let html=''; data.results.forEach((c,i)=>{ let nombre=(c.artistName+' '+c.trackName).replace(/'/g,""); html+='<div class="item-online"><img src="'+c.artworkUrl100+'"><div style="flex:1;"><b>'+c.trackName+'</b><small>'+c.artistName+'</small><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;"><button onclick="ponerOnlinePorIndice('+i+')" style="background:#0050ff;color:white;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">▶️ PREVIEW 30 SEG</button><button onclick="reproducirBusquedaYouTube(\''+nombre+'\')" style="background:#ff0000;color:white;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">🔴 COMPLETA EN MI RADIO</button></div></div></div>'; }); window._resOnline=data.results; window._ultimaBusqueda=q; box.innerHTML=html+'<button onclick="reproducirBusquedaYouTube(\''+q.replace(/'/g,"")+'\')" style="background:#ff0000;color:white;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px;">🔴 SONAR TODO "'+q+'" EN MI RADIO →</button>' + anuncioEnBusquedaRadio(); }catch(e){ if(!esDJ) box.innerHTML='<p>Sin internet</p>'; if(esDJ) djSiguienteSinOnline(); }
 }
-function abrirYouTubeCancion(n){ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(n),'_blank'); }
-function abrirYouTubeBusqueda(){ let q=window._ultimaBusqueda||document.getElementById('buscarInput').value||'Elvis Crespo'; window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank'); }
+function abrirYouTubeCancion(n){ reproducirBusquedaYouTube(n); }
+function abrirYouTubeBusqueda(){ let q=window._ultimaBusqueda||document.getElementById('buscarInput').value||'Elvis Crespo'; reproducirBusquedaYouTube(q); }
 function djSiguienteSinOnline(){ let p=Math.floor(Math.random()*lista.length); indice=p; if(player) player.loadVideoById(lista[indice]); actualizar(); }
 function ponerOnlinePorIndice(i){ let c=window._resOnline[i]; ponerOnline(c.previewUrl,c.trackName+' - '+c.artistName); }
-function ponerOnline(url,titulo){ let a=document.getElementById('audioOnline'); a.style.display='block'; a.src=url; a.play(); document.getElementById('ahoraOnline').innerHTML='🎵 Online: '+titulo+' <br><button onclick="abrirYouTubeCancion(\''+titulo.replace(/'/g,"")+'\')" style="background:#ff0000;color:white;border:none;padding:8px 14px;border-radius:15px;font-weight:bold;cursor:pointer;margin-top:6px;">🔴 COMPLETA EN YOUTUBE</button>'; a.onended=function(){ if(djActivo) djSiguiente(); }; }
-// --- COMANDO DE VOZ RECUPERADO + MODO ESCRITO PARA iPHONE ---
+function ponerOnline(url,titulo){ let a=document.getElementById('audioOnline'); a.style.display='block'; a.src=url; a.play(); document.getElementById('ahoraOnline').innerHTML='🎵 Online: '+titulo+' <br><button onclick="reproducirBusquedaYouTube(\''+titulo.replace(/'/g,"")+'\')" style="background:#ff0000;color:white;border:none;padding:8px 14px;border-radius:15px;font-weight:bold;cursor:pointer;margin-top:6px;">🔴 COMPLETA EN MI RADIO</button>'; a.onended=function(){ if(djActivo) djSiguiente(); }; }
 function toggleCajaComando(){
   let caja=document.getElementById('cajaComando');
   caja.style.display = (caja.style.display==='block'?'none':'block');
