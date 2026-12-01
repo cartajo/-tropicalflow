@@ -1,0 +1,26 @@
+{
+  "version": "1002",
+  "saludo": "Bienvenidos a Tropical Flow Radio, desde El Pino, Villalba",
+  "anuncio": "¿Tu negocio sonando en la radio? Escríbenos por WhatsApp al 939-314-2657",
+  "mp3_nuevos": [
+    {
+      "titulo": "1. Cuando ya yo no esté - JPE",
+      "link": "https://drive.google.com/uc?export=download&id=1670PFvAmlWJg7OgqCz_Q_Y0CdIIH41fC"
+    },
+    {
+      "titulo": "2. Hablando al corazón - JPE",
+      "link": "https://drive.google.com/uc?export=download&id=17MqXLAe6BDni3qv7LbcEFVNubRHwAgTN"
+    },
+    {
+      "titulo": "3. Golpéame - JPE",
+      "link": "https://drive.google.com/uc?export=download&id=1Cly49UGW6n7yGE80rsdVlg_h_XiOCMX-"
+    },
+    {
+      "titulo": "4. TU CANCIÓN NUEVA AQUÍ - JPE",
+      "link": "PEGA AQUI EL LINK DE ARCHIVE.ORG O DRIVE O mp3/tu-cancion.mp3"
+    }
+  ],
+  "youtube_nuevos": [
+    "PEGA AQUI UN LINK DE YOUTUBE SI QUIERES AGREGAR UNO"
+  ]
+}
