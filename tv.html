@@ -245,7 +245,7 @@
 <footer>© 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br>¡Señal Digital! • Anuncia tu negocio - WhatsApp 939-314-2657 | 🤖 Robot v1000 Activo</footer>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-// ===== TROPICAL FLOW TV v1000 - ROBOT AI + MP3 SIN LIMITE =====
+// ===== TROPICAL FLOW TV v1000 - ROBOT AI + MP3 SIN LIMITE - FIX SOLO UNO SUENA =====
 function actualizarReloj(){ try{ let ahora=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Puerto_Rico'})); let h=ahora.getHours(); let m=ahora.getMinutes(); let s=ahora.getSeconds(); let ampm=h>=12?'PM':'AM'; let h12=h%12; if(h12==0) h12=12; let horaStr=String(h12).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+' '+ampm; let fechaStr=ahora.toLocaleDateString('es-PR',{weekday:'short',day:'numeric',month:'short'}); let elH=document.getElementById('relojHora'); if(elH) elH.innerText=horaStr; let elF=document.getElementById('relojFecha'); if(elF) elF.innerText=fechaStr.toUpperCase()+' • EL PINO'; }catch(e){} }
 setInterval(actualizarReloj,1000); actualizarReloj();
 let esOwner = localStorage.getItem('ownerJPE') === 'si';
@@ -296,6 +296,33 @@ function verMisVideosForzado(){ let box=document.getElementById('listaMisVideos'
 let lista = todosVideos;
 let indice = 0; let player;
 let djTVActivo = false; let generoTV = 'todo'; let yaVistos = [];
+// ===== FIX SOLO UNO SUENA - JPE =====
+function pararTodoTV(menos){
+  try{ if(menos!=='principal' && player && player.pauseVideo) player.pauseVideo(); }catch(e){}
+  try{
+    if(menos!=='vivo'){
+      let vivo=document.getElementById('vivoPlayer');
+      if(vivo){
+        let src=vivo.src;
+        if(src.includes('mute=0')) vivo.src=src.replace('mute=0','mute=1').replace('autoplay=1','autoplay=0');
+        else if(src.includes('autoplay=1') && !src.includes('mute=1')) vivo.src=src.replace('autoplay=1','autoplay=0&mute=1');
+      }
+    }
+  }catch(e){}
+  try{
+    if(menos!=='robot'){
+      let r=document.getElementById('robotIframe');
+      if(r && r.src && !r.src.includes('mute=1')){
+        r.src=r.src.split('?')[0]+'?autoplay=0&mute=1';
+      }
+    }
+  }catch(e){}
+  try{ speechSynthesis.cancel(); }catch(e){}
+}
+function ponerVivo(id){
+  let vivo=document.getElementById('vivoPlayer');
+  if(vivo) vivo.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=0';
+}
 document.getElementById('total').innerText = lista.length;
 let conectadosTV = 64 + Math.floor(Math.random()*25);
 document.getElementById('conectadosTV').innerText = conectadosTV;
@@ -317,15 +344,16 @@ function dibujar(){
 }
 dibujar(); actualizarTotalVideos(); actualizarVistaOwner();
 function onYouTubeIframeAPIReady(){ player = new YT.Player('player', { height:'280', width:'100%', videoId: lista[0].id, playerVars:{ autoplay:1, controls:1, playsinline:1, rel:0 }, events:{ onStateChange:onState, onError:onError } }); actualizar(); }
-function onState(e){ if(e.data == YT.PlayerState.ENDED){ if(djTVActivo){ djTVSiguiente(); } else { siguiente(); } } }
+function onState(e){ if(e.data == YT.PlayerState.PLAYING){ pararTodoTV('principal'); } if(e.data == YT.PlayerState.ENDED){ if(djTVActivo){ djTVSiguiente(); } else { siguiente(); } } }
 function onError(e){ if(djTVActivo){ djTVSiguiente(); } else { siguiente(); } }
 function actualizar(){ document.getElementById('numero').innerText = indice + 1; document.getElementById('total').innerText = lista.length; document.getElementById('ahoraSuena').innerText = lista[indice].titulo; dibujar(); }
-function darPlay(){ if(player && player.playVideo){ player.playVideo(); } else { alert('Dale PLAY en el video, JPE'); } }
+function darPlay(){ pararTodoTV('principal'); if(player && player.playVideo){ player.playVideo(); } else { alert('Dale PLAY en el video, JPE'); } }
 function pausar(){ if(player && player.pauseVideo){ player.pauseVideo(); } }
-function verVideo(i){ indice = i; if(player){ if(lista[indice].id.startsWith('BUSQUEDA:')){ let q=lista[indice].id.replace('BUSQUEDA:',''); reproducirBusquedaYouTube(q); return; } player.loadVideoById(lista[indice].id); } actualizar(); hablar('Ahora viendo ' + lista[indice].titulo); window.scrollTo({top:0, behavior:'smooth'}); }
-function siguiente(){ if(!player) return; indice = (indice + 1) % lista.length; if(lista[indice].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[indice].id.replace('BUSQUEDA:','')); return; } player.loadVideoById(lista[indice].id); actualizar(); hablar('Siguiente video, ' + lista[indice].titulo); }
-function anterior(){ if(!player) return; indice = (indice - 1 + lista.length) % lista.length; if(lista[indice].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[indice].id.replace('BUSQUEDA:','')); return; } player.loadVideoById(lista[indice].id); actualizar(); hablar('Video anterior'); }
+function verVideo(i){ pararTodoTV('principal'); indice = i; if(player){ if(lista[indice].id.startsWith('BUSQUEDA:')){ let q=lista[indice].id.replace('BUSQUEDA:',''); reproducirBusquedaYouTube(q); return; } player.loadVideoById(lista[indice].id); } actualizar(); hablar('Ahora viendo ' + lista[indice].titulo); window.scrollTo({top:0, behavior:'smooth'}); }
+function siguiente(){ pararTodoTV('principal'); if(!player) return; indice = (indice + 1) % lista.length; if(lista[indice].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[indice].id.replace('BUSQUEDA:','')); return; } player.loadVideoById(lista[indice].id); actualizar(); hablar('Siguiente video, ' + lista[indice].titulo); }
+function anterior(){ pararTodoTV('principal'); if(!player) return; indice = (indice - 1 + lista.length) % lista.length; if(lista[indice].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[indice].id.replace('BUSQUEDA:','')); return; } player.loadVideoById(lista[indice].id); actualizar(); hablar('Video anterior'); }
 function filtrar(cat){
+  pararTodoTV('principal');
   document.querySelectorAll('.categorias button').forEach(b=>b.classList.remove('activo'));
   if(cat=='todos'){ document.getElementById('cat-todos').classList.add('activo'); lista = todosVideos; }
   if(cat=='munequitos'){ document.getElementById('cat-munequitos').classList.add('activo'); lista = todosVideos.filter(v=>v.cat=='munequitos'); }
@@ -336,17 +364,17 @@ function filtrar(cat){
   if(lista.length==0) lista = todosVideos;
   indice = 0; if(player){ if(lista[0].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[0].id.replace('BUSQUEDA:','')); } else { player.loadVideoById(lista[0].id); } } actualizar();
 }
-function cambiarVivo(id, nombre){ document.getElementById('vivoPlayer').src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=0'; document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre; document.getElementById('vivoPlayer').scrollIntoView({behavior:'smooth', block:'center'}); }
+function cambiarVivo(id, nombre){ pararTodoTV('vivo'); ponerVivo(id); document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre; document.getElementById('vivoPlayer').scrollIntoView({behavior:'smooth', block:'center'}); }
 function elegirPlan(plan){ document.getElementById('negocioPlan').value = plan; document.getElementById('textoAnuncio').innerText = '✅ Escogiste: ' + plan + ' - Ahora llena tu negocio y dale ENVIAR'; hablar('Escogiste el plan ' + plan + '. Llena tu negocio y envíalo por WhatsApp.'); document.getElementById('negocioNombre').focus(); document.getElementById('negocioNombre').scrollIntoView({behavior:'smooth', block:'center'}); }
 function enviarAnuncio(){ let nombre = document.getElementById('negocioNombre').value.trim(); let vende = document.getElementById('negocioQueVende').value.trim(); let tel = document.getElementById('negocioTelefono').value.trim(); let plan = document.getElementById('negocioPlan').value.trim(); if(!nombre || !vende){ document.getElementById('textoAnuncio').innerText = '❌ Falta el nombre de tu negocio y qué vendes, JPE'; hablar('Falta el nombre de tu negocio y qué vendes'); return; } if(!plan) plan = 'Quiero información de planes'; let mensaje = 'Hola JPE, soy de Tropical Flow TV 📺%0A%0A🏪 Mi negocio es: ' + encodeURIComponent(nombre) + '%0A🍔 Vendo: ' + encodeURIComponent(vende) + '%0A📱 Mi WhatsApp es: ' + encodeURIComponent(tel) + '%0A💰 Quiero el plan: ' + encodeURIComponent(plan) + '%0A%0A¡Quiero anunciar mi negocio!'; window.open('https://wa.me/19393142657?text=' + mensaje, '_blank'); document.getElementById('textoAnuncio').innerText = '✅ ¡Listo! Se abrió tu WhatsApp con todo escrito. Solo dale ENVIAR.'; hablar('Listo, se abrió tu WhatsApp. Solo dale enviar a JPE.'); }
 function toggleDJTVOriginal(){ djTVActivo = !djTVActivo; let btn = document.getElementById('btnDJTV'); if(djTVActivo){ btn.classList.add('activo'); btn.innerText='🟢 AUTO DJ TV ENCENDIDO'; document.getElementById('textoDJTV').innerText='🤖 DJ TV encendido - Poniendo películas solo, sin repetir'; hablar('Auto DJ TV encendido. Yo me encargo de las películas, ustedes tranquilos.'); yaVistos=[]; djTVSiguiente(); } else { btn.classList.remove('activo'); btn.innerText='🤖 ENCENDER AUTO DJ TV'; document.getElementById('textoDJTV').innerText='DJ TV apagado'; hablar('Auto DJ TV apagado. Tú mandas ahora.'); } }
 function toggleDJTV(){ if(!djTVActivo){ let g=generoPorHoraTV(); cambiarGeneroTV(g); document.getElementById('textoDJTV').innerText='🤖 AI DJ TV: Poniendo '+g+' por la hora - '+saludoPorHoraTV(); } toggleDJTVOriginal(); }
 function cambiarGeneroTV(g){ generoTV = g; document.querySelectorAll('.btn-genero').forEach(b=>b.classList.remove('activo')); let id='genTV-'+g; if(document.getElementById(id)) document.getElementById(id).classList.add('activo'); if(djTVActivo){ hablar('DJ TV en modo '+g); djTVSiguiente(); } else { document.getElementById('textoDJTV').innerText='DJ TV en modo: '+g.toUpperCase(); } }
-function djTVSiguiente(){ let proximo; do{ proximo = Math.floor(Math.random()*lista.length); } while(yaVistos.includes(proximo) && yaVistos.length < lista.length); if(yaVistos.length>=lista.length) yaVistos=[]; yaVistos.push(proximo); indice=proximo; if(player){ if(lista[indice].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[indice].id.replace('BUSQUEDA:','')); return; } player.loadVideoById(lista[indice].id); } actualizar(); document.getElementById('textoDJTV').innerText='🤖 DJ TV: '+lista[indice].titulo; hablar('Ahora en Tropical Flow TV, '+lista[indice].titulo); }
+function djTVSiguiente(){ pararTodoTV('principal'); let proximo; do{ proximo = Math.floor(Math.random()*lista.length); } while(yaVistos.includes(proximo) && yaVistos.length < lista.length); if(yaVistos.length>=lista.length) yaVistos=[]; yaVistos.push(proximo); indice=proximo; if(player){ if(lista[indice].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[indice].id.replace('BUSQUEDA:','')); return; } player.loadVideoById(lista[indice].id); } actualizar(); document.getElementById('textoDJTV').innerText='🤖 DJ TV: '+lista[indice].titulo; hablar('Ahora en Tropical Flow TV, '+lista[indice].titulo); }
 function djTVSiguienteSinOnline(){ let proximo = Math.floor(Math.random()*lista.length); indice=proximo; if(player) player.loadVideoById(lista[indice].id); actualizar(); }
 async function buscarPelicula(){ let q = document.getElementById('buscarPeliInput').value.trim(); if(!q) q='Noe'; buscarEnPeliculas(q, false); }
 function buscarRapidoPeli(q){ document.getElementById('buscarPeliInput').value=q; buscarEnPeliculas(q, false); }
-function reproducirBusquedaYouTube(q){ document.getElementById('textoVoz').innerText = '▶️ Poniendo: ' + q + ' en tu TV...'; hablar('Poniendo ' + q + ' en tu TV'); if(player && player.loadPlaylist){ player.loadPlaylist({listType:'search', list:q}); } else { window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank'); } window.scrollTo({top:0, behavior:'smooth'}); document.getElementById('ahoraSuena').innerText = '▶️ ' + q; }
+function reproducirBusquedaYouTube(q){ pararTodoTV('principal'); document.getElementById('textoVoz').innerText = '▶️ Poniendo: ' + q + ' en tu TV...'; hablar('Poniendo ' + q + ' en tu TV'); if(player && player.loadPlaylist){ player.loadPlaylist({listType:'search', list:q}); } else { window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank'); } window.scrollTo({top:0, behavior:'smooth'}); document.getElementById('ahoraSuena').innerText = '▶️ ' + q; }
 function guardarBusquedaEnMiTV(nombre, cat){ if(!esOwner){ alert('Solo JPE puede guardar, gemelo'); return; } let q = nombre + ' pelicula completa'; todosVideos.push({id:'BUSQUEDA:'+q, titulo:nombre, cat:cat, emoji:'🎬'}); try{ let extras=JSON.parse(localStorage.getItem('misVideosExtraJPE')||'[]'); extras.push({id:'BUSQUEDA:'+q, titulo:nombre, cat:cat, emoji:'🎬'}); localStorage.setItem('misVideosExtraJPE',JSON.stringify(extras)); }catch(e){} actualizarTotalVideos(); lista=todosVideos; dibujar(); actualizar(); alert('✅ Guardado: ' + nombre + ' en tu TV'); }
 function anuncioEnBusquedaTV(){ return '<div style="background:linear-gradient(135deg,#ff5c8a,#ffcc00);color:#000;padding:15px;border-radius:15px;margin-top:15px;text-align:center;border:3px solid white;"><b style="font-size:18px;">📢 ¿TU NEGOCIO AQUÍ?</b><br><span>¡Que todo Villalba te vea cuando buscan películas!</span><br><br><b>💛 $10 • ❤️ $20 • 👑 $30</b><br><button type="button" onclick="window.open(\'https://wa.me/17874501425?text=Hola%20JPE,%20quiero%20anunciarme%20en%20Tropical%20Flow%20TV\')" style="background:#25D366;color:white;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;font-size:16px;margin-top:8px;cursor:pointer;">📲 ANUNCIARME AHORA</button></div>'; }
 async function buscarEnPeliculas(q, esDJ){ let box = document.getElementById('resultadosPeli'); let qOriginal = q; q = q.toLowerCase().trim(); let qSinAcento = q.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); if(!esDJ) box.innerHTML='<p style="color:#ffcc00;">🔍 DJ TV buscando "'+qOriginal+'" ...</p>'; let encontradosLocal = todosVideos.filter(v => { let t = v.titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return t.includes(qSinAcento) || v.cat.includes(qSinAcento); }); let htmlLocal = ''; encontradosLocal.forEach((v)=>{ let idx = todosVideos.indexOf(v); htmlLocal += '<div class="item-online" onclick="verVideo('+idx+')"><div style="font-size:40px;">'+v.emoji+'</div><div style="flex:1;"><b>'+v.titulo+'</b><small>✅ En tu lista Tropical Flow TV - Dale click para ver</small></div><span style="font-size:24px;">▶️</span></div>'; }); let htmlYouTube = '<div class="item-online" onclick="reproducirBusquedaYouTube(\''+qOriginal.replace(/'/g,"")+' pelicula biblia completa\')"><div style="font-size:40px;">🔴</div><div style="flex:1;"><b>Ver "'+qOriginal+'" en tu TV</b><small>Dale click y se pone arriba en el reproductor grande</small></div><span style="font-size:24px;">▶️</span></div>'; let htmlOnline = ''; try{ let res = await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(qOriginal)); let data = await res.json(); if(data && data.length > 0){ data.slice(0,5).forEach((item)=>{ let s = item.show; let img = s.image ? s.image.medium : 'https://via.placeholder.com/60x80?text=TV'; let nombreLimpio = s.name.replace(/'/g,""); htmlOnline += '<div class="item-online"><img src="'+img+'"><div style="flex:1;"><b>'+s.name+'</b><small>'+(s.genres? s.genres.join(' • '):'Película / Serie')+' • Dale ▶️ para ver en tu TV</small></div><span style="font-size:24px;cursor:pointer;" onclick="reproducirBusquedaYouTube(\''+nombreLimpio+' pelicula completa\')">▶️</span> <button type="button" onclick="guardarBusquedaEnMiTV(\''+nombreLimpio+'\',\'peliculas\')" style="background:#00ff88;color:#000;border:none;padding:8px 10px;border-radius:15px;font-weight:bold;cursor:pointer;">➕ GUARDAR</button></div>'; }); } }catch(e){} if(esDJ){ if(encontradosLocal.length>0){ let v = encontradosLocal[Math.floor(Math.random()*encontradosLocal.length)]; let idx = todosVideos.indexOf(v); indice = idx; if(player) player.loadVideoById(lista[indice].id); actualizar(); document.getElementById('textoDJTV').innerText='🤖 DJ TV: '+v.titulo; hablar('Encontré '+v.titulo); return; } else { djTVSiguienteSinOnline(); return; } } box.innerHTML = htmlLocal + htmlOnline + htmlYouTube + anuncioEnBusquedaTV() + '<p style="font-size:12px;color:#aaa;margin-top:8px;">✅ Encontrado en tu lista + Online + suena en tu TV.</p>'; hablar('Encontré películas de '+qOriginal); }
@@ -385,7 +413,7 @@ robotActualizarTV();
 </script>
 
 <!-- VIDEO AGREGADO POR ROBOT 2.5.0 -->
-<section style="max-width:900px;margin:20px auto;padding:15px;background:#111d35;border-radius:12px;text-align:center"><h3 style="color:#fff">Joha - Botellas (Official Video)</h3><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px"><iframe src="https://www.youtube.com/embed/GLOVAZfSevQ" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div></section>
+<section id="seccionRobot" style="max-width:900px;margin:20px auto;padding:15px;background:#111d35;border-radius:12px;text-align:center"><h3 style="color:#fff">Joha - Botellas (Official Video)</h3><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px"><iframe id="robotIframe" src="https://www.youtube.com/embed/GLOVAZfSevQ?autoplay=0&mute=1" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><button type="button" onclick="pararTodoTV('robot'); document.getElementById('robotIframe').src=document.getElementById('robotIframe').src.replace('mute=1','mute=0').replace('autoplay=0','autoplay=1');" style="background:#25D366;color:white;border:none;padding:12px 22px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:10px;">▶️ VER ESTE VIDEO DEL ROBOT</button></section>
 
 </body>
 </html>
