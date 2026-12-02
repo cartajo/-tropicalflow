@@ -571,11 +571,34 @@ function iniciarVoz(){
   };
   rec.onend = function(){ vozActiva=false; btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; };
 }
-let misMP3=[]; try{ misMP3=JSON.parse(localStorage.getItem('misMP3JPE')||'[]'); }catch(e){ misMP3=[]; }
-function agregarMP3(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let titulo=document.getElementById('mp3Titulo').value.trim(); let link=document.getElementById('mp3Link').value.trim(); if(!titulo||!link){ alert('Escribe nombre y link del MP3, JPE'); return; } misMP3.push({titulo:titulo,link:link}); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); document.getElementById('mp3Titulo').value=''; document.getElementById('mp3Link').value=''; alert('✅ MP3 guardado: '+titulo); dibujarMP3(); }
+// ===== MP3 UNIVERSAL + ROBOT TV =====
+function convertirLinkMP3(link){ link=link.trim(); let m=link.match(/\/d\/([^\/]+)/); if(m) return 'https://drive.google.com/uc?export=download&id='+m[1]; if(link.includes('dropbox.com')) return link.replace('dl=0','dl=1'); return link; }
+let misMP3=[]; try{ misMP3=JSON.parse(localStorage.getItem('misMP3JPE')||'[]'); if(misMP3.length==0){ misMP3=[{titulo:"1. Cuando ya yo no esté",link:"https://drive.google.com/uc?export=download&id=1670PFvAmlWJg7OgqCz_Q_Y0CdIIH41fC"},{titulo:"2. Hablando al corazón",link:"https://drive.google.com/uc?export=download&id=17MqXLAe6BDni3qv7LbcEFVNubRHwAgTN"},{titulo:"3. Golpéame",link:"https://drive.google.com/uc?export=download&id=1Cly49UGW6n7yGE80rsdVlg_h_XiOCMX-"}]; } }catch(e){ misMP3=[]; }
+function agregarMP3(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let titulo=document.getElementById('mp3Titulo').value.trim(); let link=document.getElementById('mp3Link').value.trim(); if(!titulo||!link){ alert('Escribe nombre y link del MP3, JPE'); return; } link=convertirLinkMP3(link); misMP3.push({titulo:titulo,link:link}); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); document.getElementById('mp3Titulo').value=''; document.getElementById('mp3Link').value=''; alert('✅ MP3 guardado: '+titulo); dibujarMP3(); }
 function borrarMP3(i){ if(!esOwner) return; if(!confirm('¿Borrar este MP3?')) return; misMP3.splice(i,1); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); dibujarMP3(); }
 function dibujarMP3(){ let box=document.getElementById('listaMP3'); if(!box) return; if(misMP3.length==0){ box.innerHTML='<p style="color:#aaa;font-size:13px;">Aún no hay MP3. Pronto JPE subirá sus canciones propias.</p>'; return; } let html='<h3 style="color:#ffcc00;">⬇️ BAJA MIS CANCIONES EN MP3</h3>'; misMP3.forEach((m,i)=>{ let btnB=esOwner?'<button type="button" onclick="borrarMP3('+i+')" style="background:#ff0000;color:white;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">🗑️</button>':''; html+='<div class="item-online"><div style="font-size:30px;">🎵</div><div style="flex:1;"><b>'+m.titulo+'</b><small>MP3 Legal • De JPE</small></div><a href="'+m.link+'" target="_blank" download style="background:#00ff88;color:#000;padding:8px 14px;border-radius:15px;font-weight:bold;text-decoration:none;">⬇️ BAJAR MP3</a> '+btnB+'</div>'; }); box.innerHTML=html; }
 dibujarMP3();
+// ===== 🤖 ROBOT TV AUTO-ACTUALIZADOR =====
+let versionRobotTV = '1000';
+async function robotActualizarTV(){
+  try{
+    let res = await fetch('config.json?v='+Date.now());
+    if(!res.ok){ document.getElementById('textoRobotTV').innerText='Robot en espera - Sin config.json todavía'; return; }
+    let cfg = await res.json();
+    if(!cfg) return;
+    if(cfg.version != versionRobotTV){
+      versionRobotTV = cfg.version;
+      if(cfg.mp3_nuevos){ cfg.mp3_nuevos.forEach(m=>{ if(m && m.link && !misMP3.find(x=>x.link===convertirLinkMP3(m.link))){ misMP3.push({titulo:m.titulo, link: convertirLinkMP3(m.link)}); } }); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); dibujarMP3(); }
+      if(cfg.tv_videos_nuevos){ cfg.tv_videos_nuevos.forEach(v=>{ if(v && v.id && v.id.length==11 && !todosVideos.find(x=>x.id===v.id)){ let nuevo={id:v.id, titulo:v.titulo||'🎬 Video - '+v.id, cat:v.cat||'munequitos', emoji:v.emoji||'🎬'}; todosVideos.push(nuevo); guardarExtraVideo(nuevo); } }); lista=todosVideos; actualizarTotalVideos(); dibujar(); actualizar(); }
+      if(cfg.anuncio){ document.getElementById('ahoraSuena').innerText='📢 '+cfg.anuncio; }
+      document.getElementById('textoRobotTV').innerText='✅ Actualizado a v'+cfg.version+' - Todo al día, JPE';
+    } else {
+      document.getElementById('textoRobotTV').innerText='✅ Al día v'+cfg.version+' - Revisando cada 5 min';
+    }
+  }catch(e){ document.getElementById('textoRobotTV').innerText='Robot en espera...'; }
+}
+setInterval(robotActualizarTV, 300000);
+robotActualizarTV();
 </script>
 </body>
 </html>
