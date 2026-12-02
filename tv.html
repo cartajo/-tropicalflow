@@ -245,7 +245,7 @@
 <footer>© 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br>¡Señal Digital! • Anuncia tu negocio - WhatsApp 939-314-2657 | 🤖 Robot v1000 Activo</footer>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-// ===== TROPICAL FLOW TV v1000 - ROBOT AI + MP3 SIN LIMITE - FIX SOLO UNO SUENA =====
+// ===== TROPICAL FLOW TV v1000 - FIX FUERTE SOLO UNO SUENA =====
 function actualizarReloj(){ try{ let ahora=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Puerto_Rico'})); let h=ahora.getHours(); let m=ahora.getMinutes(); let s=ahora.getSeconds(); let ampm=h>=12?'PM':'AM'; let h12=h%12; if(h12==0) h12=12; let horaStr=String(h12).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+' '+ampm; let fechaStr=ahora.toLocaleDateString('es-PR',{weekday:'short',day:'numeric',month:'short'}); let elH=document.getElementById('relojHora'); if(elH) elH.innerText=horaStr; let elF=document.getElementById('relojFecha'); if(elF) elF.innerText=fechaStr.toUpperCase()+' • EL PINO'; }catch(e){} }
 setInterval(actualizarReloj,1000); actualizarReloj();
 let esOwner = localStorage.getItem('ownerJPE') === 'si';
@@ -296,32 +296,21 @@ function verMisVideosForzado(){ let box=document.getElementById('listaMisVideos'
 let lista = todosVideos;
 let indice = 0; let player;
 let djTVActivo = false; let generoTV = 'todo'; let yaVistos = [];
-// ===== FIX SOLO UNO SUENA - JPE =====
+// ===== FIX FUERTE - SOLO UNO SUENA - JPE - VACIAR ES LO QUE CALLA =====
+let vivoActualId = 'yZh3xsFqCt8';
+let vivoActualNombre = 'DW Latinoamérica - Noticias';
+let robotActualSrc = 'https://www.youtube.com/embed/GLOVAZfSevQ';
 function pararTodoTV(menos){
   try{ if(menos!=='principal' && player && player.pauseVideo) player.pauseVideo(); }catch(e){}
-  try{
-    if(menos!=='vivo'){
-      let vivo=document.getElementById('vivoPlayer');
-      if(vivo){
-        let src=vivo.src;
-        if(src.includes('mute=0')) vivo.src=src.replace('mute=0','mute=1').replace('autoplay=1','autoplay=0');
-        else if(src.includes('autoplay=1') && !src.includes('mute=1')) vivo.src=src.replace('autoplay=1','autoplay=0&mute=1');
-      }
-    }
-  }catch(e){}
-  try{
-    if(menos!=='robot'){
-      let r=document.getElementById('robotIframe');
-      if(r && r.src && !r.src.includes('mute=1')){
-        r.src=r.src.split('?')[0]+'?autoplay=0&mute=1';
-      }
-    }
-  }catch(e){}
+  try{ if(menos!=='vivo'){ let vivo=document.getElementById('vivoPlayer'); if(vivo) vivo.src=''; } }catch(e){}
+  try{ if(menos!=='robot'){ let r=document.getElementById('robotIframe'); if(r) r.src=''; } }catch(e){}
   try{ speechSynthesis.cancel(); }catch(e){}
 }
-function ponerVivo(id){
+function ponerVivo(id, nombre){
+  vivoActualId=id; vivoActualNombre=nombre;
   let vivo=document.getElementById('vivoPlayer');
-  if(vivo) vivo.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=0';
+  if(vivo) vivo.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=0&enablejsapi=1';
+  document.getElementById('vivoTitulo').innerText='🔴 AHORA: '+nombre;
 }
 document.getElementById('total').innerText = lista.length;
 let conectadosTV = 64 + Math.floor(Math.random()*25);
@@ -364,7 +353,7 @@ function filtrar(cat){
   if(lista.length==0) lista = todosVideos;
   indice = 0; if(player){ if(lista[0].id.startsWith('BUSQUEDA:')){ reproducirBusquedaYouTube(lista[0].id.replace('BUSQUEDA:','')); } else { player.loadVideoById(lista[0].id); } } actualizar();
 }
-function cambiarVivo(id, nombre){ pararTodoTV('vivo'); ponerVivo(id); document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre; document.getElementById('vivoPlayer').scrollIntoView({behavior:'smooth', block:'center'}); }
+function cambiarVivo(id, nombre){ pararTodoTV('vivo'); ponerVivo(id, nombre); document.getElementById('vivoPlayer').scrollIntoView({behavior:'smooth', block:'center'}); }
 function elegirPlan(plan){ document.getElementById('negocioPlan').value = plan; document.getElementById('textoAnuncio').innerText = '✅ Escogiste: ' + plan + ' - Ahora llena tu negocio y dale ENVIAR'; hablar('Escogiste el plan ' + plan + '. Llena tu negocio y envíalo por WhatsApp.'); document.getElementById('negocioNombre').focus(); document.getElementById('negocioNombre').scrollIntoView({behavior:'smooth', block:'center'}); }
 function enviarAnuncio(){ let nombre = document.getElementById('negocioNombre').value.trim(); let vende = document.getElementById('negocioQueVende').value.trim(); let tel = document.getElementById('negocioTelefono').value.trim(); let plan = document.getElementById('negocioPlan').value.trim(); if(!nombre || !vende){ document.getElementById('textoAnuncio').innerText = '❌ Falta el nombre de tu negocio y qué vendes, JPE'; hablar('Falta el nombre de tu negocio y qué vendes'); return; } if(!plan) plan = 'Quiero información de planes'; let mensaje = 'Hola JPE, soy de Tropical Flow TV 📺%0A%0A🏪 Mi negocio es: ' + encodeURIComponent(nombre) + '%0A🍔 Vendo: ' + encodeURIComponent(vende) + '%0A📱 Mi WhatsApp es: ' + encodeURIComponent(tel) + '%0A💰 Quiero el plan: ' + encodeURIComponent(plan) + '%0A%0A¡Quiero anunciar mi negocio!'; window.open('https://wa.me/19393142657?text=' + mensaje, '_blank'); document.getElementById('textoAnuncio').innerText = '✅ ¡Listo! Se abrió tu WhatsApp con todo escrito. Solo dale ENVIAR.'; hablar('Listo, se abrió tu WhatsApp. Solo dale enviar a JPE.'); }
 function toggleDJTVOriginal(){ djTVActivo = !djTVActivo; let btn = document.getElementById('btnDJTV'); if(djTVActivo){ btn.classList.add('activo'); btn.innerText='🟢 AUTO DJ TV ENCENDIDO'; document.getElementById('textoDJTV').innerText='🤖 DJ TV encendido - Poniendo películas solo, sin repetir'; hablar('Auto DJ TV encendido. Yo me encargo de las películas, ustedes tranquilos.'); yaVistos=[]; djTVSiguiente(); } else { btn.classList.remove('activo'); btn.innerText='🤖 ENCENDER AUTO DJ TV'; document.getElementById('textoDJTV').innerText='DJ TV apagado'; hablar('Auto DJ TV apagado. Tú mandas ahora.'); } }
@@ -413,7 +402,7 @@ robotActualizarTV();
 </script>
 
 <!-- VIDEO AGREGADO POR ROBOT 2.5.0 -->
-<section id="seccionRobot" style="max-width:900px;margin:20px auto;padding:15px;background:#111d35;border-radius:12px;text-align:center"><h3 style="color:#fff">Joha - Botellas (Official Video)</h3><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px"><iframe id="robotIframe" src="https://www.youtube.com/embed/GLOVAZfSevQ?autoplay=0&mute=1" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><button type="button" onclick="pararTodoTV('robot'); document.getElementById('robotIframe').src=document.getElementById('robotIframe').src.replace('mute=1','mute=0').replace('autoplay=0','autoplay=1');" style="background:#25D366;color:white;border:none;padding:12px 22px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:10px;">▶️ VER ESTE VIDEO DEL ROBOT</button></section>
+<section id="seccionRobot" style="max-width:900px;margin:20px auto;padding:15px;background:#111d35;border-radius:12px;text-align:center"><h3 style="color:#fff">Joha - Botellas (Official Video)</h3><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px"><iframe id="robotIframe" src="" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><button type="button" onclick="pararTodoTV('robot'); document.getElementById('robotIframe').src=robotActualSrc+'?autoplay=1&mute=0&enablejsapi=1';" style="background:#25D366;color:white;border:none;padding:12px 22px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:10px;">▶️ VER ESTE VIDEO DEL ROBOT</button></section>
 
 </body>
 </html>
