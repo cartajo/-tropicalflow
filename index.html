@@ -9,7 +9,6 @@
 .section{padding:14px 12px;max-width:1000px;margin:auto}
 .card{background:#1a1a2e;border:3px solid #ff0000;border-radius:18px;padding:16px;margin-bottom:12px;text-align:center;box-shadow:0 0 18px #ff0000}
 .card h3{font-size:21px;margin-bottom:6px}.card p{font-size:14px;color:#ddd}
-/* PANTALLA GRANDE - NO CHIQUITA */
 #playerRadio{width:100%;height:340px;border-radius:14px;overflow:hidden;background:#000}
 @media(max-width:600px){#playerRadio{height:260px}}
 details.acordeon{background:#1a1a2e;border:2px solid #ff0000;border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:0 0 12px #ff0000}
@@ -53,7 +52,6 @@ footer{background:#111;text-align:center;padding:18px;font-size:12px;color:#aaa;
 <p id="ahoraSuenaRadio" style="margin-top:10px;color:#ffcc00;font-weight:bold;">🎵 Cargando tu radio...</p>
 <p style="font-size:12px;color:#aaa;">Canción <span id="numeroRadio">1</span> de <span id="totalRadio">0</span></p>
 <button class="btn-play" onclick="darPlayRadio()">▶️ DARLE PLAY A LA RADIO</button>
-<!-- VOZ ARREGLADA - CON RESPALDO ESCRIBIR -->
 <button class="btn-voz" id="btnVozRadio" onclick="iniciarVozRadio()">🎤 HABLAR - COMANDO POR VOZ</button>
 <button class="btn-escribir" onclick="toggleCajaComandoRadio()">✍️ SI LA VOZ NO FUNCIONA - ESCRIBIR COMANDO</button>
 <div class="caja-comando" id="cajaComandoRadio"><input id="inputComandoRadio" placeholder="Escribe: siguiente, anterior, DJ, comparte, saluda..."><button onclick="ejecutarComandoEscritoRadio()">✅ EJECUTAR COMANDO</button></div>
@@ -66,7 +64,6 @@ footer{background:#111;text-align:center;padding:18px;font-size:12px;color:#aaa;
 
 <details class="acordeon"><summary>🔍 BUSCAR CANCIONES <span>+</span></summary><div class="contenido"><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;"><input id="buscarCancionInput" placeholder="Ej: Mi canción..." style="padding:11px;border-radius:25px;border:none;width:62%;text-align:center;"><button onclick="buscarCancion()" style="background:#0050ff;color:white;border:none;padding:11px 18px;border-radius:25px;font-weight:bold;cursor:pointer;">🔍 BUSCAR</button></div><div id="resultadosCancion" style="margin-top:10px;"></div></div></details>
 
-<!-- NUESTRA MUSICA MP3 - AHORA ESCONDIDA COMPLETA -->
 <details class="acordeon"><summary>🎵 NUESTRA MÚSICA - MP3 - DALE PARA ABRIR <span>+</span></summary><div class="contenido">
 <p style="font-size:12px;color:#ddd;">Tus MP3 están escondidos aquí. Dale al título para abrir.</p>
 <div style="background:#000;border:2px dashed #ffcc00;border-radius:12px;padding:10px;margin:10px 0;text-align:left;">
@@ -114,14 +111,12 @@ function toggleDJRadio(){djRadioActivo=!djRadioActivo;document.getElementById('b
 function cambiarGeneroRadio(g){document.getElementById('textoDJRadio').innerText='DJ en modo: '+g.toUpperCase();if(djRadioActivo)siguienteRadio();}
 function buscarCancion(){let q=document.getElementById('buscarCancionInput').value.trim();if(!q)q='Tropical';let box=document.getElementById('resultadosCancion');box.innerHTML='<div class="item-online"><div>🔴</div><div style="flex:1;"><b>Buscar "'+q+'" en YouTube</b><span class="link-visible">🔗 https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'</span></div><button onclick="window.open(\'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'\',\'_blank\')" style="background:#ff0000;color:white;border:none;padding:7px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">▶️ VER</button></div>';}
 function compartirRadio(){let texto='¡Escucha TROPICAL FLOW RADIO! Desde El Pino, Villalba 🇵🇷 '+conectadosRadio+' personas escuchando! '+window.location.href;if(navigator.share){navigator.share({title:'Tropical Flow Radio',text:texto,url:window.location.href});}else{try{navigator.clipboard.writeText(texto);}catch(e){}alert('¡Link copiado!');}window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');}
-// ===== VOZ ARREGLADA - CON RESPALDO =====
 let vozActivaRadio=false;
 function toggleCajaComandoRadio(){let c=document.getElementById('cajaComandoRadio');c.style.display=(c.style.display==='block'?'none':'block');if(c.style.display==='block')document.getElementById('inputComandoRadio').focus();}
 function ejecutarComandoEscritoRadio(){let t=document.getElementById('inputComandoRadio').value.trim().toLowerCase();if(!t)return;document.getElementById('textoVozRadio').innerText='Escribiste: "'+t+'"';procesarComandoRadio(t);document.getElementById('inputComandoRadio').value='';}
-function procesarComandoRadio(d){d=d.toLowerCase();if(d.includes('siguiente')||d.includes('otra')){siguienteRadio();hablarRadio('Siguiente canción');}else if(d.includes('anterior')||d.includes('antes')){anteriorRadio();}else if(d.includes('dj')){toggleDJRadio();}else if(d.includes('saluda')||d.includes('hola')){hablarRadio(saludoPorHora());}else if(d.includes('comparte')||d.includes('compartir')){compartirRadio();}else if(d.includes('play')||d.includes('pon')||d.includes('empieza')){darPlayRadio();}else if(d.includes('pausa')||d.includes('para')){if(playerRadio)playerRadio.pauseVideo();}else if(d.includes('tv')){window.location.href='tv.html';}else{hablarRadio('Dime siguiente, DJ, comparte o saluda');}}
+function procesarComandoRadio(d){d=d.toLowerCase();if(d.includes('siguiente')||d.includes('otra')){siguienteRadio();hablarRadio('Siguiente canción');}else if(d.includes('anterior')||d.includes('antes')){anteriorRadio();}else if(d.includes('dj')){toggleDJRadio();}else if(d.includes('hora')){decirHoraRadio();}else if(d.includes('saluda')||d.includes('hola')){hablarRadio(saludoPorHora());}else if(d.includes('comparte')||d.includes('compartir')){compartirRadio();}else if(d.includes('play')||d.includes('pon')||d.includes('empieza')){darPlayRadio();}else if(d.includes('pausa')||d.includes('para')){if(playerRadio)playerRadio.pauseVideo();}else if(d.includes('tv')){window.location.href='tv.html';}else{hablarRadio('Dime siguiente, DJ, comparte o saluda');}}
 function iniciarVozRadio(){
   let btn=document.getElementById('btnVozRadio');
-  // 1. Desbloquear voz del navegador - esto era lo que fallaba
   try{if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}}catch(e){}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){document.getElementById('textoVozRadio').innerText='⚠️ Tu navegador no tiene voz. Usa GOOGLE CHROME y dale a ESCRIBIR COMANDO abajo.';toggleCajaComandoRadio();return;}
@@ -150,5 +145,46 @@ function enviarAnuncioRadio(){let n=document.getElementById('negocioNombreR').va
 dibujarListaRadio();dibujarMP3();actualizarVistaOwner();
 </script>
 <footer>© 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br>¡Señal Digital! • Anuncia tu negocio - WhatsApp 939-314-2657 | 🤖 Robot v1000 Activo</footer>
+<div style="text-align:center; margin-top:10px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+  <button onclick="decirHoraRadio()" style="background:#ff0000; color:#fff; border:2px solid #ff0000; padding:10px 18px; border-radius:20px; font-weight:900; cursor:pointer;">🕐 DECIR LA HORA</button>
+  <button id="btnVozRobotRadio" onclick="toggleVozRobotRadio()" style="background:#000; color:#ff0000; border:2px solid #ff0000; padding:10px 18px; border-radius:20px; font-weight:900; cursor:pointer;">🔊 VOZ: ENCENDIDA</button>
+</div>
+<script>
+let vozRobotRadioEncendida = true;
+let ultimaHoraRadio = -1;
+function decirHoraRadio(){
+  if(!vozRobotRadioEncendida) return;
+  let ahora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Puerto_Rico'}));
+  let h = ahora.getHours();
+  let m = ahora.getMinutes();
+  let parte = h >= 12 ? 'de la tarde' : 'de la mañana';
+  if(h < 5) parte = 'de la madrugada';
+  let h12 = h % 12; if(h12 === 0) h12 = 12;
+  hablarRadio('Son las ' + h12 + ' y ' + m + ' ' + parte + ' en El Pino, Villalba. Esta es tu emisora, Tropical Flow Radio.');
+}
+function toggleVozRobotRadio(){
+  vozRobotRadioEncendida = !vozRobotRadioEncendida;
+  let btn = document.getElementById('btnVozRobotRadio');
+  if(vozRobotRadioEncendida){
+    btn.textContent = '🔊 VOZ: ENCENDIDA';
+    btn.style.background = '#000';
+    btn.style.color = '#ff0000';
+    hablarRadio('Voz del robot encendida, mi hermano.');
+  } else {
+    try{ speechSynthesis.cancel(); }catch(e){}
+    btn.textContent = '🔇 VOZ: APAGADA';
+    btn.style.background = '#333';
+    btn.style.color = '#fff';
+  }
+}
+setInterval(function(){
+  if(!vozRobotRadioEncendida) return;
+  let ahora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Puerto_Rico'}));
+  if(ahora.getMinutes() === 0 && ahora.getHours() !== ultimaHoraRadio){
+    ultimaHoraRadio = ahora.getHours();
+    decirHoraRadio();
+  }
+}, 30000);
+</script>
 </body>
 </html>
