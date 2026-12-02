@@ -108,7 +108,6 @@ footer{border-top:3px solid #00ff88 !important;}
 </header>
 
 <div class="section">
-<!-- SIEMPRE VISIBLE - TV PRINCIPAL -->
 <div class="card">
 <h3>PELICULAS - TV</h3>
 <div class="robot-box">🤖 <b>ROBOT TV ACTIVO v1001 COMPACTO</b> - <span id="textoRobotTV">Buscando...</span></div>
@@ -128,7 +127,6 @@ footer{border-top:3px solid #00ff88 !important;}
 <button type="button" class="btn-ver-lista" id="btnVerLista" onclick="toggleLista()">👁️ VER TODA LA LISTA</button>
 </div>
 
-<!-- COMPACTO - TODO LO DEMAS ESCONDIDO -->
 <details class="acordeon"><summary>🔍 BUSCAR PELÍCULAS ONLINE <span>+</span></summary><div class="contenido"><p>Escribe el nombre y se pone directo en TU TV arriba.</p><div class="buscador"><input id="buscarPeliInput" placeholder="Ej: Arca de Noé, David, Moisés..."><button type="button" onclick="buscarPelicula()">🔍 BUSCAR</button></div><div style="margin-top:8px;"><button type="button" class="btn-genero" onclick="buscarRapidoPeli('Noe')">🌈 Noé</button><button type="button" class="btn-genero" onclick="buscarRapidoPeli('David')">🪨 David</button><button type="button" class="btn-genero" onclick="buscarRapidoPeli('Moisés')">🌊 Moisés</button><button type="button" class="btn-genero" onclick="buscarRapidoPeli('Daniel')">🦁 Daniel</button><button type="button" class="btn-genero" onclick="buscarRapidoPeli('Muñequitos Biblia Mix Completo')">🎬 MIX</button></div><div id="resultadosPeli" style="margin-top:10px;"></div></div></details>
 
 <details class="acordeon"><summary>🤖 AUTO DJ TV - AI POR HORA <span>+</span></summary><div class="contenido"><p id="textoDJTV">DJ TV apagado - Dale a ENCENDER</p><button type="button" class="btn-dj" id="btnDJTV" onclick="toggleDJTV()">🤖 ENCENDER AUTO DJ TV</button><div><button type="button" class="btn-genero activo" id="genTV-todo" onclick="cambiarGeneroTV('todo')">🎬 TODO</button><button type="button" class="btn-genero" id="genTV-munequitos" onclick="cambiarGeneroTV('munequitos')">🧒 MUÑEQUITOS</button><button type="button" class="btn-genero" id="genTV-peliculas" onclick="cambiarGeneroTV('peliculas')">🎬 PELÍCULAS</button><button type="button" class="btn-genero" id="genTV-cristiana" onclick="cambiarGeneroTV('cristiana')">🙏 CRISTIANA</button><button type="button" class="btn-genero" id="genTV-familiar" onclick="cambiarGeneroTV('familiar')">👨‍👩‍👧 FAMILIAR</button></div></div></details>
@@ -141,7 +139,6 @@ footer{border-top:3px solid #00ff88 !important;}
 
 <details class="acordeon"><summary>⬇️ BAJA MIS CANCIONES EN MP3 - LEGAL <span>+</span></summary><div class="contenido"><p>✅ Solo canciones <b>TUYAS</b> o con permiso.</p><div id="controlesOwnerMP3" style="display:none;"><input class="input-mio" id="mp3Titulo" placeholder="📝 Nombre - Ej: Mi Canción - JPE"><input class="input-mio" id="mp3Link" placeholder="🔗 Link MP3 - Drive, Archive, Dropbox"><button type="button" onclick="agregarMP3()" style="width:100%;background:#ffcc00;color:#000;border:none;padding:12px;border-radius:25px;font-weight:bold;cursor:pointer;">⬇️ GUARDAR MP3</button></div><p id="textoMP3" style="color:#ffcc00;font-weight:bold;margin-top:6px;">🔒 Solo OWNER puede subir MP3</p><div id="listaMP3" style="margin-top:10px;text-align:left;"></div></div></details>
 
-<!-- SIEMPRE VISIBLE - TV EN VIVO -->
 <div class="card"><h3>🔴 TV EN VIVO - GRATIS</h3><p>Canales públicos, 24 horas:</p><div class="categorias"><button type="button" onclick="cambiarVivo('yZh3xsFqCt8','DW Latinoamérica - Noticias')">📰 DW LATINO</button><button type="button" onclick="cambiarVivo('03pYP2Nmreo','Vatican Media Live - Misas')">⛪ VATICANO</button><button type="button" onclick="cambiarVivo('h7bvV0q3LHg','France 24 Español')">🌍 FRANCE 24</button><button type="button" onclick="cambiarVivo('21X5lGlDOfg','NASA TV')">🚀 NASA</button></div><div class="video-box"><iframe id="vivoPlayer" width="100%" height="280" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><p id="vivoTitulo" style="margin-top:8px;color:#ffcc00;font-weight:bold;">🔴 Dale a un canal para encender</p></div>
 
 <details class="acordeon"><summary>⭐ RECOMENDADOS PARA TI <span>+</span></summary><div class="contenido"><div class="recomendados"><div class="rec" onclick="verVideo(0)"><span>🌈</span><b>MUÑEQUITOS BIBLIA</b><small>Arca de Noé</small></div><div class="rec" onclick="verVideo(4)"><span>🎬</span><b>PELÍCULAS</b><small>Familiar</small></div><div class="rec" onclick="verVideo(6)"><span>⛪</span><b>MÚSICA CRISTIANA</b><small>Enseñanza</small></div><div class="rec" onclick="verVideo(7)"><span>📢</span><b>TU NEGOCIO AQUÍ</b><small>Anuncio</small></div><div class="rec" onclick="cambiarVivo('03pYP2Nmreo','Vatican Media Live - Misas')"><span>🔴</span><b>VIVO - VATICANO</b><small>Misas</small></div><div class="rec" onclick="cambiarVivo('yZh3xsFqCt8','DW Latinoamérica')"><span>📰</span><b>VIVO - NOTICIAS</b><small>DW Latino</small></div></div></div></details>
@@ -214,7 +211,7 @@ function anuncioEnBusquedaTV(){ return '<div style="background:linear-gradient(1
 async function buscarEnPeliculas(q, esDJ){ let box = document.getElementById('resultadosPeli'); let qOriginal = q; q = q.toLowerCase().trim(); let qSinAcento = q.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); if(!esDJ) box.innerHTML='<p style="color:#ffcc00;">🔍 Buscando "'+qOriginal+'" ...</p>'; let encontradosLocal = todosVideos.filter(v => { let t = v.titulo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return t.includes(qSinAcento) || v.cat.includes(qSinAcento); }); let htmlLocal = ''; encontradosLocal.forEach((v)=>{ let idx = todosVideos.indexOf(v); htmlLocal += '<div class="item-online" onclick="verVideo('+idx+')"><div style="font-size:36px;">'+v.emoji+'</div><div style="flex:1;"><b>'+v.titulo+'</b><small>✅ En tu lista - Dale click</small></div><span>▶️</span></div>'; }); let htmlYouTube = '<div class="item-online" onclick="reproducirBusquedaYouTube(\''+qOriginal.replace(/'/g,"")+' pelicula biblia completa\')"><div style="font-size:36px;">🔴</div><div style="flex:1;"><b>Ver "'+qOriginal+'" en tu TV</b><small>Dale click y se pone arriba</small></div><span>▶️</span></div>'; let htmlOnline = ''; try{ let res = await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(qOriginal)); let data = await res.json(); if(data && data.length > 0){ data.slice(0,5).forEach((item)=>{ let s = item.show; let img = s.image ? s.image.medium : 'https://via.placeholder.com/60x80?text=TV'; let nombreLimpio = s.name.replace(/'/g,""); htmlOnline += '<div class="item-online"><img src="'+img+'"><div style="flex:1;"><b>'+s.name+'</b><small>'+(s.genres? s.genres.join(' • '):'Película')+'</small></div><span style="cursor:pointer;" onclick="reproducirBusquedaYouTube(\''+nombreLimpio+' pelicula completa\')">▶️</span> <button type="button" onclick="guardarBusquedaEnMiTV(\''+nombreLimpio+'\',\'peliculas\')" style="background:#00ff88;color:#000;border:none;padding:7px 9px;border-radius:15px;font-weight:bold;cursor:pointer;">➕ GUARDAR</button></div>'; }); } }catch(e){} box.innerHTML = htmlLocal + htmlOnline + htmlYouTube + anuncioEnBusquedaTV(); }
 function toggleCajaComando(){ let caja=document.getElementById('cajaComando'); caja.style.display = (caja.style.display==='block'?'none':'block'); if(caja.style.display==='block') document.getElementById('inputComandoEscrito').focus(); }
 function ejecutarComandoEscrito(){ let txt=document.getElementById('inputComandoEscrito').value.trim().toLowerCase(); if(!txt) return; document.getElementById('textoVoz').innerText='Escribiste: "'+txt+'"'; procesarComandoVoz(txt); document.getElementById('inputComandoEscrito').value=''; }
-function procesarComandoVoz(dicho){ dicho = dicho.toLowerCase(); if(dicho.includes('dj')){ toggleDJTV(); } else if(dicho.includes('busca') || dicho.includes('buscar')){ let palabra = dicho.replace('busca','').replace('buscar','').trim(); document.getElementById('buscarPeliInput').value=palabra; buscarEnPeliculas(palabra,false); } else if(dicho.includes('siguiente') || dicho.includes('otra')){ if(djTVActivo) djTVSiguiente(); else siguiente(); } else if(dicho.includes('anterior')){ anterior(); } else if(dicho.includes('pausa') || dicho.includes('para')){ pausar(); } else if(dicho.includes('saluda') || dicho.includes('hola')){ saludarNenes(); } else if(dicho.includes('play') || dicho.includes('pon')){ darPlay(); } else if(dicho.includes('muñequito') || dicho.includes('biblia') || dicho.includes('noe')){ filtrar('munequitos'); } else if(dicho.includes('pelicula')){ filtrar('peliculas'); } else if(dicho.includes('anuncio') || dicho.includes('negocio')){ document.getElementById('anuncios').open=true; document.getElementById('anuncios').scrollIntoView({behavior:'smooth'}); } else if(dicho.includes('radio')){ window.location.href='index.html?v=1001'; } else { hablar('Dime DJ TV, siguiente, busca Noé, muñequitos o películas'); } }
+function procesarComandoVoz(dicho){ dicho = dicho.toLowerCase(); if(dicho.includes('dj')){ toggleDJTV(); } else if(dicho.includes('busca') || dicho.includes('buscar')){ let palabra = dicho.replace('busca','').replace('buscar','').trim(); document.getElementById('buscarPeliInput').value=palabra; buscarEnPeliculas(palabra,false); } else if(dicho.includes('siguiente') || dicho.includes('otra')){ if(djTVActivo) djTVSiguiente(); else siguiente(); } else if(dicho.includes('anterior')){ anterior(); } else if(dicho.includes('pausa') || dicho.includes('para')){ pausar(); } else if(dicho.includes('saluda') || dicho.includes('hola')){ saludarNenes(); } else if(dicho.includes('play') || dicho.includes('pon')){ darPlay(); } else if(dicho.includes('muñequito') || dicho.includes('biblia') || dicho.includes('noe')){ filtrar('munequitos'); } else if(dicho.includes('pelicula')){ filtrar('peliculas'); } else if(dicho.includes('anuncio') || dicho.includes('negocio')){ document.getElementById('anuncios').open=true; document.getElementById('anuncios').scrollIntoView({behavior:'smooth'}); } else if(dicho.includes('radio')){ window.location.href='index.html?v=1001'; } else if(dicho.includes('hora')){ decirHoraRobot(); } else { hablar('Dime DJ TV, siguiente, busca Noé, muñequitos o películas'); } }
 function iniciarVoz(){ forzarVoz(); const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if(!SR){ toggleCajaComando(); return; } if(vozActiva) return; try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} const rec = new SR(); rec.lang='es-ES'; rec.interimResults=false; rec.continuous=false; const btn = document.getElementById('btnVoz'); vozActiva = true; btn.classList.add('escuchando'); btn.innerText='🎤 ESCUCHANDO...'; document.getElementById('textoVoz').innerText='🎤 Te escucho...'; try{ rec.start(); }catch(e){ vozActiva=false; btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; return; } rec.onresult = function(e){ let dicho = e.results[0][0].transcript.toLowerCase(); document.getElementById('textoVoz').innerText = 'Dijiste: "'+dicho+'"'; procesarComandoVoz(dicho); }; rec.onerror = function(e){ document.getElementById('textoVoz').innerText='❌ Error mic - Usa ESCRIBIR COMANDO'; }; rec.onend = function(){ vozActiva=false; btn.classList.remove('escuchando'); btn.innerText='🎤 HABLAR - COMANDO POR VOZ'; }; }
 function convertirLinkMP3(link){ link=link.trim(); let m=link.match(/\/d\/([^\/]+)/); if(m) return 'https://drive.google.com/uc?export=download&id='+m[1]; if(link.includes('dropbox.com')) return link.replace('dl=0','dl=1'); return link; }
 let misMP3=[]; try{ misMP3=JSON.parse(localStorage.getItem('misMP3JPE')||'[]'); if(misMP3.length==0){ misMP3=[{titulo:"1. Cuando ya yo no esté",link:"https://drive.google.com/uc?export=download&id=1670PFvAmlWJg7OgqCz_Q_Y0CdIIH41fC"},{titulo:"2. Hablando al corazón",link:"https://drive.google.com/uc?export=download&id=17MqXLAe6BDni3qv7LbcEFVNubRHwAgTN"},{titulo:"3. Golpéame",link:"https://drive.google.com/uc?export=download&id=1Cly49UGW6n7yGE80rsdVlg_h_XiOCMX-"}]; } }catch(e){ misMP3=[]; }
@@ -228,5 +225,46 @@ setInterval(robotActualizarTV, 300000); robotActualizarTV();
 </script>
 <section id="seccionRobot" style="max-width:900px;margin:10px auto;padding:12px;background:#111d35;border-radius:12px;text-align:center"><h3 style="color:#fff">Joha - Botellas (Official Video)</h3><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px"><iframe id="robotIframe" src="" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><button type="button" onclick="pararTodoTV('robot'); document.getElementById('robotIframe').src=robotActualSrc+'?autoplay=1&mute=0&enablejsapi=1';" style="background:#25D366;color:white;border:none;padding:11px 20px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:8px;">▶️ VER ESTE VIDEO DEL ROBOT</button></section>
 <footer>© 2026 Tropical Flow Radio TV - Desde El Pino, Villalba, PR<br>¡Señal Digital! • Anuncia tu negocio - WhatsApp 939-314-2657 | 🤖 Robot v1000 Activo</footer>
+<div style="text-align:center; margin-top:10px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+  <button onclick="decirHoraRobot()" style="background:#00ff88; color:#000; border:2px solid #00ff88; padding:10px 18px; border-radius:20px; font-weight:900; cursor:pointer;">🕐 DECIR LA HORA</button>
+  <button id="btnVozRobot" onclick="toggleVozRobot()" style="background:#000; color:#00ff88; border:2px solid #00ff88; padding:10px 18px; border-radius:20px; font-weight:900; cursor:pointer;">🔊 VOZ: ENCENDIDA</button>
+</div>
+<script>
+let vozRobotEncendida = true;
+let ultimaHoraRobot = -1;
+function decirHoraRobot(){
+  if(!vozRobotEncendida) return;
+  let ahora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Puerto_Rico'}));
+  let h = ahora.getHours();
+  let m = ahora.getMinutes();
+  let parte = h >= 12 ? 'de la tarde' : 'de la mañana';
+  if(h < 5) parte = 'de la madrugada';
+  let h12 = h % 12; if(h12 === 0) h12 = 12;
+  hablar('Son las ' + h12 + ' y ' + m + ' ' + parte + ' en El Pino, Villalba. Esta es tu emisora, La Radio de El Pino.');
+}
+function toggleVozRobot(){
+  vozRobotEncendida = !vozRobotEncendida;
+  let btn = document.getElementById('btnVozRobot');
+  if(vozRobotEncendida){
+    btn.textContent = '🔊 VOZ: ENCENDIDA';
+    btn.style.background = '#000';
+    btn.style.color = '#00ff88';
+    hablar('Voz del robot encendida, mi hermano.');
+  } else {
+    try{ speechSynthesis.cancel(); }catch(e){}
+    btn.textContent = '🔇 VOZ: APAGADA';
+    btn.style.background = '#333';
+    btn.style.color = '#fff';
+  }
+}
+setInterval(function(){
+  if(!vozRobotEncendida) return;
+  let ahora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Puerto_Rico'}));
+  if(ahora.getMinutes() === 0 && ahora.getHours() !== ultimaHoraRobot){
+    ultimaHoraRobot = ahora.getHours();
+    decirHoraRobot();
+  }
+}, 30000);
+</script>
 </body>
 </html>
