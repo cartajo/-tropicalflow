@@ -230,7 +230,16 @@ function iniciarVoz(){ forzarVoz(); const SR = window.SpeechRecognition || windo
 function convertirLinkMP3(link){ link=link.trim(); let m=link.match(/\/d\/([^\/]+)/); if(m) return 'https://drive.google.com/uc?export=download&id='+m[1]; if(link.includes('dropbox.com')) return link.replace('dl=0','dl=1'); return link; }
 let misMP3=[]; try{ misMP3=JSON.parse(localStorage.getItem('misMP3JPE')||'[]'); if(misMP3.length==0){ misMP3=[{titulo:"1. Cuando ya yo no esté",link:"https://drive.google.com/uc?export=download&id=1670PFvAmlWJg7OgqCz_Q_Y0CdIIH41fC"},{titulo:"2. Hablando al corazón",link:"https://drive.google.com/uc?export=download&id=17MqXLAe6BDni3qv7LbcEFVNubRHwAgTN"},{titulo:"3. Golpéame",link:"https://drive.google.com/uc?export=download&id=1Cly49UGW6n7yGE80rsdVlg_h_XiOCMX-"}]; } }catch(e){ misMP3=[]; }
 function agregarMP3(){ if(!esOwner){ alert('🔒 Solo OWNER'); return; } let titulo=document.getElementById('mp3Titulo').value.trim(); let link=document.getElementById('mp3Link').value.trim(); if(!titulo||!link){ alert('Escribe nombre y link'); return; } link=convertirLinkMP3(link); misMP3.push({titulo:titulo,link:link}); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); document.getElementById('mp3Titulo').value=''; document.getElementById('mp3Link').value=''; alert('✅ MP3 guardado: '+titulo); dibujarMP3(); }
-function borrarMP3(i){ if(!esOwner) return; if(!confirm('¿Borrar este MP3?')) return; misMP3.splice(i,1); localStorage.setItem('misMP3JPE',JSON.stringify(misMP3)); dibujarMP3(); }
+function borrarMP3(i){
+  if(!esOwner){ alert('🔒 Solo OWNER puede borrar'); return; }
+  let pin = prompt('🔒 JPE, para BORRAR este MP3 escribe tu PIN:');
+  if(pin === null) return;
+  if(pin !== pinOwner){ alert('❌ PIN incorrecto, no se borró nada.'); return; }
+  if(!confirm('¿Borrar este MP3?')) return;
+  misMP3.splice(i,1);
+  localStorage.setItem('misMP3JPE',JSON.stringify(misMP3));
+  dibujarMP3();
+}
 function dibujarMP3(){ let box=document.getElementById('listaMP3'); if(!box) return; if(misMP3.length==0){ box.innerHTML='<p style="color:#aaa;font-size:12px;">Aún no hay MP3.</p>'; return; } let html=''; misMP3.forEach((m,i)=>{ let btnB=esOwner?'<button type="button" onclick="borrarMP3('+i+')" style="background:#ff0000;color:white;border:none;padding:6px 10px;border-radius:15px;font-weight:bold;cursor:pointer;">🗑️</button>':''; html+='<div class="item-online"><div style="font-size:26px;">🎵</div><div style="flex:1;"><b>'+m.titulo+'</b><small>MP3 Legal • De JPE</small></div><a href="'+m.link+'" target="_blank" download style="background:#00ff88;color:#000;padding:7px 12px;border-radius:15px;font-weight:bold;text-decoration:none;">⬇️ BAJAR</a> '+btnB+'</div>'; }); box.innerHTML=html; }
 dibujarMP3();
 let versionRobotTV = '1003';
