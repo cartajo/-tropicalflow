@@ -1403,4 +1403,913 @@
       document.getElementById('textoMP3').innerText = esOwner ? '✅ Eres OWNER, puedes subir MP3.' : '🔒 Solo OWNER puede subir MP3';
 
       const box = document.getElementById('listaMisVideos');
-      if (
+      if (box && box.style.display === 'block') verMisVideosForzado();
+      dibujarMP3();
+      actualizarVistaRobotOwner();
+    }
+
+    function modoOwner() {
+      if (esOwner) {
+        alert('Ya eres OWNER, JPE 👑');
+        return;
+      }
+      const pin = prompt('🔒 JPE, escribe tu PIN de OWNER:\n(Inicial: 1234)');
+      if (pin === null) return;
+      if (pin === pinOwner) {
+        esOwner = true;
+        localStorage.setItem('ownerJPE', 'si');
+        alert('✅ ¡Bienvenido OWNER JPE! 👑');
+        hablar('Bienvenido owner JPE');
+        actualizarVistaOwner();
+      } else {
+        alert('❌ PIN incorrecto.');
+      }
+    }
+
+    function cerrarOwner() {
+      esOwner = false;
+      localStorage.setItem('ownerJPE', 'no');
+      alert('🔒 Modo OWNER cerrado.');
+      actualizarVistaOwner();
+    }
+
+    function cambiarPIN() {
+      if (!esOwner) return;
+      const nuevo = prompt('Escribe tu PIN nuevo:');
+      if (!nuevo || !nuevo.trim()) return;
+      pinOwner = nuevo.trim();
+      localStorage.setItem('pinOwnerJPE', pinOwner);
+      alert('✅ PIN cambiado correctamente.');
+    }
+
+    /* =========================================
+       7. CATÁLOGO DE VIDEOS Y GESTIÓN
+    ========================================= */
+    const todosVideosBase = [
+      { id: "qFtHnFirBEc", titulo: "🌈 Arca de Noé - Muñequitos Biblia", cat: "munequitos", emoji: "🌈" },
+      { id: "k-ewvzfDLIY", titulo: "🪨 David y Goliat - Muñequitos Biblia", cat: "munequitos", emoji: "🪨" },
+      { id: "1Q_3RcNoIII", titulo: "🦁 Daniel y el León - Muñequitos Biblia", cat: "munequitos", emoji: "🦁" },
+      { id: "6-YiLQb2sBM", titulo: "👕 José y la Túnica Sagrada", cat: "munequitos", emoji: "👕" },
+      { id: "FPnZ5bUdvSU", titulo: "🌿 El Jardín del Edén - Película", cat: "peliculas", emoji: "🎬" },
+      { id: "putJcNz1zqg", titulo: "🌊 La Historia de Moisés - Película", cat: "peliculas", emoji: "🌊" },
+      { id: "HjvcxmY6OMg", titulo: "🦁 Daniel - Fe Inquebrantable", cat: "ensenanzas", emoji: "📖" },
+      { id: "rY6VklkmPEw", titulo: "📢 En el Arca de Noé - Canción / Anuncio", cat: "anuncios", emoji: "📢" },
+      { id: "TDg35HGfudI", titulo: "🪨 David y Goliat - Valentía y Fe", cat: "ensenanzas", emoji: "📖" }
+    ];
+
+    let todosVideos = [...todosVideosBase];
+    try {
+      const extras = JSON.parse(localStorage.getItem('misVideosExtraJPE') || '[]');
+      extras.forEach(v => {
+        if (v && v.id && !todosVideos.find(x => x.id === v.id)) todosVideos.push(v);
+      });
+      const borrados = JSON.parse(localStorage.getItem('misVideosBorradosJPE') || '[]');
+      todosVideos = todosVideos.filter(v => !borrados.includes(v.id));
+    } catch (e) {}
+
+    let lista = [...todosVideos];
+
+    function actualizarTotalVideos() {
+      const el = document.getElementById('totalMisVideos');
+      if (el) el.innerText = todosVideos.length;
+    }
+
+    function guardarExtraVideo(v) {
+      try {
+        const extras = JSON.parse(localStorage.getItem('misVideosExtraJPE') || '[]');
+        extras.push(v);
+        localStorage.setItem('misVideosExtraJPE', JSON.stringify(extras));
+        let borrados = JSON.parse(localStorage.getItem('misVideosBorradosJPE') || '[]');
+        borrados = borrados.filter(x => x !== v.id);
+        localStorage.setItem('misVideosBorradosJPE', JSON.stringify(borrados));
+      } catch (e) {}
+    }
+
+    function agregarMiVideo() {
+      if (!esOwner) { alert('🔒 Solo OWNER'); return; }
+      const url = document.getElementById('nuevoVideoURL').value.trim();
+      let titulo = document.getElementById('nuevoVideoTitulo').value.trim();
+      const cat = document.getElementById('nuevoVideoCat').value;
+      const id = sacarIDYoutube(url);
+
+      if (!id) {
+        document.getElementById('textoMio').innerText = '❌ Pega un URL válido de YouTube.';
+        return;
+      }
+      if (todosVideos.find(v => v.id === id)) {
+        document.getElementById('textoMio').innerText = '⚠️ Ese video ya está en la lista.';
+        return;
+      }
+      if (!titulo) titulo = '🎬 Video - ' + id;
+
+      const emojis = { munequitos: '🧒', peliculas: '🎬', ensenanzas: '📖', programas: '📺', anuncios: '📢' };
+      const nuevo = { id, titulo, cat, emoji: emojis[cat] || '🎬' };
+      todosVideos.push(nuevo);
+      guardarExtraVideo(nuevo);
+      actualizarTotalVideos();
+
+      document.getElementById('nuevoVideoURL').value = '';
+      document.getElementById('nuevoVideoTitulo').value = '';
+      document.getElementById('textoMio').innerText = '✅ ¡GUARDADO! ' + titulo;
+
+      lista = [...todosVideos];
+      dibujar();
+      actualizar();
+      verMisVideosForzado();
+    }
+
+    function agregarMuchosVideos() {
+      if (!esOwner) { alert('🔒 Solo OWNER'); return; }
+      const texto = document.getElementById('muchosVideos').value;
+      if (!texto.trim()) { alert('Pega primero tus URLs'); return; }
+      const lineas = texto.split('\n');
+      let ag = 0;
+
+      lineas.forEach(l => {
+        const id = sacarIDYoutube(l);
+        if (id && !todosVideos.find(v => v.id === id)) {
+          const nuevo = { id, titulo: '🎬 Video - ' + id, cat: 'munequitos', emoji: '🎬' };
+          todosVideos.push(nuevo);
+          guardarExtraVideo(nuevo);
+          ag++;
+        }
+      });
+
+      actualizarTotalVideos();
+      document.getElementById('muchosVideos').value = '';
+      document.getElementById('textoMuchos').innerText = `✅ Se agregaron ${ag} videos. Total: ${todosVideos.length}`;
+      lista = [...todosVideos];
+      dibujar();
+      actualizar();
+      verMisVideosForzado();
+    }
+
+    function borrarVideoGuardado(id, event) {
+      if (event) event.stopPropagation();
+      if (!esOwner) { alert('🔒 Solo OWNER puede borrar'); return; }
+      const pin = prompt('🔒 JPE, para BORRAR de la TV escribe tu PIN:');
+      if (pin === null) return;
+      if (pin !== pinOwner) { alert('❌ PIN incorrecto, no se borró nada.'); return; }
+      if (!confirm('¿Seguro que deseas borrar este video?')) return;
+
+      todosVideos = todosVideos.filter(v => v.id !== id);
+      lista = lista.filter(v => v.id !== id);
+      if (lista.length === 0) lista = [...todosVideos];
+      if (indice >= lista.length) indice = 0;
+
+      try {
+        let extras = JSON.parse(localStorage.getItem('misVideosExtraJPE') || '[]');
+        extras = extras.filter(x => x.id !== id);
+        localStorage.setItem('misVideosExtraJPE', JSON.stringify(extras));
+        const borrados = JSON.parse(localStorage.getItem('misVideosBorradosJPE') || '[]');
+        if (!borrados.includes(id)) borrados.push(id);
+        localStorage.setItem('misVideosBorradosJPE', JSON.stringify(borrados));
+      } catch (e) {}
+
+      actualizarTotalVideos();
+      dibujar();
+      actualizar();
+      verMisVideosForzado();
+    }
+
+    function verMisVideosLista() {
+      const box = document.getElementById('listaMisVideos');
+      if (box.style.display === 'block') {
+        box.style.display = 'none';
+        return;
+      }
+      verMisVideosForzado();
+    }
+
+    function verMisVideosForzado() {
+      const box = document.getElementById('listaMisVideos');
+      box.style.display = 'block';
+      let html = `<p style="color:var(--neon-green);font-weight:bold;margin-bottom:6px;">🎬 TU TV: ${todosVideos.length} videos</p>`;
+      todosVideos.forEach(v => {
+        const btnB = esOwner
+          ? `<button type="button" onclick="borrarVideoGuardado('${v.id}', event)" style="background:var(--danger);color:#fff;border:none;padding:7px 11px;border-radius:15px;font-weight:bold;cursor:pointer;">🗑️</button>`
+          : `<span style="font-size:12px;color:#aaa;">🔒</span>`;
+        const idx = todosVideos.indexOf(v);
+        html += `
+          <div class="item-online" onclick="lista=[...todosVideos]; verVideo(${idx})">
+            <img alt="Miniatura" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg">
+            <div style="flex:1;"><b>${escaparHTML(v.titulo)}</b><small>${escaparHTML(v.cat)}</small></div>
+            <span style="font-size:20px;">▶️</span> ${btnB}
+          </div>`;
+      });
+      box.innerHTML = html;
+    }
+
+    /* =========================================
+       8. REPRODUCTOR PRINCIPAL YOUTUBE
+    ========================================= */
+    function toggleLista() {
+      listaExpandida = !listaExpandida;
+      dibujar();
+      const btn = document.getElementById('btnVerLista');
+      btn.innerText = listaExpandida ? '🙈 ESCONDER LISTA' : `👁️ VER TODA LA LISTA ( ${lista.length} videos )`;
+    }
+
+    function dibujar() {
+      let html = '';
+      const cuantos = listaExpandida ? lista.length : 5;
+      for (let i = 0; i < cuantos && i < lista.length; i++) {
+        const v = lista[i];
+        const btnBorrar = esOwner
+          ? `<button type="button" onclick="borrarVideoGuardado('${v.id}', event)" style="background:var(--danger);color:#fff;border:none;padding:5px 10px;border-radius:15px;font-weight:bold;cursor:pointer;margin-left:6px;">🗑️</button>`
+          : '';
+        html += `
+          <div class="item-video ${i === indice ? 'activo' : ''}" onclick="verVideo(${i})">
+            <span class="emoji">${v.emoji}</span>
+            <div style="flex:1;"><b>${escaparHTML(v.titulo)}</b><small>${escaparHTML(v.cat)}</small></div>
+            ${btnBorrar}
+          </div>`;
+      }
+      if (!listaExpandida && lista.length > 5) {
+        html += `<p style="text-align:center;color:var(--gold);font-weight:bold;padding:8px;">... y ${lista.length - 5} videos más 👇</p>`;
+      }
+      document.getElementById('listaVideos').innerHTML = html;
+      const btnVer = document.getElementById('btnVerLista');
+      if (btnVer && !listaExpandida) {
+        btnVer.innerText = `👁️ VER TODA LA LISTA ( ${lista.length} videos )`;
+      }
+    }
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        height: '300',
+        width: '100%',
+        videoId: lista[0].id,
+        playerVars: { autoplay: 0, controls: 1, playsinline: 1, rel: 0 },
+        events: {
+          onStateChange: onState,
+          onError: onError
+        }
+      });
+      actualizar();
+    }
+
+    function onState(e) {
+      if (e.data === YT.PlayerState.PLAYING) {
+        pararTodoAudio('principal');
+      }
+      if (e.data === YT.PlayerState.ENDED) {
+        if (djTVActivo) djTVSiguiente();
+        else siguiente();
+      }
+    }
+
+    function onError() {
+      if (djTVActivo) djTVSiguiente();
+      else siguiente();
+    }
+
+    function actualizar() {
+      if (!lista[indice]) return;
+      document.getElementById('numero').innerText = indice + 1;
+      document.getElementById('total').innerText = lista.length;
+      document.getElementById('ahoraSuena').innerText = lista[indice].titulo;
+      dibujar();
+    }
+
+    function darPlay() {
+      pararTodoAudio('principal');
+      if (player && player.playVideo) {
+        try { player.unMute(); } catch (e) {}
+        player.playVideo();
+      }
+    }
+
+    function pausar() {
+      if (player && player.pauseVideo) player.pauseVideo();
+    }
+
+    function cargarVideoActual() {
+      if (!player || !lista[indice]) return;
+      if (lista[indice].id.startsWith('BUSQUEDA:')) {
+        reproducirBusquedaYouTube(lista[indice].id.replace('BUSQUEDA:', ''));
+        return;
+      }
+      try { player.unMute(); } catch (e) {}
+      player.loadVideoById(lista[indice].id);
+      actualizar();
+    }
+
+    function verVideo(i) {
+      pararTodoAudio('principal');
+      indice = i;
+      cargarVideoActual();
+      hablar('Ahora viendo ' + lista[indice].titulo);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function siguiente() {
+      pararTodoAudio('principal');
+      if (!player) return;
+      indice = (indice + 1) % lista.length;
+      cargarVideoActual();
+      hablar('Siguiente video, ' + lista[indice].titulo);
+    }
+
+    function anterior() {
+      pararTodoAudio('principal');
+      if (!player) return;
+      indice = (indice - 1 + lista.length) % lista.length;
+      cargarVideoActual();
+      hablar('Video anterior');
+    }
+
+    function filtrar(cat) {
+      pararTodoAudio('principal');
+      document.querySelectorAll('.categorias button').forEach(b => b.classList.remove('activo'));
+      const btn = document.getElementById('cat-' + cat);
+      if (btn) btn.classList.add('activo');
+
+      if (cat === 'todos') {
+        lista = [...todosVideos];
+      } else if (cat === 'programas') {
+        lista = todosVideos.filter(v => v.cat === 'programas' || v.cat === 'peliculas');
+      } else {
+        lista = todosVideos.filter(v => v.cat === cat);
+      }
+
+      if (lista.length === 0) lista = [...todosVideos];
+      indice = 0;
+      cargarVideoActual();
+    }
+
+    /* =========================================
+       9. AUTO DJ TV
+    ========================================= */
+    function toggleDJTV() {
+      djTVActivo = !djTVActivo;
+      const btn = document.getElementById('btnDJTV');
+      if (djTVActivo) {
+        const g = generoPorHoraTV();
+        cambiarGeneroTV(g, false);
+        pararTodoAudio('principal');
+        btn.classList.add('activo');
+        btn.innerText = '🟢 AUTO DJ TV ENCENDIDO';
+        document.getElementById('textoDJTV').innerText = '🤖 DJ TV encendido';
+        hablar('Auto DJ TV encendido.');
+        yaVistos = [];
+        djTVSiguiente();
+      } else {
+        btn.classList.remove('activo');
+        btn.innerText = '🤖 ENCENDER AUTO DJ TV';
+        document.getElementById('textoDJTV').innerText = 'DJ TV apagado - Dale a ENCENDER';
+      }
+    }
+
+    function cambiarGeneroTV(g, disparar = true) {
+      generoTV = g;
+      document.querySelectorAll('.btn-genero').forEach(b => b.classList.remove('activo'));
+      const btn = document.getElementById('genTV-' + g);
+      if (btn) btn.classList.add('activo');
+
+      if (g === 'todo') lista = [...todosVideos];
+      else if (g === 'cristiana') lista = todosVideos.filter(v => v.cat === 'ensenanzas' || v.cat === 'munequitos');
+      else if (g === 'familiar') lista = todosVideos.filter(v => v.cat === 'peliculas' || v.cat === 'munequitos');
+      else lista = todosVideos.filter(v => v.cat === g);
+
+      if (lista.length === 0) lista = [...todosVideos];
+      if (djTVActivo && disparar) djTVSiguiente();
+    }
+
+    function djTVSiguiente() {
+      pararTodoAudio('principal');
+      let proximo;
+      do {
+        proximo = Math.floor(Math.random() * lista.length);
+      } while (yaVistos.includes(proximo) && yaVistos.length < lista.length);
+
+      if (yaVistos.length >= lista.length) yaVistos = [];
+      yaVistos.push(proximo);
+      indice = proximo;
+      cargarVideoActual();
+      document.getElementById('textoDJTV').innerText = '🤖 DJ TV: ' + lista[indice].titulo;
+    }
+
+    /* =========================================
+       10. BUSCADOR ONLINE Y TV EN VIVO
+    ========================================= */
+    function buscarPelicula() {
+      const q = document.getElementById('buscarPeliInput').value.trim() || 'Noe';
+      buscarEnPeliculas(q);
+    }
+
+    function buscarRapidoPeli(q) {
+      document.getElementById('buscarPeliInput').value = q;
+      buscarEnPeliculas(q);
+    }
+
+    function reproducirBusquedaYouTube(q) {
+      pararTodoAudio('principal');
+      document.getElementById('textoVoz').innerText = '▶️ Poniendo: ' + q;
+      if (player && player.loadPlaylist) {
+        player.loadPlaylist({ listType: 'search', list: q });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('ahoraSuena').innerText = '▶️ ' + q;
+    }
+
+    function guardarBusquedaEnMiTV(nombre, cat) {
+      if (!esOwner) { alert('🔒 Solo OWNER'); return; }
+      const q = nombre + ' pelicula completa';
+      const nuevo = { id: 'BUSQUEDA:' + q, titulo: nombre, cat, emoji: '🎬' };
+      todosVideos.push(nuevo);
+      guardarExtraVideo(nuevo);
+      actualizarTotalVideos();
+      lista = [...todosVideos];
+      dibujar();
+      actualizar();
+      alert('✅ Guardado: ' + nombre);
+    }
+
+    async function buscarEnPeliculas(q) {
+      const box = document.getElementById('resultadosPeli');
+      const qOriginal = q;
+      const qSinAcento = q.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      box.innerHTML = `<p style="color:var(--gold);">🔍 Buscando "${escaparHTML(qOriginal)}" ...</p>`;
+
+      const encontradosLocal = todosVideos.filter(v => {
+        const t = v.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return t.includes(qSinAcento) || v.cat.includes(qSinAcento);
+      });
+
+      let htmlLocal = '';
+      encontradosLocal.forEach(v => {
+        const idx = todosVideos.indexOf(v);
+        htmlLocal += `
+          <div class="item-online" onclick="lista=[...todosVideos]; verVideo(${idx})">
+            <div style="font-size:32px;">${v.emoji}</div>
+            <div style="flex:1;"><b>${escaparHTML(v.titulo)}</b><small>✅ En tu lista - Dale click</small></div>
+            <span>▶️</span>
+          </div>`;
+      });
+
+      const qSafe = qOriginal.replace(/['"\\]/g, '');
+      const htmlYouTube = `
+        <div class="item-online" onclick="reproducirBusquedaYouTube('${qSafe} pelicula biblia completa')">
+          <div style="font-size:32px;">🔴</div>
+          <div style="flex:1;"><b>Ver "${escaparHTML(qOriginal)}" en tu TV</b><small>Dale click y se pone arriba</small></div>
+          <span>▶️</span>
+        </div>`;
+
+      let htmlOnline = '';
+      try {
+        const res = await fetch('https://api.tvmaze.com/search/shows?q=' + encodeURIComponent(qOriginal));
+        const data = await res.json();
+        if (data && data.length > 0) {
+          data.slice(0, 5).forEach(item => {
+            const s = item.show;
+            const img = s.image ? s.image.medium : 'https://via.placeholder.com/75x55?text=TV';
+            const nombreLimpio = s.name.replace(/['"\\]/g, '');
+            const btnGuardar = esOwner
+              ? `<button type="button" onclick="event.stopPropagation(); guardarBusquedaEnMiTV('${nombreLimpio}','peliculas')" style="background:var(--neon-green);color:#000;border:none;padding:7px 9px;border-radius:15px;font-weight:bold;cursor:pointer;">➕ GUARDAR</button>`
+              : '';
+            htmlOnline += `
+              <div class="item-online" onclick="reproducirBusquedaYouTube('${nombreLimpio} pelicula completa')">
+                <img alt="Portada" src="${img}">
+                <div style="flex:1;"><b>${escaparHTML(s.name)}</b><small>${s.genres ? escaparHTML(s.genres.join(' • ')) : 'Película'}</small></div>
+                <span>▶️</span> ${btnGuardar}
+              </div>`;
+          });
+        }
+      } catch (e) {}
+
+      const bannerAnuncio = `
+        <div style="background:linear-gradient(135deg,#ff5c8a,#ffcc00);color:#000;padding:12px;border-radius:15px;margin-top:12px;text-align:center;">
+          <b>📢 ¿TU NEGOCIO AQUÍ?</b><br><b>💛 $10 • ❤️ $20 • 👑 $30</b><br>
+          <button type="button" onclick="window.open('https://wa.me/19393142657?text=Hola%20JPE,%20quiero%20anunciarme','_blank')" style="background:var(--whatsapp);color:#fff;border:none;padding:10px 18px;border-radius:25px;font-weight:bold;margin-top:6px;cursor:pointer;">📲 ANUNCIARME</button>
+        </div>`;
+
+      box.innerHTML = htmlLocal + htmlOnline + htmlYouTube + bannerAnuncio;
+    }
+
+    function cambiarVivo(id, nombre) {
+      pararTodoAudio('vivo');
+      const vivo = document.getElementById('vivoPlayer');
+      if (vivo) vivo.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=0&enablejsapi=1`;
+      document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre;
+      document.getElementById('vivoPlayer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* =========================================
+       11. COMANDOS POR VOZ Y ESCRITOS
+    ========================================= */
+    function toggleCajaComando() {
+      const caja = document.getElementById('cajaComando');
+      caja.style.display = caja.style.display === 'block' ? 'none' : 'block';
+      if (caja.style.display === 'block') document.getElementById('inputComandoEscrito').focus();
+    }
+
+    function ejecutarComandoEscrito() {
+      const input = document.getElementById('inputComandoEscrito');
+      const txt = input.value.trim().toLowerCase();
+      if (!txt) return;
+      document.getElementById('textoVoz').innerText = `Escribiste: "${txt}"`;
+      procesarComandoVoz(txt);
+      input.value = '';
+    }
+
+    function procesarComandoVoz(dicho) {
+      dicho = dicho.toLowerCase();
+      if (dicho.includes('apagar todo') || dicho.includes('callate') || dicho.includes('silencio')) {
+        apagarTodoSonido();
+        return;
+      }
+      if (dicho.includes('robot')) {
+        if (dicho.includes('siguiente') || dicho.includes('otra') || dicho.includes('cambia')) robotDJSiguiente();
+        else if (dicho.includes('anterior') || dicho.includes('antes')) robotDJAnterior();
+        else if (dicho.includes('apaga') || dicho.includes('apagar') || dicho.includes('para') || dicho.includes('stop')) {
+          if (robotDJActivo) toggleRobotDJ();
+        } else {
+          if (!robotDJActivo) toggleRobotDJ();
+          else robotDJSiguiente();
+        }
+        return;
+      }
+      if (dicho.includes('dj')) toggleDJTV();
+      else if (dicho.includes('busca') || dicho.includes('buscar')) {
+        const palabra = dicho.replace(/buscar?/g, '').trim();
+        document.getElementById('buscarPeliInput').value = palabra;
+        buscarEnPeliculas(palabra);
+      }
+      else if (dicho.includes('siguiente') || dicho.includes('otra')) {
+        if (djTVActivo) djTVSiguiente();
+        else siguiente();
+      }
+      else if (dicho.includes('anterior')) anterior();
+      else if (dicho.includes('pausa') || dicho.includes('para')) pausar();
+      else if (dicho.includes('saluda') || dicho.includes('hola')) saludarNenes();
+      else if (dicho.includes('play') || dicho.includes('pon')) darPlay();
+      else if (dicho.includes('muñequito') || dicho.includes('biblia') || dicho.includes('noe')) filtrar('munequitos');
+      else if (dicho.includes('pelicula')) filtrar('peliculas');
+      else if (dicho.includes('anuncio') || dicho.includes('negocio')) {
+        const det = document.getElementById('anuncios');
+        det.open = true;
+        det.scrollIntoView({ behavior: 'smooth' });
+      }
+      else if (dicho.includes('radio')) cambiarPantalla('pantalla-radio');
+      else if (dicho.includes('twitch') || dicho.includes('en vivo')) cambiarPantalla('pantalla-twitch');
+      else if (dicho.includes('hora')) decirHoraRobot();
+      else hablar('Dime DJ TV, siguiente, busca Noé, muñequitos, películas, Twitch, Radio o Robot DJ');
+    }
+
+    function iniciarVoz() {
+      forzarVoz();
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        toggleCajaComando();
+        return;
+      }
+      if (vozActiva) return;
+      try { speechSynthesis.cancel(); } catch (e) {}
+
+      const rec = new SR();
+      rec.lang = 'es-ES';
+      rec.interimResults = false;
+      rec.continuous = false;
+
+      const btn = document.getElementById('btnVoz');
+      vozActiva = true;
+      btn.classList.add('escuchando');
+      btn.innerText = '🎤 ESCUCHANDO...';
+      document.getElementById('textoVoz').innerText = '🎤 Te escucho...';
+
+      try {
+        rec.start();
+      } catch (e) {
+        vozActiva = false;
+        btn.classList.remove('escuchando');
+        btn.innerText = '🎤 HABLAR - COMANDO POR VOZ';
+        return;
+      }
+
+      rec.onresult = e => {
+        const dicho = e.results[0][0].transcript.toLowerCase();
+        document.getElementById('textoVoz').innerText = `Dijiste: "${dicho}"`;
+        procesarComandoVoz(dicho);
+      };
+      rec.onerror = () => {
+        document.getElementById('textoVoz').innerText = '❌ Error de micrófono - Usa ESCRIBIR COMANDO';
+      };
+      rec.onend = () => {
+        vozActiva = false;
+        btn.classList.remove('escuchando');
+        btn.innerText = '🎤 HABLAR - COMANDO POR VOZ';
+      };
+    }
+
+    /* =========================================
+       12. ANUNCIOS Y DESCARGAS MP3
+    ========================================= */
+    function elegirPlan(plan) {
+      document.getElementById('negocioPlan').value = plan;
+      document.getElementById('textoAnuncio').innerText = '✅ Escogiste: ' + plan;
+      hablar('Escogiste el plan ' + plan);
+      document.getElementById('anuncios').open = true;
+      document.getElementById('negocioNombre').focus();
+    }
+
+    function enviarAnuncio() {
+      const nombre = document.getElementById('negocioNombre').value.trim();
+      const vende = document.getElementById('negocioQueVende').value.trim();
+      const tel = document.getElementById('negocioTelefono').value.trim();
+      const plan = document.getElementById('negocioPlan').value.trim() || 'Quiero información';
+
+      if (!nombre || !vende) {
+        document.getElementById('textoAnuncio').innerText = '❌ Falta el nombre del negocio y qué vendes';
+        return;
+      }
+
+      const mensaje = `Hola JPE, soy de Tropical Flow TV 📺%0A%0A🏪 Mi negocio es: ${encodeURIComponent(nombre)}%0A🍔 Vendo: ${encodeURIComponent(vende)}%0A📱 Mi WhatsApp: ${encodeURIComponent(tel)}%0A💰 Plan: ${encodeURIComponent(plan)}`;
+      window.open('https://wa.me/19393142657?text=' + mensaje, '_blank');
+      document.getElementById('textoAnuncio').innerText = '✅ ¡Listo! Se abrió WhatsApp.';
+    }
+
+    function convertirLinkMP3(link) {
+      link = link.trim();
+      const m = link.match(/\/d\/([^\/]+)/);
+      if (m) return 'https://drive.google.com/uc?export=download&id=' + m[1];
+      if (link.includes('dropbox.com')) return link.replace('dl=0', 'dl=1');
+      return link;
+    }
+
+    let misMP3 = [];
+    try {
+      misMP3 = JSON.parse(localStorage.getItem('misMP3JPE') || '[]');
+      if (misMP3.length === 0) {
+        misMP3 = [
+          { titulo: "1. Cuando ya yo no esté", link: "https://drive.google.com/uc?export=download&id=1670PFvAmlWJg7OgqCz_Q_Y0CdIIH41fC" },
+          { titulo: "2. Hablando al corazón", link: "https://drive.google.com/uc?export=download&id=17MqXLAe6BDni3qv7LbcEFVNubRHwAgTN" },
+          { titulo: "3. Golpéame", link: "https://drive.google.com/uc?export=download&id=1Cly49UGW6n7yGE80rsdVlg_h_XiOCMX-" }
+        ];
+      }
+    } catch (e) { misMP3 = []; }
+
+    function agregarMP3() {
+      if (!esOwner) { alert('🔒 Solo OWNER'); return; }
+      const titulo = document.getElementById('mp3Titulo').value.trim();
+      let link = document.getElementById('mp3Link').value.trim();
+      if (!titulo || !link) { alert('Escribe nombre y link'); return; }
+      link = convertirLinkMP3(link);
+      misMP3.push({ titulo, link });
+      localStorage.setItem('misMP3JPE', JSON.stringify(misMP3));
+      document.getElementById('mp3Titulo').value = '';
+      document.getElementById('mp3Link').value = '';
+      alert('✅ MP3 guardado: ' + titulo);
+      dibujarMP3();
+    }
+
+    function borrarMP3(i) {
+      if (!esOwner) { alert('🔒 Solo OWNER puede borrar'); return; }
+      const pin = prompt('🔒 JPE, para BORRAR este MP3 escribe tu PIN:');
+      if (pin === null) return;
+      if (pin !== pinOwner) { alert('❌ PIN incorrecto, no se borró nada.'); return; }
+      if (!confirm('¿Borrar este MP3?')) return;
+      misMP3.splice(i, 1);
+      localStorage.setItem('misMP3JPE', JSON.stringify(misMP3));
+      dibujarMP3();
+    }
+
+    function dibujarMP3() {
+      const box = document.getElementById('listaMP3');
+      if (!box) return;
+      if (misMP3.length === 0) {
+        box.innerHTML = '<p style="color:#aaa;font-size:12px;">Aún no hay MP3.</p>';
+        return;
+      }
+      let html = '';
+      misMP3.forEach((m, i) => {
+        const btnB = esOwner
+          ? `<button type="button" onclick="borrarMP3(${i})" style="background:var(--danger);color:#fff;border:none;padding:6px 10px;border-radius:15px;font-weight:bold;cursor:pointer;">🗑️</button>`
+          : '';
+        html += `
+          <div class="item-online" style="cursor:default;">
+            <div style="font-size:26px;">🎵</div>
+            <div style="flex:1;"><b>${escaparHTML(m.titulo)}</b><small>MP3 Legal • De JPE</small></div>
+            <a href="${escaparHTML(m.link)}" target="_blank" rel="noopener noreferrer" download style="background:var(--neon-green);color:#000;padding:7px 12px;border-radius:15px;font-weight:bold;text-decoration:none;">⬇️ BAJAR</a> ${btnB}
+          </div>`;
+      });
+      box.innerHTML = html;
+    }
+
+    /* =========================================
+       13. AUTO ROBOT DJ MÚSICA
+    ========================================= */
+    let robotVideos = [{ id: "GLOVAZfSevQ", titulo: "🎵 Joha - Botellas" }];
+    try {
+      const guardados = JSON.parse(localStorage.getItem('robotVideosJPE') || '[]');
+      if (guardados.length > 0) robotVideos = guardados;
+      else localStorage.setItem('robotVideosJPE', JSON.stringify(robotVideos));
+    } catch (e) {}
+
+    function guardarRobotVideos() {
+      localStorage.setItem('robotVideosJPE', JSON.stringify(robotVideos));
+    }
+
+    function actualizarVistaRobotOwner() {
+      const c = document.getElementById('controlesRobotSubir');
+      if (c) c.style.display = esOwner ? 'block' : 'none';
+      const t = document.getElementById('textoRobotOwner');
+      if (t) t.innerText = esOwner ? '✅ Eres OWNER, puedes subir al robot' : '🔒 Para subir, dale arriba a "SOY EL OWNER"';
+      const b = document.getElementById('listaRobotVideos');
+      if (b && b.style.display === 'block') verListaRobotForzado();
+    }
+
+    function agregarVideoRobot() {
+      if (!esOwner) { alert('🔒 Solo OWNER'); return; }
+      const url = document.getElementById('robotNuevoURL').value.trim();
+      let titulo = document.getElementById('robotNuevoTitulo').value.trim();
+      const id = sacarIDYoutube(url);
+      if (!id) {
+        document.getElementById('textoRobotSubir').innerText = '❌ Pega el URL completo de YouTube';
+        return;
+      }
+      if (robotVideos.find(v => v.id === id)) {
+        document.getElementById('textoRobotSubir').innerText = '⚠️ Ese video ya está en el robot';
+        return;
+      }
+      if (!titulo) titulo = '🎵 Video Robot - ' + id;
+      robotVideos.push({ id, titulo });
+      guardarRobotVideos();
+      document.getElementById('robotNuevoURL').value = '';
+      document.getElementById('robotNuevoTitulo').value = '';
+      document.getElementById('textoRobotSubir').innerText = `✅ GUARDADO EN EL ROBOT: ${titulo} - Total: ${robotVideos.length}`;
+      verListaRobotForzado();
+    }
+
+    function borrarVideoRobot(id, event) {
+      if (event) event.stopPropagation();
+      if (!esOwner) { alert('🔒 Solo OWNER puede borrar'); return; }
+      const pin = prompt('🔒 JPE, para BORRAR del robot escribe tu PIN:');
+      if (pin === null) return;
+      if (pin !== pinOwner) { alert('❌ PIN incorrecto, no se borró nada.'); return; }
+      if (!confirm('¿Seguro que quieres borrar este video del robot?')) return;
+      robotVideos = robotVideos.filter(v => v.id !== id);
+      guardarRobotVideos();
+      verListaRobotForzado();
+    }
+
+    function verListaRobot() {
+      const box = document.getElementById('listaRobotVideos');
+      if (box.style.display === 'block') {
+        box.style.display = 'none';
+        return;
+      }
+      verListaRobotForzado();
+    }
+
+    function verListaRobotForzado() {
+      const box = document.getElementById('listaRobotVideos');
+      box.style.display = 'block';
+      let html = `<p style="color:var(--neon-green);font-weight:bold;margin-bottom:6px;">🤖 TU ROBOT: ${robotVideos.length} videos de música</p>`;
+      robotVideos.forEach((v, i) => {
+        const btnB = esOwner
+          ? `<button type="button" onclick="borrarVideoRobot('${v.id}', event)" style="background:var(--danger);color:#fff;border:none;padding:6px 10px;border-radius:15px;font-weight:bold;cursor:pointer;">🗑️</button>`
+          : '';
+        html += `
+          <div class="item-online" onclick="ponerVideoRobot(${i})">
+            <img alt="Miniatura" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg">
+            <div style="flex:1;"><b>${escaparHTML(v.titulo)}</b></div>
+            <span style="font-size:20px;">▶️</span> ${btnB}
+          </div>`;
+      });
+      box.innerHTML = html;
+    }
+
+    function ponerVideoRobot(i) {
+      pararTodoAudio('robot');
+      indiceRobot = i;
+      const v = robotVideos[indiceRobot];
+      if (!v) return;
+      const iframe = document.getElementById('robotIframe');
+      if (iframe) iframe.src = `https://www.youtube.com/embed/${v.id}?autoplay=1&mute=0&enablejsapi=1`;
+      document.getElementById('tituloRobot').innerText = '🤖 ROBOT DJ: ' + v.titulo;
+      document.getElementById('textoRobotDJ').innerText = `🤖 Robot DJ: ${v.titulo} (${indiceRobot + 1} de ${robotVideos.length})`;
+    }
+
+    function robotDJSiguiente() {
+      if (!robotDJActivo) { toggleRobotDJ(); return; }
+      indiceRobot = (indiceRobot + 1) % robotVideos.length;
+      ponerVideoRobot(indiceRobot);
+      reiniciarTimerRobot();
+      hablar('Robot siguiente');
+    }
+
+    function robotDJAnterior() {
+      if (!robotDJActivo) { toggleRobotDJ(); return; }
+      indiceRobot = (indiceRobot - 1 + robotVideos.length) % robotVideos.length;
+      ponerVideoRobot(indiceRobot);
+      reiniciarTimerRobot();
+      hablar('Robot anterior');
+    }
+
+    function reiniciarTimerRobot() {
+      if (timerRobotDJ) clearTimeout(timerRobotDJ);
+      if (!robotDJActivo) return;
+      timerRobotDJ = setTimeout(() => {
+        if (!robotDJActivo) return;
+        indiceRobot = (indiceRobot + 1) % robotVideos.length;
+        ponerVideoRobot(indiceRobot);
+        reiniciarTimerRobot();
+      }, 180000);
+    }
+
+    function toggleRobotDJ() {
+      robotDJActivo = !robotDJActivo;
+      const btn = document.getElementById('btnRobotDJ');
+      const txt = document.getElementById('textoRobotDJ');
+
+      if (robotDJActivo) {
+        btn.innerText = '🟢 AUTO ROBOT DJ ENCENDIDO';
+        btn.style.background = 'var(--neon-green)';
+        btn.style.color = '#000';
+        if (txt) txt.innerText = '🤖 Robot DJ encendido - Corriendo solito';
+        hablar('Auto Robot DJ encendido. Poniendo música corrida.');
+        ponerVideoRobot(indiceRobot);
+        reiniciarTimerRobot();
+        document.getElementById('seccionRobot').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        if (timerRobotDJ) clearTimeout(timerRobotDJ);
+        btn.innerText = '🤖 ENCENDER AUTO ROBOT DJ';
+        btn.style.background = '#ff00aa';
+        btn.style.color = '#fff';
+        if (txt) txt.innerText = 'Robot DJ apagado - Dale a ENCENDER o di "Robot DJ"';
+        const iframe = document.getElementById('robotIframe');
+        if (iframe) iframe.src = '';
+        hablar('Robot DJ apagado.');
+      }
+    }
+
+    /* =========================================
+       14. CONTADOR EN VIVO Y ACTUALIZACIÓN REMOTA
+    ========================================= */
+    let conectadosTV = 64 + Math.floor(Math.random() * 25);
+    document.getElementById('conectadosTV').innerText = conectadosTV;
+    setInterval(() => {
+      const cambio = Math.floor(Math.random() * 9) - 4;
+      conectadosTV = Math.max(35, Math.min(140, conectadosTV + cambio));
+      document.getElementById('conectadosTV').innerText = conectadosTV;
+    }, 9000);
+
+    async function robotActualizarTV() {
+      try {
+        const res = await fetch('config.json?v=' + Date.now());
+        if (!res.ok) {
+          document.getElementById('textoRobotTV').innerText = 'Robot en espera';
+          return;
+        }
+        const cfg = await res.json();
+        if (!cfg) return;
+
+        if (cfg.version !== versionRobotTV) {
+          versionRobotTV = cfg.version;
+          if (cfg.mp3_nuevos) {
+            cfg.mp3_nuevos.forEach(m => {
+              if (m && m.link && !misMP3.find(x => x.link === convertirLinkMP3(m.link))) {
+                misMP3.push({ titulo: m.titulo, link: convertirLinkMP3(m.link) });
+              }
+            });
+            localStorage.setItem('misMP3JPE', JSON.stringify(misMP3));
+            dibujarMP3();
+          }
+          if (cfg.tv_videos_nuevos) {
+            cfg.tv_videos_nuevos.forEach(v => {
+              if (v && v.id && v.id.length === 11 && !todosVideos.find(x => x.id === v.id)) {
+                const nuevo = { id: v.id, titulo: v.titulo || '🎬 Video - ' + v.id, cat: v.cat || 'munequitos', emoji: v.emoji || '🎬' };
+                todosVideos.push(nuevo);
+                guardarExtraVideo(nuevo);
+              }
+            });
+            lista = [...todosVideos];
+            actualizarTotalVideos();
+            dibujar();
+            actualizar();
+          }
+          if (cfg.anuncio) {
+            document.getElementById('ahoraSuena').innerText = '📢 ' + cfg.anuncio;
+          }
+          document.getElementById('textoRobotTV').innerText = '✅ Actualizado a v' + cfg.version;
+        } else {
+          document.getElementById('textoRobotTV').innerText = '✅ Al día v' + cfg.version;
+        }
+      } catch (e) {
+        document.getElementById('textoRobotTV').innerText = 'Robot en espera...';
+      }
+    }
+
+    setInterval(robotActualizarTV, 300000);
+
+    /* =========================================
+       15. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    ========================================= */
+    dibujar();
+    actualizarTotalVideos();
+    actualizarVistaOwner();
+    robotActualizarTV();
+  </script>
+</body>
+</html>
