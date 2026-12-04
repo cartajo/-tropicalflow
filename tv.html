@@ -198,6 +198,87 @@
       margin-top: 8px;
     }
 
+    /* Barra Global de Voz (Siempre Visible) */
+    .barra-voz-global {
+      max-width: 926px;
+      margin: 10px auto 0;
+      background: #14082b;
+      border: 2px solid #9d4edd;
+      border-radius: 18px;
+      padding: 10px 12px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(123, 47, 247, 0.35);
+    }
+    .fila-botones-voz {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-voz {
+      background: #7b2ff7;
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-voz.escuchando {
+      background: var(--danger);
+      animation: parpadeo 1s infinite;
+    }
+    @keyframes parpadeo {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .btn-escribir {
+      background: #111;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .caja-comando {
+      display: none;
+      background: #111;
+      border: 2px dashed var(--gold);
+      border-radius: 15px;
+      padding: 10px;
+      margin: 8px auto 0;
+      max-width: 600px;
+    }
+    .caja-comando input {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .caja-comando button {
+      width: 100%;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 11px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #textoVoz {
+      color: var(--gold);
+      font-weight: bold;
+      margin-top: 6px;
+      min-height: 18px;
+      font-size: 12px;
+    }
+
     /* Pantallas Twitch y Radio */
     .panel-canal {
       display: none;
@@ -357,83 +438,6 @@
       font-weight: bold;
       font-size: 13px;
       cursor: pointer;
-    }
-    .btn-saludo {
-      display: block;
-      margin: 8px auto;
-      background: var(--gold);
-      color: #000;
-      border: none;
-      padding: 11px 24px;
-      border-radius: 30px;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .btn-voz {
-      display: block;
-      margin: 8px auto;
-      background: #7b2ff7;
-      color: #fff;
-      border: 2px solid #fff;
-      padding: 11px 24px;
-      border-radius: 30px;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .btn-voz.escuchando {
-      background: var(--danger);
-      animation: parpadeo 1s infinite;
-    }
-    @keyframes parpadeo {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-    .btn-escribir {
-      background: #111;
-      color: var(--gold);
-      border: 2px solid var(--gold);
-      padding: 9px 16px;
-      border-radius: 20px;
-      font-weight: bold;
-      cursor: pointer;
-      display: block;
-      margin: 8px auto;
-    }
-    .caja-comando {
-      display: none;
-      background: #111;
-      border: 2px dashed var(--gold);
-      border-radius: 15px;
-      padding: 10px;
-      margin: 8px 0;
-    }
-    .caja-comando input {
-      width: 100%;
-      padding: 11px;
-      border-radius: 12px;
-      border: none;
-      text-align: center;
-      font-size: 14px;
-      margin-bottom: 6px;
-    }
-    .caja-comando button {
-      width: 100%;
-      background: var(--gold);
-      color: #000;
-      border: none;
-      padding: 11px;
-      border-radius: 20px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    #textoVoz {
-      color: var(--gold);
-      font-weight: bold;
-      margin: 8px 0;
-      min-height: 18px;
-      font-size: 13px;
     }
 
     .controles {
@@ -796,7 +800,7 @@
       <div class="badge-vivo">🔴 EN VIVO</div>
     </div>
     <div class="nav-links">
-      <a href="index.html?v=1006" style="background:var(--danger);color:#fff;">📻 IR A RADIO</a>
+      <a href="index.html?v=2026" style="background:var(--danger);color:#fff;">📻 IR A RADIO</a>
       <a href="https://wa.me/19393142657" target="_blank" rel="noopener noreferrer" style="background:var(--whatsapp);color:#fff;">💬 WHATSAPP</a>
       <a href="#anuncios" style="background:var(--gold);color:#000;">📢 ANUNCIA AQUÍ</a>
     </div>
@@ -814,6 +818,19 @@
     <button type="button" id="btn-tab-twitch" class="tab-btn" onclick="cambiarPantalla('pantalla-twitch')" style="background:var(--twitch);">🎤 TWITCH EN VIVO</button>
     <button type="button" id="btn-tab-radio" class="tab-btn" onclick="cambiarPantalla('pantalla-radio')" style="background:#00aa55;">📻 RADIO 24/7</button>
     <p id="textoCanal">📺 Estás en TV EN VIVO - Muñequitos, Películas y Canales Mundiales</p>
+  </div>
+
+  <!-- BARRA GLOBAL DE VOZ (SIEMPRE VISIBLE EN CUALQUIER PANTALLA) -->
+  <div class="barra-voz-global">
+    <div class="fila-botones-voz">
+      <button type="button" class="btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 HABLAR - COMANDO POR VOZ</button>
+      <button type="button" class="btn-escribir" onclick="toggleCajaComando()">✍️ ESCRIBIR COMANDO</button>
+    </div>
+    <div class="caja-comando" id="cajaComando">
+      <input id="inputComandoEscrito" placeholder="Di o escribe: tv, radio, twitch, siguiente, muñequitos, películas, noticias, nasa..." onkeypress="if(event.key==='Enter') ejecutarComandoEscrito()">
+      <button type="button" onclick="ejecutarComandoEscrito()">✅ EJECUTAR COMANDO</button>
+    </div>
+    <p id="textoVoz">👆 Siempre disponible: Di "TV", "Radio", "Twitch", "Siguiente", "Muñequitos", "Películas", "Noticias" o "NASA"</p>
   </div>
 
   <!-- Canal 3: Twitch en Vivo -->
@@ -843,7 +860,7 @@
       </audio>
       <p style="color:var(--neon-green);font-weight:bold;">🔴 EN VIVO 24/7 - Solo suena la radio cuando estás aquí</p>
     </div>
-    <a href="index.html?v=1006" style="background:var(--danger);color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;">📻 IR A LA RADIO COMPLETA</a>
+    <a href="index.html?v=2026" style="background:var(--danger);color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;">📻 IR A LA RADIO COMPLETA</a>
   </div>
 
   <!-- Canales 1 y 2: TV Principal Única y Videos -->
@@ -880,16 +897,6 @@
 
           <button type="button" class="btn-play" onclick="darPlay()">▶️ DARLE PLAY A LA TV</button>
           <button type="button" class="btn-stop-all" onclick="apagarTodoSonido()">🔇 APAGAR TODO - SILENCIO TOTAL</button>
-          <button type="button" class="btn-saludo" onclick="saludarNenes()">👋 SALUDAR A LOS NENES</button>
-          <button type="button" class="btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 HABLAR - COMANDO POR VOZ</button>
-          <button type="button" class="btn-escribir" onclick="toggleCajaComando()">✍️ EN iPHONE - ESCRIBIR COMANDO</button>
-
-          <div class="caja-comando" id="cajaComando">
-            <input id="inputComandoEscrito" placeholder="Escribe: siguiente, muñequitos, películas, programas, noticias, vaticano, nasa..." onkeypress="if(event.key==='Enter') ejecutarComandoEscrito()">
-            <button type="button" onclick="ejecutarComandoEscrito()">✅ EJECUTAR COMANDO</button>
-          </div>
-
-          <p id="textoVoz">👆 Dale a HABLAR y di: "Siguiente", "Muñequitos", "Películas", "Programas", "Noticias", "NASA"</p>
 
           <div class="controles">
             <button type="button" class="btn-ant" onclick="anterior()">⏮️ ANTERIOR</button>
@@ -1097,7 +1104,7 @@
           <h3>🙏 PARA LA FAMILIA</h3>
           <p>Historias de la Biblia y televisión sana para los niños de PR y el Mundo.</p>
           <a class="whatsapp" href="https://wa.me/19393142657" target="_blank" rel="noopener noreferrer">💬 ESCRÍBENOS POR WHATSAPP</a><br>
-          <a class="btn" href="index.html?v=1006">📻 IR A LA RADIO</a>
+          <a class="btn" href="index.html?v=2026">📻 IR A LA RADIO</a>
         </div>
       </div>
     </div>
@@ -1151,6 +1158,7 @@
     let pinOwner = localStorage.getItem('pinOwnerJPE') || '1234';
     let vozActiva = false;
     let vozRobotEncendida = true;
+    let saludoInicialHecho = false;
     let ultimaHoraRobot = -1;
     let player = null;
     let indice = 0;
@@ -1162,7 +1170,7 @@
     let indiceRobot = 0;
     let timerRobotDJ = null;
     let modoVivoActivo = false;
-    let versionRobotTV = '1006';
+    let versionRobotTV = '2026';
 
     const canalesEnVivo = [
       { id: 'yZh3xsFqCt8', nombre: '📰 DW Español' },
@@ -1372,7 +1380,7 @@
     }
 
     /* =========================================
-       6. RELOJ Y SALUDOS POR HORA
+       6. RELOJ Y SALUDO AUTOMÁTICO AL ENTRAR
     ========================================= */
     function actualizarReloj() {
       try {
@@ -1411,6 +1419,38 @@
 
     document.getElementById('saludoAITV').innerText = '🤖 ' + saludoPorHoraTV();
 
+    function ejecutarSaludoAutomatico() {
+      if (saludoInicialHecho || !vozRobotEncendida) return;
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const u = new SpeechSynthesisUtterance(
+          saludoPorHoraTV() + ', desde El Pino, Villalba, para todo Puerto Rico y el mundo.'
+        );
+        u.lang = 'es-ES';
+        u.rate = 1.0;
+        u.volume = 1;
+        const voces = speechSynthesis.getVoices();
+        const vozES = voces.find(v => v.lang && v.lang.toLowerCase().includes('es'));
+        if (vozES) u.voice = vozES;
+
+        u.onstart = () => {
+          saludoInicialHecho = true;
+          document.removeEventListener('click', ejecutarSaludoAutomatico);
+          document.removeEventListener('touchstart', ejecutarSaludoAutomatico);
+        };
+
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // Intenta saludar apenas entra a la página
+    window.addEventListener('load', () => {
+      setTimeout(ejecutarSaludoAutomatico, 600);
+    });
+    // Respaldo: si el celular bloquea audio automático al cargar, saluda en el primer toque
+    document.addEventListener('click', ejecutarSaludoAutomatico, { once: true });
+    document.addEventListener('touchstart', ejecutarSaludoAutomatico, { once: true });
+
     /* =========================================
        7. SÍNTESIS DE VOZ (TTS)
     ========================================= */
@@ -1445,12 +1485,6 @@
           speechSynthesis.speak(u);
         }
       } catch (e) {}
-    }
-
-    function saludarNenes() {
-      forzarVoz();
-      document.getElementById('textoVoz').innerText = '👋 Saludando...';
-      hablar(saludoPorHoraTV() + ', desde El Pino, Villalba, para todo Puerto Rico y el mundo.');
     }
 
     function decirHoraRobot() {
@@ -1821,6 +1855,7 @@
     }
 
     function darPlay() {
+      cambiarPantalla('pantalla-tv');
       pararTodoAudio('principal');
       actualizar();
       if (player && player.playVideo) {
@@ -1845,6 +1880,7 @@
     }
 
     function verVideo(i) {
+      cambiarPantalla('pantalla-tv');
       pararTodoAudio('principal');
       indice = i;
       cargarVideoActual();
@@ -1853,6 +1889,7 @@
     }
 
     function siguiente() {
+      cambiarPantalla('pantalla-tv');
       pararTodoAudio('principal');
       if (!player) return;
       indice = (indice + 1) % lista.length;
@@ -1861,6 +1898,7 @@
     }
 
     function anterior() {
+      cambiarPantalla('pantalla-tv');
       pararTodoAudio('principal');
       if (!player) return;
       indice = (indice - 1 + lista.length) % lista.length;
@@ -1869,6 +1907,7 @@
     }
 
     function filtrar(cat) {
+      cambiarPantalla('pantalla-tv');
       pararTodoAudio('principal');
       document.querySelectorAll('.categorias button').forEach(b => b.classList.remove('activo'));
       const btn = document.getElementById('cat-' + cat);
@@ -1896,6 +1935,7 @@
       if (djTVActivo) {
         const g = generoPorHoraTV();
         cambiarGeneroTV(g, false);
+        cambiarPantalla('pantalla-tv');
         pararTodoAudio('principal');
         btn.classList.add('activo');
         btn.innerText = '🟢 AUTO DJ TV ENCENDIDO';
@@ -1952,6 +1992,7 @@
     }
 
     function reproducirBusquedaYouTube(q) {
+      cambiarPantalla('pantalla-tv');
       pararTodoAudio('principal');
       document.getElementById('textoVoz').innerText = '▶️ Poniendo: ' + q;
       if (player && player.loadPlaylist) {
@@ -2036,7 +2077,7 @@
     }
 
     /* =========================================
-       13. COMANDOS POR VOZ Y ESCRITOS
+       13. COMANDOS POR VOZ Y ESCRITOS (GLOBALES)
     ========================================= */
     function toggleCajaComando() {
       const caja = document.getElementById('cajaComando');
@@ -2077,8 +2118,14 @@
       if (dicho.includes('nasa') || dicho.includes('espacio')) { cambiarVivo('21X5lGlDOfg', '🚀 NASA TV'); return; }
       if (dicho.includes('noticias')) { cambiarVivo('yZh3xsFqCt8', '📰 DW Español'); return; }
 
+      if (dicho.includes('tv') || dicho.includes('televisor') || dicho.includes('volver')) {
+        cambiarPantalla('pantalla-tv');
+        hablar('Volviendo a TV en vivo');
+        return;
+      }
       if (dicho.includes('dj')) toggleDJTV();
       else if (dicho.includes('busca') || dicho.includes('buscar')) {
+        cambiarPantalla('pantalla-tv');
         const palabra = dicho.replace(/buscar?/g, '').trim();
         document.getElementById('buscarPeliInput').value = palabra;
         buscarEnPeliculas(palabra);
@@ -2089,20 +2136,26 @@
       }
       else if (dicho.includes('anterior')) anterior();
       else if (dicho.includes('pausa') || dicho.includes('para')) pausar();
-      else if (dicho.includes('saluda') || dicho.includes('hola')) saludarNenes();
       else if (dicho.includes('play') || dicho.includes('pon')) darPlay();
       else if (dicho.includes('muñequito') || dicho.includes('biblia') || dicho.includes('noe')) filtrar('munequitos');
       else if (dicho.includes('pelicula')) filtrar('peliculas');
       else if (dicho.includes('programa') || dicho.includes('serie')) filtrar('programas');
       else if (dicho.includes('anuncio') || dicho.includes('negocio')) {
+        cambiarPantalla('pantalla-tv');
         const det = document.getElementById('anuncios');
         det.open = true;
         det.scrollIntoView({ behavior: 'smooth' });
       }
-      else if (dicho.includes('radio')) cambiarPantalla('pantalla-radio');
-      else if (dicho.includes('twitch') || dicho.includes('en vivo')) cambiarPantalla('pantalla-twitch');
+      else if (dicho.includes('radio')) {
+        cambiarPantalla('pantalla-radio');
+        hablar('Cambiando a Radio 24 7');
+      }
+      else if (dicho.includes('twitch') || dicho.includes('en vivo')) {
+        cambiarPantalla('pantalla-twitch');
+        hablar('Abriendo Twitch en vivo');
+      }
       else if (dicho.includes('hora')) decirHoraRobot();
-      else hablar('Dime siguiente, muñequitos, películas, programas, noticias, Vaticano, NASA, Twitch o Radio');
+      else hablar('Dime TV, Radio, Twitch, siguiente, muñequitos, películas, programas, noticias, Vaticano o NASA');
     }
 
     function iniciarVoz() {
