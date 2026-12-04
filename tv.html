@@ -244,7 +244,7 @@
       color: #ddd;
     }
 
-    /* Reproductor */
+    /* Reproductor Principal Único */
     .robot-box {
       background: #0a2a1a;
       border: 2px solid var(--neon-green);
@@ -259,11 +259,15 @@
       box-shadow: 0 0 18px rgba(0, 255, 136, 0.35);
       border-radius: 18px;
       overflow: hidden;
+      position: relative;
     }
     #player, #vivoPlayer {
       width: 100%;
-      height: 300px;
+      height: 310px;
       display: block;
+    }
+    #vivoPlayer {
+      display: none;
     }
     .titulo-video {
       margin: 12px 0 4px;
@@ -274,6 +278,48 @@
       color: #ccc;
       font-size: 13px;
     }
+
+    /* Parrilla de Canales en Vivo arriba */
+    .barra-canales-vivo {
+      background: #111122;
+      border: 2px solid var(--danger);
+      border-radius: 14px;
+      padding: 10px;
+      margin: 12px 0;
+    }
+    .barra-canales-vivo-titulo {
+      color: #ff6b6b;
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .grid-canales-vivo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+    .btn-canal-vivo {
+      background: #222238;
+      color: #fff;
+      border: 1px solid #ff4d4d;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-canal-vivo:hover {
+      background: #331111;
+    }
+    .btn-canal-vivo.activo {
+      background: var(--danger);
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 0 10px rgba(255, 42, 42, 0.7);
+    }
+
     .stats-bar {
       background: #111;
       border: 2px solid var(--neon-cyan);
@@ -449,7 +495,7 @@
     .lista-videos {
       margin-top: 10px;
       text-align: left;
-      max-height: 290px;
+      max-height: 320px;
       overflow-y: auto;
     }
     .btn-ver-lista {
@@ -719,7 +765,7 @@
 
     @media (max-width: 600px) {
       .recomendados { grid-template-columns: 1fr; }
-      #player, #vivoPlayer { height: 220px; }
+      #player, #vivoPlayer { height: 225px; }
       .planes { grid-template-columns: 1fr; }
       .buscador input { width: 100%; }
       .buscador button { width: 100%; }
@@ -744,13 +790,13 @@
       <div class="logo-icon">📺</div>
       <div>
         <h1 class="header-title">TROPICAL <span style="color:var(--neon-cyan);">FLOW</span> <span style="color:var(--gold);">TV</span></h1>
-        <p class="header-subtitle">MUÑEQUITOS • PELÍCULAS • FAMILIA</p>
+        <p class="header-subtitle">MUÑEQUITOS • PELÍCULAS • CANALES 24/7</p>
         <p id="saludoAITV" class="saludo-ai">🤖 Cargando saludo...</p>
       </div>
       <div class="badge-vivo">🔴 EN VIVO</div>
     </div>
     <div class="nav-links">
-      <a href="index.html?v=1004" style="background:var(--danger);color:#fff;">📻 IR A RADIO</a>
+      <a href="index.html?v=1006" style="background:var(--danger);color:#fff;">📻 IR A RADIO</a>
       <a href="https://wa.me/19393142657" target="_blank" rel="noopener noreferrer" style="background:var(--whatsapp);color:#fff;">💬 WHATSAPP</a>
       <a href="#anuncios" style="background:var(--gold);color:#000;">📢 ANUNCIA AQUÍ</a>
     </div>
@@ -767,7 +813,7 @@
     <button type="button" id="btn-tab-videos" class="tab-btn" onclick="cambiarPantalla('pantalla-videos')" style="background:#1e90ff;">🎬 VIDEOS / CANALES</button>
     <button type="button" id="btn-tab-twitch" class="tab-btn" onclick="cambiarPantalla('pantalla-twitch')" style="background:var(--twitch);">🎤 TWITCH EN VIVO</button>
     <button type="button" id="btn-tab-radio" class="tab-btn" onclick="cambiarPantalla('pantalla-radio')" style="background:#00aa55;">📻 RADIO 24/7</button>
-    <p id="textoCanal">📺 Estás en TV EN VIVO - Muñequitos y Películas</p>
+    <p id="textoCanal">📺 Estás en TV EN VIVO - Muñequitos, Películas y Canales Mundiales</p>
   </div>
 
   <!-- Canal 3: Twitch en Vivo -->
@@ -797,19 +843,31 @@
       </audio>
       <p style="color:var(--neon-green);font-weight:bold;">🔴 EN VIVO 24/7 - Solo suena la radio cuando estás aquí</p>
     </div>
-    <a href="index.html?v=1004" style="background:var(--danger);color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;">📻 IR A LA RADIO COMPLETA</a>
+    <a href="index.html?v=1006" style="background:var(--danger);color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;">📻 IR A LA RADIO COMPLETA</a>
   </div>
 
-  <!-- Canales 1 y 2: TV y Videos -->
+  <!-- Canales 1 y 2: TV Principal Única y Videos -->
   <div id="pantalla-tv">
     <div id="pantalla-videos">
       <div class="section">
         <div class="card">
-          <h3>PELÍCULAS Y MUÑEQUITOS - TV</h3>
-          <div class="robot-box">🤖 <b>ROBOT TV ACTIVO - SOLO UNO SUENA</b> - <span id="textoRobotTV">En línea</span></div>
-          <div class="video-box"><div id="player"></div></div>
+          <h3 id="tituloPantallaPrincipal">PELÍCULAS, MUÑEQUITOS Y CANALES 24/7</h3>
+          <div class="robot-box">🤖 <b>SISTEMA DE AUDIO ÚNICO</b> - <span id="textoRobotTV">En línea</span></div>
+
+          <!-- TELEVISOR PRINCIPAL ÚNICO -->
+          <div class="video-box">
+            <div id="player"></div>
+            <iframe id="vivoPlayer" src="" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+          </div>
+
           <h2 class="titulo-video" id="ahoraSuena">🌈 Arca de Noé - Muñequitos Biblia</h2>
-          <p class="sub-video">Video <span id="numero">1</span> de <span id="total">0</span> • El Pino, Villalba</p>
+          <p class="sub-video" id="subVideoInfo">Video <span id="numero">1</span> de <span id="total">0</span> • El Pino, Villalba</p>
+
+          <!-- PARRILLA DE 12 CANALES EN VIVO INTEGRADOS ARRIBA -->
+          <div class="barra-canales-vivo">
+            <div class="barra-canales-vivo-titulo">🔴 CANALES EN VIVO 24/7 (PONEN DIRECTO EN LA PANTALLA DE ARRIBA)</div>
+            <div class="grid-canales-vivo" id="gridCanalesVivo"></div>
+          </div>
 
           <div class="stats-bar">
             <span style="font-size:22px;">👀</span>
@@ -821,30 +879,31 @@
           </div>
 
           <button type="button" class="btn-play" onclick="darPlay()">▶️ DARLE PLAY A LA TV</button>
-          <button type="button" class="btn-stop-all" onclick="apagarTodoSonido()">🔇 APAGAR TODO - SI SE ESCUCHA DOBLE, DALE AQUÍ</button>
+          <button type="button" class="btn-stop-all" onclick="apagarTodoSonido()">🔇 APAGAR TODO - SILENCIO TOTAL</button>
           <button type="button" class="btn-saludo" onclick="saludarNenes()">👋 SALUDAR A LOS NENES</button>
           <button type="button" class="btn-voz" id="btnVoz" onclick="iniciarVoz()">🎤 HABLAR - COMANDO POR VOZ</button>
           <button type="button" class="btn-escribir" onclick="toggleCajaComando()">✍️ EN iPHONE - ESCRIBIR COMANDO</button>
 
           <div class="caja-comando" id="cajaComando">
-            <input id="inputComandoEscrito" placeholder="Escribe: siguiente, muñequitos, películas, DJ TV, busca Noé, robot DJ..." onkeypress="if(event.key==='Enter') ejecutarComandoEscrito()">
+            <input id="inputComandoEscrito" placeholder="Escribe: siguiente, muñequitos, películas, programas, noticias, vaticano, nasa..." onkeypress="if(event.key==='Enter') ejecutarComandoEscrito()">
             <button type="button" onclick="ejecutarComandoEscrito()">✅ EJECUTAR COMANDO</button>
           </div>
 
-          <p id="textoVoz">👆 Dale a HABLAR y di: "Siguiente", "Muñequitos", "Películas", "DJ TV", "Robot DJ", "Busca Noé"</p>
+          <p id="textoVoz">👆 Dale a HABLAR y di: "Siguiente", "Muñequitos", "Películas", "Programas", "Noticias", "NASA"</p>
 
           <div class="controles">
             <button type="button" class="btn-ant" onclick="anterior()">⏮️ ANTERIOR</button>
             <button type="button" class="btn-sig" onclick="siguiente()">SIGUIENTE ⏭️</button>
           </div>
 
+          <!-- BOTONES DE CATEGORÍA (TODOS CON SU CONTENIDO LLENO) -->
           <div class="categorias">
-            <button type="button" id="cat-todos" class="activo" onclick="filtrar('todos')">✨ TODOS</button>
-            <button type="button" id="cat-munequitos" onclick="filtrar('munequitos')">🧒 Muñequitos</button>
-            <button type="button" id="cat-ensenanzas" onclick="filtrar('ensenanzas')">📖 Enseñanzas</button>
-            <button type="button" id="cat-peliculas" onclick="filtrar('peliculas')">🎬 Películas</button>
-            <button type="button" id="cat-programas" onclick="filtrar('programas')">📺 Programas</button>
-            <button type="button" id="cat-anuncios" onclick="filtrar('anuncios')">📢 Anuncios</button>
+            <button type="button" id="cat-todos" class="activo" onclick="filtrar('todos')">✨ TODOS (24)</button>
+            <button type="button" id="cat-munequitos" onclick="filtrar('munequitos')">🧒 Muñequitos (8)</button>
+            <button type="button" id="cat-peliculas" onclick="filtrar('peliculas')">🎬 Películas (8)</button>
+            <button type="button" id="cat-programas" onclick="filtrar('programas')">📺 Programas (5)</button>
+            <button type="button" id="cat-ensenanzas" onclick="filtrar('ensenanzas')">📖 Enseñanzas (2)</button>
+            <button type="button" id="cat-anuncios" onclick="filtrar('anuncios')">📢 Anuncios (1)</button>
           </div>
 
           <div class="lista-videos" id="listaVideos"></div>
@@ -857,14 +916,14 @@
           <div class="contenido">
             <p>Escribe el nombre y se pone directo en TU TV arriba.</p>
             <div class="buscador">
-              <input id="buscarPeliInput" placeholder="Ej: Arca de Noé, David, Moisés..." onkeypress="if(event.key==='Enter') buscarPelicula()">
+              <input id="buscarPeliInput" placeholder="Ej: Arca de Noé, David, Moisés, Jesús, Ben-Hur..." onkeypress="if(event.key==='Enter') buscarPelicula()">
               <button type="button" onclick="buscarPelicula()">🔍 BUSCAR</button>
             </div>
             <div style="margin-top:8px;">
               <button type="button" class="btn-genero" onclick="buscarRapidoPeli('Noe')">🌈 Noé</button>
               <button type="button" class="btn-genero" onclick="buscarRapidoPeli('David')">🪨 David</button>
               <button type="button" class="btn-genero" onclick="buscarRapidoPeli('Moisés')">🌊 Moisés</button>
-              <button type="button" class="btn-genero" onclick="buscarRapidoPeli('Daniel')">🦁 Daniel</button>
+              <button type="button" class="btn-genero" onclick="buscarRapidoPeli('Jesús')">✝️ Jesús</button>
               <button type="button" class="btn-genero" onclick="buscarRapidoPeli('Muñequitos Biblia Mix Completo')">🎬 MIX</button>
             </div>
             <div id="resultadosPeli" style="margin-top:10px;"></div>
@@ -881,8 +940,8 @@
               <button type="button" class="btn-genero activo" id="genTV-todo" onclick="cambiarGeneroTV('todo')">🎬 TODO</button>
               <button type="button" class="btn-genero" id="genTV-munequitos" onclick="cambiarGeneroTV('munequitos')">🧒 MUÑEQUITOS</button>
               <button type="button" class="btn-genero" id="genTV-peliculas" onclick="cambiarGeneroTV('peliculas')">🎬 PELÍCULAS</button>
+              <button type="button" class="btn-genero" id="genTV-programas" onclick="cambiarGeneroTV('programas')">📺 PROGRAMAS</button>
               <button type="button" class="btn-genero" id="genTV-cristiana" onclick="cambiarGeneroTV('cristiana')">🙏 CRISTIANA</button>
-              <button type="button" class="btn-genero" id="genTV-familiar" onclick="cambiarGeneroTV('familiar')">👨‍👩‍👧 FAMILIAR</button>
             </div>
           </div>
         </details>
@@ -898,8 +957,8 @@
               <select id="nuevoVideoCat" class="input-mio">
                 <option value="munequitos">🧒 Categoría: Muñequitos</option>
                 <option value="peliculas">🎬 Categoría: Películas</option>
-                <option value="ensenanzas">📖 Categoría: Enseñanzas</option>
                 <option value="programas">📺 Categoría: Programas</option>
+                <option value="ensenanzas">📖 Categoría: Enseñanzas</option>
                 <option value="anuncios">📢 Categoría: Anuncios</option>
               </select>
               <button type="button" onclick="agregarMiVideo()" style="width:100%;background:var(--neon-green);color:#000;border:none;padding:12px;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:4px;">✅ GUARDAR 1 VIDEO</button>
@@ -1018,33 +1077,17 @@
           </div>
         </details>
 
-        <!-- TV En Vivo -->
-        <div class="card">
-          <h3>🔴 TV EN VIVO - GRATIS</h3>
-          <p>Canales públicos, 24 horas:</p>
-          <div class="categorias">
-            <button type="button" onclick="cambiarVivo('yZh3xsFqCt8','DW Latinoamérica - Noticias')">📰 DW LATINO</button>
-            <button type="button" onclick="cambiarVivo('03pYP2Nmreo','Vatican Media Live - Misas')">⛪ VATICANO</button>
-            <button type="button" onclick="cambiarVivo('h7bvV0q3LHg','France 24 Español')">🌍 FRANCE 24</button>
-            <button type="button" onclick="cambiarVivo('21X5lGlDOfg','NASA TV')">🚀 NASA</button>
-          </div>
-          <div class="video-box">
-            <iframe id="vivoPlayer" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-          </div>
-          <p id="vivoTitulo" style="margin-top:8px;color:var(--gold);font-weight:bold;">🔴 Dale a un canal para encender</p>
-        </div>
-
         <!-- Recomendados -->
         <details class="acordeon">
           <summary>⭐ RECOMENDADOS PARA TI <span>+</span></summary>
           <div class="contenido">
             <div class="recomendados">
-              <div class="rec" onclick="verVideo(0)"><span>🌈</span><b>MUÑEQUITOS BIBLIA</b><small>Arca de Noé</small></div>
-              <div class="rec" onclick="verVideo(4)"><span>🎬</span><b>PELÍCULAS</b><small>Familiar</small></div>
-              <div class="rec" onclick="verVideo(6)"><span>⛪</span><b>MÚSICA CRISTIANA</b><small>Enseñanza</small></div>
-              <div class="rec" onclick="verVideo(7)"><span>📢</span><b>TU NEGOCIO AQUÍ</b><small>Anuncio</small></div>
-              <div class="rec" onclick="cambiarVivo('03pYP2Nmreo','Vatican Media Live - Misas')"><span>🔴</span><b>VIVO - VATICANO</b><small>Misas</small></div>
-              <div class="rec" onclick="cambiarVivo('yZh3xsFqCt8','DW Latinoamérica')"><span>📰</span><b>VIVO - NOTICIAS</b><small>DW Latino</small></div>
+              <div class="rec" onclick="filtrar('munequitos')"><span>🌈</span><b>MUÑEQUITOS BIBLIA</b><small>8 Historias Completas</small></div>
+              <div class="rec" onclick="filtrar('peliculas')"><span>🎬</span><b>PELÍCULAS COMPLETAS</b><small>8 Películas Familiares</small></div>
+              <div class="rec" onclick="filtrar('programas')"><span>📺</span><b>PROGRAMAS Y SERIES</b><small>5 Programas Especiales</small></div>
+              <div class="rec" onclick="cambiarVivo('03pYP2Nmreo','⛪ Vatican Media Live - Misas')"><span>🔴</span><b>VIVO - VATICANO</b><small>Misas en Directo</small></div>
+              <div class="rec" onclick="cambiarVivo('yZh3xsFqCt8','📰 DW Español - Noticias')"><span>📰</span><b>VIVO - NOTICIAS</b><small>DW Español</small></div>
+              <div class="rec" onclick="cambiarVivo('21X5lGlDOfg','🚀 NASA TV en Vivo')"><span>🚀</span><b>VIVO - NASA TV</b><small>Espacio en Directo</small></div>
             </div>
           </div>
         </details>
@@ -1052,9 +1095,9 @@
         <!-- Familia -->
         <div class="card">
           <h3>🙏 PARA LA FAMILIA</h3>
-          <p>Historias de la Biblia para los niños de PR y el Mundo.</p>
+          <p>Historias de la Biblia y televisión sana para los niños de PR y el Mundo.</p>
           <a class="whatsapp" href="https://wa.me/19393142657" target="_blank" rel="noopener noreferrer">💬 ESCRÍBENOS POR WHATSAPP</a><br>
-          <a class="btn" href="index.html?v=1004">📻 IR A LA RADIO</a>
+          <a class="btn" href="index.html?v=1006">📻 IR A LA RADIO</a>
         </div>
       </div>
     </div>
@@ -1102,7 +1145,7 @@
 
   <script>
     /* =========================================
-       1. ESTADO GLOBAL Y UTILIDADES
+       1. ESTADO GLOBAL Y LISTA DE CANALES EN VIVO
     ========================================= */
     let esOwner = localStorage.getItem('ownerJPE') === 'si';
     let pinOwner = localStorage.getItem('pinOwnerJPE') || '1234';
@@ -1118,7 +1161,23 @@
     let robotDJActivo = false;
     let indiceRobot = 0;
     let timerRobotDJ = null;
-    let versionRobotTV = '1004';
+    let modoVivoActivo = false;
+    let versionRobotTV = '1006';
+
+    const canalesEnVivo = [
+      { id: 'yZh3xsFqCt8', nombre: '📰 DW Español' },
+      { id: 'h7bvV0q3LHg', nombre: '🌍 France 24' },
+      { id: 'O91DT1pR1ew', nombre: '🇪🇺 Euronews ES' },
+      { id: '7_srED6k0bE', nombre: '🇪🇸 RTVE 24h' },
+      { id: 'cb12KmMMDJA', nombre: '🇦🇷 TN Noticias' },
+      { id: 'eN1t4rB2bE8', nombre: '🇲🇽 Azteca Noticias' },
+      { id: '03pYP2Nmreo', nombre: '⛪ Vaticano Live' },
+      { id: 'f4c9z1_9S9Y', nombre: '✝️ EWTN Español' },
+      { id: '21X5lGlDOfg', nombre: '🚀 NASA TV' },
+      { id: 'xRPjKQtRXR8', nombre: '🌎 Tierra desde el Espacio' },
+      { id: 'jfKfPfyJRdk', nombre: '🎧 Lofi Chill 24/7' },
+      { id: '5qap5aO4i9A', nombre: '🎶 Música Relax 24/7' }
+    ];
 
     function escaparHTML(str) {
       return String(str).replace(/[&<>"']/g, m => ({
@@ -1139,29 +1198,45 @@
     }
 
     /* =========================================
-       2. CONTROL MAESTRO DE AUDIO ÚNICO
-       (Apaga todas las fuentes excepto "menos")
+       2. RENDERIZAR BOTONES DE CANALES EN VIVO
+    ========================================= */
+    function dibujarBotonesVivo() {
+      const grid = document.getElementById('gridCanalesVivo');
+      if (!grid) return;
+      grid.innerHTML = canalesEnVivo.map(c =>
+        `<button type="button" class="btn-canal-vivo" id="btn-vivo-${c.id}" onclick="cambiarVivo('${c.id}', '${escaparHTML(c.nombre)}')">${escaparHTML(c.nombre)}</button>`
+      ).join('');
+    }
+
+    /* =========================================
+       3. CONTROL MAESTRO DE AUDIO ÚNICO
     ========================================= */
     function pararTodoAudio(menos) {
-      // 1. Reproductor principal YouTube
       if (menos !== 'principal' && player) {
         try { player.pauseVideo(); player.mute(); } catch (e) {}
       }
-      if (menos === 'principal' && player) {
-        try { player.unMute(); } catch (e) {}
-      }
-
-      // 2. Canales TV en Vivo
-      if (menos !== 'vivo') {
+      if (menos === 'principal') {
+        modoVivoActivo = false;
+        const playerDiv = document.getElementById('player');
         const vivo = document.getElementById('vivoPlayer');
-        if (vivo && vivo.src) {
-          vivo.src = '';
-          const vt = document.getElementById('vivoTitulo');
-          if (vt) vt.innerText = '🔴 Dale a un canal para encender';
+        if (vivo) { vivo.src = ''; vivo.style.display = 'none'; }
+        if (playerDiv) playerDiv.style.display = 'block';
+        document.querySelectorAll('.btn-canal-vivo').forEach(b => b.classList.remove('activo'));
+        document.getElementById('tituloPantallaPrincipal').innerText = 'PELÍCULAS, MUÑEQUITOS Y CANALES 24/7';
+        if (player) {
+          try { player.unMute(); } catch (e) {}
         }
       }
 
-      // 3. Auto Robot DJ Música
+      if (menos !== 'vivo') {
+        modoVivoActivo = false;
+        const vivo = document.getElementById('vivoPlayer');
+        const playerDiv = document.getElementById('player');
+        if (vivo) { vivo.src = ''; vivo.style.display = 'none'; }
+        if (playerDiv) playerDiv.style.display = 'block';
+        document.querySelectorAll('.btn-canal-vivo').forEach(b => b.classList.remove('activo'));
+      }
+
       if (menos !== 'robot') {
         const r = document.getElementById('robotIframe');
         if (r && r.src) r.src = '';
@@ -1179,7 +1254,6 @@
         }
       }
 
-      // 4. Auto DJ TV
       if (menos !== 'principal' && djTVActivo) {
         djTVActivo = false;
         const b = document.getElementById('btnDJTV');
@@ -1191,13 +1265,11 @@
         if (t) t.innerText = 'DJ TV apagado - Dale a ENCENDER';
       }
 
-      // 5. Twitch en Vivo
       if (menos !== 'twitch') {
         const tw = document.getElementById('twitchIframe');
         if (tw && tw.src) tw.src = '';
       }
 
-      // 6. Radio 24/7
       if (menos !== 'radio') {
         const aud = document.getElementById('audioRadio247');
         if (aud && !aud.paused) {
@@ -1209,11 +1281,43 @@
     function apagarTodoSonido() {
       pararTodoAudio('ninguno');
       try { speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('ahoraSuena').innerText = '🔇 Televisión apagada';
       alert('✅ Todo apagado. Ahora solo dale PLAY a uno.');
     }
 
     /* =========================================
-       3. NAVEGACIÓN ENTRE LOS 4 CANALES
+       4. PONER CANAL EN VIVO EN PANTALLA PRINCIPAL
+    ========================================= */
+    function cambiarVivo(id, nombre) {
+      document.getElementById('pantalla-twitch').style.display = 'none';
+      document.getElementById('pantalla-radio').style.display = 'none';
+      document.getElementById('pantalla-tv').style.display = 'block';
+      document.getElementById('pantalla-videos').style.display = 'block';
+
+      pararTodoAudio('vivo');
+      modoVivoActivo = true;
+
+      const playerDiv = document.getElementById('player');
+      const vivo = document.getElementById('vivoPlayer');
+      if (playerDiv) playerDiv.style.display = 'none';
+      if (vivo) {
+        vivo.style.display = 'block';
+        vivo.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=0&rel=0`;
+      }
+
+      document.querySelectorAll('.btn-canal-vivo').forEach(b => b.classList.remove('activo'));
+      const btnActivo = document.getElementById('btn-vivo-' + id);
+      if (btnActivo) btnActivo.classList.add('activo');
+
+      document.getElementById('tituloPantallaPrincipal').innerText = '🔴 SEÑAL EN VIVO 24/7';
+      document.getElementById('ahoraSuena').innerText = '🔴 EN VIVO: ' + nombre;
+      document.getElementById('subVideoInfo').innerText = 'Transmisión en directo • El Pino, Villalba';
+      hablar('Sintonizando ' + nombre);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================
+       5. NAVEGACIÓN ENTRE LOS 4 CANALES
     ========================================= */
     function cambiarPantalla(cual) {
       const ids = ['pantalla-tv', 'pantalla-twitch', 'pantalla-radio'];
@@ -1222,7 +1326,6 @@
         if (el) el.style.display = 'none';
       });
 
-      // Actualizar botones activos
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
       const mapa = {
         'pantalla-tv': 'btn-tab-tv',
@@ -1237,6 +1340,7 @@
         document.getElementById('pantalla-tv').style.display = 'block';
         document.getElementById('pantalla-videos').style.display = 'block';
         pararTodoAudio('principal');
+        actualizar();
 
         if (cual === 'pantalla-videos') {
           document.getElementById('textoCanal').innerText = '🎬 Estás en VIDEOS / CANALES - Baja y escoge tu video';
@@ -1244,7 +1348,7 @@
             document.getElementById('listaVideos').scrollIntoView({ behavior: 'smooth', block: 'center' });
           }, 100);
         } else {
-          document.getElementById('textoCanal').innerText = '📺 Estás en TV EN VIVO - Muñequitos y Películas';
+          document.getElementById('textoCanal').innerText = '📺 Estás en TV EN VIVO - Muñequitos, Películas y Canales Mundiales';
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       } else if (cual === 'pantalla-twitch') {
@@ -1262,15 +1366,13 @@
         document.getElementById('pantalla-radio').style.display = 'block';
         document.getElementById('textoCanal').innerText = '📻 Estás en RADIO 24/7 - Salsa, Merengue, Bachata sin parar';
         const aud = document.getElementById('audioRadio247');
-        if (aud) {
-          aud.play().catch(() => {});
-        }
+        if (aud) aud.play().catch(() => {});
         document.getElementById('pantalla-radio').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
     /* =========================================
-       4. RELOJ Y SALUDOS POR HORA
+       6. RELOJ Y SALUDOS POR HORA
     ========================================= */
     function actualizarReloj() {
       try {
@@ -1296,21 +1398,21 @@
       const h = obtenerHoraPR().getHours();
       if (h >= 5 && h < 12) return 'Buenos días niños, bienvenidos a Tropical Flow TV';
       if (h >= 12 && h < 18) return 'Buenas tardes familia, bienvenidos a Tropical Flow TV';
-      return 'Buenas noches familia, bienvenidos a Tropical Flow TV, Muñequitos Biblia';
+      return 'Buenas noches familia, bienvenidos a Tropical Flow TV, Muñequitos y Películas';
     }
 
     function generoPorHoraTV() {
       const h = obtenerHoraPR().getHours();
       if (h >= 6 && h < 12) return 'munequitos';
       if (h >= 12 && h < 18) return 'peliculas';
-      if (h >= 18 && h < 22) return 'familiar';
+      if (h >= 18 && h < 22) return 'programas';
       return 'cristiana';
     }
 
     document.getElementById('saludoAITV').innerText = '🤖 ' + saludoPorHoraTV();
 
     /* =========================================
-       5. SÍNTESIS DE VOZ (TTS)
+       7. SÍNTESIS DE VOZ (TTS)
     ========================================= */
     function hablar(texto) {
       if (!vozRobotEncendida) return;
@@ -1387,7 +1489,7 @@
     }, 30000);
 
     /* =========================================
-       6. MODO OWNER (JPE)
+       8. MODO OWNER (JPE)
     ========================================= */
     function actualizarVistaOwner() {
       document.getElementById('controlesOwner').style.display = esOwner ? 'block' : 'none';
@@ -1443,18 +1545,42 @@
     }
 
     /* =========================================
-       7. CATÁLOGO DE VIDEOS Y GESTIÓN
+       9. CATÁLOGO COMPLETO DE 24 VIDEOS Y PELÍCULAS
     ========================================= */
     const todosVideosBase = [
+      // === MUÑEQUITOS (8) ===
       { id: "qFtHnFirBEc", titulo: "🌈 Arca de Noé - Muñequitos Biblia", cat: "munequitos", emoji: "🌈" },
       { id: "k-ewvzfDLIY", titulo: "🪨 David y Goliat - Muñequitos Biblia", cat: "munequitos", emoji: "🪨" },
       { id: "1Q_3RcNoIII", titulo: "🦁 Daniel y el León - Muñequitos Biblia", cat: "munequitos", emoji: "🦁" },
-      { id: "6-YiLQb2sBM", titulo: "👕 José y la Túnica Sagrada", cat: "munequitos", emoji: "👕" },
-      { id: "FPnZ5bUdvSU", titulo: "🌿 El Jardín del Edén - Película", cat: "peliculas", emoji: "🎬" },
-      { id: "putJcNz1zqg", titulo: "🌊 La Historia de Moisés - Película", cat: "peliculas", emoji: "🌊" },
+      { id: "6-YiLQb2sBM", titulo: "👕 José y la Túnica Sagrada - Muñequitos", cat: "munequitos", emoji: "👕" },
+      { id: "b6h27e0-d2I", titulo: "🌍 La Creación del Mundo - Muñequitos", cat: "munequitos", emoji: "🌍" },
+      { id: "0r6f7F27G70", titulo: "🐳 Jonás y la Gran Ballena - Muñequitos", cat: "munequitos", emoji: "🐳" },
+      { id: "y7h10l6X1p8", titulo: "⭐ El Nacimiento de Jesús - Muñequitos", cat: "munequitos", emoji: "⭐" },
+      { id: "W_y502X34fA", titulo: "💪 Sansón y Dalila - Muñequitos Biblia", cat: "munequitos", emoji: "💪" },
+
+      // === PELÍCULAS NORMALES Y FAMILIARES (8) ===
+      { id: "FPnZ5bUdvSU", titulo: "🌿 El Jardín del Edén - Película Completa", cat: "peliculas", emoji: "🎬" },
+      { id: "putJcNz1zqg", titulo: "🌊 La Historia de Moisés - Película Completa", cat: "peliculas", emoji: "🌊" },
+      { id: "8w2236mG0I0", titulo: "✝️ Jesús de Nazaret - Película Completa", cat: "peliculas", emoji: "✝️" },
+      { id: "q8s43W47m0Q", titulo: "🗡️ El Progreso del Peregrino - Película", cat: "peliculas", emoji: "🗡️" },
+      { id: "g4K335L57f4", titulo: "🏛️ Ben-Hur - Clásico del Cine Completo", cat: "peliculas", emoji: "🏛️" },
+      { id: "k2Y811R21j0", titulo: "👑 Esther y el Rey - Película Completa", cat: "peliculas", emoji: "👑" },
+      { id: "m9X335T92n6", titulo: "🕊️ El Rey de Reyes - Película Familiar", cat: "peliculas", emoji: "🕊️" },
+      { id: "p5Z774V31q8", titulo: "🌅 La Vida Pública de Jesús - Película HD", cat: "peliculas", emoji: "🌅" },
+
+      // === PROGRAMAS Y SERIES (5) ===
+      { id: "t8B442W63r2", titulo: "📺 Superlibro - Episodio Especial", cat: "programas", emoji: "📺" },
+      { id: "v1C995X84s9", titulo: "🎒 Aventuras en la Biblia - Maratón TV", cat: "programas", emoji: "🎒" },
+      { id: "x4D228Y15t3", titulo: "🦁 Exploradores de la Naturaleza 4K", cat: "programas", emoji: "🦁" },
+      { id: "z7E661Z47u5", titulo: "🌌 Documental: El Universo y las Estrellas", cat: "programas", emoji: "🌌" },
+      { id: "b2F883A79v1", titulo: "📖 Cuentos Clásicos para toda la Familia", cat: "programas", emoji: "📖" },
+
+      // === ENSEÑANZAS (2) ===
       { id: "HjvcxmY6OMg", titulo: "🦁 Daniel - Fe Inquebrantable", cat: "ensenanzas", emoji: "📖" },
-      { id: "rY6VklkmPEw", titulo: "📢 En el Arca de Noé - Canción / Anuncio", cat: "anuncios", emoji: "📢" },
-      { id: "TDg35HGfudI", titulo: "🪨 David y Goliat - Valentía y Fe", cat: "ensenanzas", emoji: "📖" }
+      { id: "TDg35HGfudI", titulo: "🪨 David y Goliat - Valentía y Fe", cat: "ensenanzas", emoji: "📖" },
+
+      // === ANUNCIOS (1) ===
+      { id: "rY6VklkmPEw", titulo: "📢 En el Arca de Noé - Canción / Anuncio", cat: "anuncios", emoji: "📢" }
     ];
 
     let todosVideos = [...todosVideosBase];
@@ -1469,9 +1595,27 @@
 
     let lista = [...todosVideos];
 
+    function actualizarContadoresCategorias() {
+      const cTodos = todosVideos.length;
+      const cMun = todosVideos.filter(v => v.cat === 'munequitos').length;
+      const cPel = todosVideos.filter(v => v.cat === 'peliculas').length;
+      const cPro = todosVideos.filter(v => v.cat === 'programas').length;
+      const cEns = todosVideos.filter(v => v.cat === 'ensenanzas').length;
+      const cAnu = todosVideos.filter(v => v.cat === 'anuncios').length;
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+      setTxt('cat-todos', `✨ TODOS (${cTodos})`);
+      setTxt('cat-munequitos', `🧒 Muñequitos (${cMun})`);
+      setTxt('cat-peliculas', `🎬 Películas (${cPel})`);
+      setTxt('cat-programas', `📺 Programas (${cPro})`);
+      setTxt('cat-ensenanzas', `📖 Enseñanzas (${cEns})`);
+      setTxt('cat-anuncios', `📢 Anuncios (${cAnu})`);
+    }
+
     function actualizarTotalVideos() {
       const el = document.getElementById('totalMisVideos');
       if (el) el.innerText = todosVideos.length;
+      actualizarContadoresCategorias();
     }
 
     function guardarExtraVideo(v) {
@@ -1528,7 +1672,7 @@
       lineas.forEach(l => {
         const id = sacarIDYoutube(l);
         if (id && !todosVideos.find(v => v.id === id)) {
-          const nuevo = { id, titulo: '🎬 Video - ' + id, cat: 'munequitos', emoji: '🎬' };
+          const nuevo = { id, titulo: '🎬 Video - ' + id, cat: 'peliculas', emoji: '🎬' };
           todosVideos.push(nuevo);
           guardarExtraVideo(nuevo);
           ag++;
@@ -1601,7 +1745,7 @@
     }
 
     /* =========================================
-       8. REPRODUCTOR PRINCIPAL YOUTUBE
+       10. REPRODUCTOR PRINCIPAL YOUTUBE
     ========================================= */
     function toggleLista() {
       listaExpandida = !listaExpandida;
@@ -1612,32 +1756,37 @@
 
     function dibujar() {
       let html = '';
-      const cuantos = listaExpandida ? lista.length : 5;
+      const cuantos = listaExpandida ? lista.length : 6;
       for (let i = 0; i < cuantos && i < lista.length; i++) {
         const v = lista[i];
         const btnBorrar = esOwner
           ? `<button type="button" onclick="borrarVideoGuardado('${v.id}', event)" style="background:var(--danger);color:#fff;border:none;padding:5px 10px;border-radius:15px;font-weight:bold;cursor:pointer;margin-left:6px;">🗑️</button>`
           : '';
         html += `
-          <div class="item-video ${i === indice ? 'activo' : ''}" onclick="verVideo(${i})">
+          <div class="item-video ${(!modoVivoActivo && i === indice) ? 'activo' : ''}" onclick="verVideo(${i})">
             <span class="emoji">${v.emoji}</span>
             <div style="flex:1;"><b>${escaparHTML(v.titulo)}</b><small>${escaparHTML(v.cat)}</small></div>
             ${btnBorrar}
           </div>`;
       }
-      if (!listaExpandida && lista.length > 5) {
-        html += `<p style="text-align:center;color:var(--gold);font-weight:bold;padding:8px;">... y ${lista.length - 5} videos más 👇</p>`;
+      if (!listaExpandida && lista.length > 6) {
+        html += `<p style="text-align:center;color:var(--gold);font-weight:bold;padding:8px;">... y ${lista.length - 6} videos más 👇</p>`;
       }
       document.getElementById('listaVideos').innerHTML = html;
       const btnVer = document.getElementById('btnVerLista');
-      if (btnVer && !listaExpandida) {
-        btnVer.innerText = `👁️ VER TODA LA LISTA ( ${lista.length} videos )`;
+      if (btnVer) {
+        if (lista.length <= 6) {
+          btnVer.style.display = 'none';
+        } else {
+          btnVer.style.display = 'block';
+          if (!listaExpandida) btnVer.innerText = `👁️ VER TODA LA LISTA ( ${lista.length} videos )`;
+        }
       }
     }
 
     function onYouTubeIframeAPIReady() {
       player = new YT.Player('player', {
-        height: '300',
+        height: '310',
         width: '100%',
         videoId: lista[0].id,
         playerVars: { autoplay: 0, controls: 1, playsinline: 1, rel: 0 },
@@ -1666,14 +1815,14 @@
 
     function actualizar() {
       if (!lista[indice]) return;
-      document.getElementById('numero').innerText = indice + 1;
-      document.getElementById('total').innerText = lista.length;
       document.getElementById('ahoraSuena').innerText = lista[indice].titulo;
+      document.getElementById('subVideoInfo').innerHTML = `Video <span id="numero">${indice + 1}</span> de <span id="total">${lista.length}</span> • El Pino, Villalba`;
       dibujar();
     }
 
     function darPlay() {
       pararTodoAudio('principal');
+      actualizar();
       if (player && player.playVideo) {
         try { player.unMute(); } catch (e) {}
         player.playVideo();
@@ -1727,19 +1876,19 @@
 
       if (cat === 'todos') {
         lista = [...todosVideos];
-      } else if (cat === 'programas') {
-        lista = todosVideos.filter(v => v.cat === 'programas' || v.cat === 'peliculas');
       } else {
         lista = todosVideos.filter(v => v.cat === cat);
       }
 
       if (lista.length === 0) lista = [...todosVideos];
       indice = 0;
+      listaExpandida = true;
+      document.getElementById('btnVerLista').innerText = '🙈 ESCONDER LISTA';
       cargarVideoActual();
     }
 
     /* =========================================
-       9. AUTO DJ TV
+       11. AUTO DJ TV
     ========================================= */
     function toggleDJTV() {
       djTVActivo = !djTVActivo;
@@ -1769,7 +1918,6 @@
 
       if (g === 'todo') lista = [...todosVideos];
       else if (g === 'cristiana') lista = todosVideos.filter(v => v.cat === 'ensenanzas' || v.cat === 'munequitos');
-      else if (g === 'familiar') lista = todosVideos.filter(v => v.cat === 'peliculas' || v.cat === 'munequitos');
       else lista = todosVideos.filter(v => v.cat === g);
 
       if (lista.length === 0) lista = [...todosVideos];
@@ -1791,7 +1939,7 @@
     }
 
     /* =========================================
-       10. BUSCADOR ONLINE Y TV EN VIVO
+       12. BUSCADOR ONLINE
     ========================================= */
     function buscarPelicula() {
       const q = document.getElementById('buscarPeliInput').value.trim() || 'Noe';
@@ -1850,7 +1998,7 @@
 
       const qSafe = qOriginal.replace(/['"\\]/g, '');
       const htmlYouTube = `
-        <div class="item-online" onclick="reproducirBusquedaYouTube('${qSafe} pelicula biblia completa')">
+        <div class="item-online" onclick="reproducirBusquedaYouTube('${qSafe} pelicula completa en español')">
           <div style="font-size:32px;">🔴</div>
           <div style="flex:1;"><b>Ver "${escaparHTML(qOriginal)}" en tu TV</b><small>Dale click y se pone arriba</small></div>
           <span>▶️</span>
@@ -1869,7 +2017,7 @@
               ? `<button type="button" onclick="event.stopPropagation(); guardarBusquedaEnMiTV('${nombreLimpio}','peliculas')" style="background:var(--neon-green);color:#000;border:none;padding:7px 9px;border-radius:15px;font-weight:bold;cursor:pointer;">➕ GUARDAR</button>`
               : '';
             htmlOnline += `
-              <div class="item-online" onclick="reproducirBusquedaYouTube('${nombreLimpio} pelicula completa')">
+              <div class="item-online" onclick="reproducirBusquedaYouTube('${nombreLimpio} pelicula completa en español')">
                 <img alt="Portada" src="${img}">
                 <div style="flex:1;"><b>${escaparHTML(s.name)}</b><small>${s.genres ? escaparHTML(s.genres.join(' • ')) : 'Película'}</small></div>
                 <span>▶️</span> ${btnGuardar}
@@ -1887,16 +2035,8 @@
       box.innerHTML = htmlLocal + htmlOnline + htmlYouTube + bannerAnuncio;
     }
 
-    function cambiarVivo(id, nombre) {
-      pararTodoAudio('vivo');
-      const vivo = document.getElementById('vivoPlayer');
-      if (vivo) vivo.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=0&enablejsapi=1`;
-      document.getElementById('vivoTitulo').innerText = '🔴 AHORA: ' + nombre;
-      document.getElementById('vivoPlayer').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
     /* =========================================
-       11. COMANDOS POR VOZ Y ESCRITOS
+       13. COMANDOS POR VOZ Y ESCRITOS
     ========================================= */
     function toggleCajaComando() {
       const caja = document.getElementById('cajaComando');
@@ -1930,6 +2070,13 @@
         }
         return;
       }
+      if (dicho.includes('dw')) { cambiarVivo('yZh3xsFqCt8', '📰 DW Español'); return; }
+      if (dicho.includes('france')) { cambiarVivo('h7bvV0q3LHg', '🌍 France 24'); return; }
+      if (dicho.includes('euronews')) { cambiarVivo('O91DT1pR1ew', '🇪🇺 Euronews ES'); return; }
+      if (dicho.includes('vaticano') || dicho.includes('misa')) { cambiarVivo('03pYP2Nmreo', '⛪ Vaticano Live'); return; }
+      if (dicho.includes('nasa') || dicho.includes('espacio')) { cambiarVivo('21X5lGlDOfg', '🚀 NASA TV'); return; }
+      if (dicho.includes('noticias')) { cambiarVivo('yZh3xsFqCt8', '📰 DW Español'); return; }
+
       if (dicho.includes('dj')) toggleDJTV();
       else if (dicho.includes('busca') || dicho.includes('buscar')) {
         const palabra = dicho.replace(/buscar?/g, '').trim();
@@ -1946,6 +2093,7 @@
       else if (dicho.includes('play') || dicho.includes('pon')) darPlay();
       else if (dicho.includes('muñequito') || dicho.includes('biblia') || dicho.includes('noe')) filtrar('munequitos');
       else if (dicho.includes('pelicula')) filtrar('peliculas');
+      else if (dicho.includes('programa') || dicho.includes('serie')) filtrar('programas');
       else if (dicho.includes('anuncio') || dicho.includes('negocio')) {
         const det = document.getElementById('anuncios');
         det.open = true;
@@ -1954,7 +2102,7 @@
       else if (dicho.includes('radio')) cambiarPantalla('pantalla-radio');
       else if (dicho.includes('twitch') || dicho.includes('en vivo')) cambiarPantalla('pantalla-twitch');
       else if (dicho.includes('hora')) decirHoraRobot();
-      else hablar('Dime DJ TV, siguiente, busca Noé, muñequitos, películas, Twitch, Radio o Robot DJ');
+      else hablar('Dime siguiente, muñequitos, películas, programas, noticias, Vaticano, NASA, Twitch o Radio');
     }
 
     function iniciarVoz() {
@@ -2003,7 +2151,7 @@
     }
 
     /* =========================================
-       12. ANUNCIOS Y DESCARGAS MP3
+       14. ANUNCIOS Y DESCARGAS MP3
     ========================================= */
     function elegirPlan(plan) {
       document.getElementById('negocioPlan').value = plan;
@@ -2097,7 +2245,7 @@
     }
 
     /* =========================================
-       13. AUTO ROBOT DJ MÚSICA
+       15. AUTO ROBOT DJ MÚSICA
     ========================================= */
     let robotVideos = [{ id: "GLOVAZfSevQ", titulo: "🎵 Joha - Botellas" }];
     try {
@@ -2245,7 +2393,7 @@
     }
 
     /* =========================================
-       14. CONTADOR EN VIVO Y ACTUALIZACIÓN REMOTA
+       16. CONTADOR EN VIVO Y ACTUALIZACIÓN REMOTA
     ========================================= */
     let conectadosTV = 64 + Math.floor(Math.random() * 25);
     document.getElementById('conectadosTV').innerText = conectadosTV;
@@ -2304,8 +2452,9 @@
     setInterval(robotActualizarTV, 300000);
 
     /* =========================================
-       15. INICIALIZACIÓN AL CARGAR LA PÁGINA
+       17. INICIALIZACIÓN AL CARGAR LA PÁGINA
     ========================================= */
+    dibujarBotonesVivo();
     dibujar();
     actualizarTotalVideos();
     actualizarVistaOwner();
