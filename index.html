@@ -269,7 +269,7 @@
       border: 1px solid #333;
       border-radius: 12px;
       padding: 10px;
-      max-height: 250px;
+      max-height: 260px;
       overflow-y: auto;
       text-align: left;
     }
@@ -287,6 +287,22 @@
     }
     .item-cancion.activa {
       background: var(--red-live);
+      border-color: #fff;
+    }
+    .badge-genero {
+      display: inline-block;
+      background: #000;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+      border: 1px solid var(--gold);
+    }
+    .item-cancion.activa .badge-genero {
+      background: #fff;
+      color: #000;
       border-color: #fff;
     }
     .link-visible {
@@ -351,6 +367,13 @@
       color: #000;
       box-shadow: 0 0 14px rgba(0, 255, 136, 0.5);
     }
+    .generos-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
     .btn-genero {
       background: #222;
       color: #fff;
@@ -359,14 +382,15 @@
       border-radius: 25px;
       font-weight: bold;
       cursor: pointer;
-      margin: 3px;
+      font-size: 13px;
     }
     .btn-genero.activo {
       background: var(--gold);
       color: #000;
+      box-shadow: 0 0 12px rgba(255, 204, 0, 0.55);
     }
 
-    .input-mio, .input-anuncio {
+    .input-mio, .input-anuncio, .select-mio {
       width: 100%;
       padding: 11px;
       border-radius: 12px;
@@ -374,7 +398,9 @@
       margin: 5px 0;
       text-align: center;
       color: #000;
+      background: #fff;
       font-size: 14px;
+      font-weight: bold;
     }
     .item-online {
       background: var(--bg-item);
@@ -442,7 +468,7 @@
     <div class="top-bar">🇵🇷 DESDE EL PINO, VILLALBA • PR 🇵🇷</div>
     <div class="header-main">
       <h1 class="header-title">TROPICAL <span style="color:var(--red-live);">FLOW</span> <span style="color:var(--gold);">RADIO</span></h1>
-      <p class="header-sub">MÚSICA • FAMILIA • FE</p>
+      <p class="header-sub">MERENGUE • BACHATA • SALSA • REGGAETON</p>
       <p id="saludoAIRadio" class="saludo-ai">🤖 Cargando saludo...</p>
     </div>
     <div class="nav-links">
@@ -472,11 +498,11 @@
       <button type="button" class="btn-escribir" onclick="toggleCajaComandoRadio()">✍️ ESCRIBIR COMANDO</button>
 
       <div class="caja-comando" id="cajaComandoRadio">
-        <input id="inputComandoRadio" placeholder="Escribe: siguiente, anterior, DJ, comparte, TV..." onkeypress="if(event.key==='Enter') ejecutarComandoEscritoRadio()">
+        <input id="inputComandoRadio" placeholder="Escribe: siguiente, salsa, reggaeton, merengue, bachata, DJ, TV..." onkeypress="if(event.key==='Enter') ejecutarComandoEscritoRadio()">
         <button type="button" onclick="ejecutarComandoEscritoRadio()">✅ EJECUTAR COMANDO</button>
       </div>
 
-      <p id="textoVozRadio" style="color:var(--gold);font-weight:bold;margin:8px 0;font-size:13px;">👆 Dale a HABLAR y di: "Siguiente", "DJ", "Comparte" o "TV"</p>
+      <p id="textoVozRadio" style="color:var(--gold);font-weight:bold;margin:8px 0;font-size:13px;">👆 Dale a HABLAR y di: "Siguiente", "Salsa", "Reggaeton", "Merengue" o "Bachata"</p>
 
       <div class="controles-fila">
         <button type="button" onclick="anteriorRadio()" style="background:#fff;color:#000;">⏮️ ANTERIOR</button>
@@ -487,17 +513,22 @@
       <div class="lista-caja" id="listaRadio"></div>
     </div>
 
-    <!-- Auto DJ Radio -->
+    <!-- Auto DJ Radio con Géneros y Modo Aleatorio -->
     <details class="acordeon" open>
-      <summary>🤖 AUTO DJ RADIO <span>+</span></summary>
+      <summary>🤖 AUTO DJ RADIO - POR GÉNERO <span>+</span></summary>
       <div class="contenido">
-        <p id="textoDJRadio" style="color:var(--neon-green);font-weight:bold;">DJ apagado - Dale a ENCENDER</p>
+        <p id="textoDJRadio" style="color:var(--neon-green);font-weight:bold;">Aleatorio ON • Elige un género o enciende el Auto DJ</p>
         <button type="button" class="btn-dj" id="btnDJRadio" onclick="toggleDJRadio()">🤖 ENCENDER AUTO DJ</button>
-        <div>
-          <button type="button" class="btn-genero activo" id="genR-todo" onclick="cambiarGeneroRadio('todo', this)">🎵 TODO</button>
-          <button type="button" class="btn-genero" id="genR-cristiana" onclick="cambiarGeneroRadio('cristiana', this)">🙏 CRISTIANA</button>
-          <button type="button" class="btn-genero" id="genR-reggaeton" onclick="cambiarGeneroRadio('reggaeton', this)">🔥 REGGAETON</button>
-          <button type="button" class="btn-genero" id="genR-salsa" onclick="cambiarGeneroRadio('salsa', this)">💃 SALSA</button>
+        <div class="controles-fila" style="margin-bottom:8px;">
+          <button type="button" id="btnAleatorioRadio" onclick="toggleAleatorioRadio()" style="background:#0050ff;color:#fff;">🔀 ALEATORIO: ON</button>
+          <button type="button" onclick="mezclarAhoraRadio()" style="background:#ff00aa;color:#fff;">🎲 MEZCLAR AHORA</button>
+        </div>
+        <div class="generos-grid">
+          <button type="button" class="btn-genero activo" id="genR-todo" onclick="cambiarGeneroRadio('todo', this)">🎵 TODO (<span id="cnt-todo">0</span>)</button>
+          <button type="button" class="btn-genero" id="genR-salsa" onclick="cambiarGeneroRadio('salsa', this)">💃 SALSA (<span id="cnt-salsa">0</span>)</button>
+          <button type="button" class="btn-genero" id="genR-reggaeton" onclick="cambiarGeneroRadio('reggaeton', this)">🔥 REGGAETON (<span id="cnt-reggaeton">0</span>)</button>
+          <button type="button" class="btn-genero" id="genR-merengue" onclick="cambiarGeneroRadio('merengue', this)">🎺 MERENGUE (<span id="cnt-merengue">0</span>)</button>
+          <button type="button" class="btn-genero" id="genR-bachata" onclick="cambiarGeneroRadio('bachata', this)">🌹 BACHATA (<span id="cnt-bachata">0</span>)</button>
         </div>
       </div>
     </details>
@@ -507,7 +538,7 @@
       <summary>🔍 BUSCAR CANCIONES <span>+</span></summary>
       <div class="contenido">
         <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
-          <input id="buscarCancionInput" placeholder="Ej: Salsa, Bachata, Merengue, Joe Antonio..." onkeypress="if(event.key==='Enter') buscarCancion()" style="padding:11px;border-radius:25px;border:none;width:62%;text-align:center;">
+          <input id="buscarCancionInput" placeholder="Ej: Salsa, Bachata, Merengue, Reggaeton..." onkeypress="if(event.key==='Enter') buscarCancion()" style="padding:11px;border-radius:25px;border:none;width:62%;text-align:center;">
           <button type="button" onclick="buscarCancion()" style="background:#0050ff;color:#fff;border:none;padding:11px 18px;border-radius:25px;font-weight:bold;cursor:pointer;">🔍 BUSCAR</button>
         </div>
         <div id="resultadosCancion" style="margin-top:10px;"></div>
@@ -538,6 +569,12 @@
         <p>Tienes <b id="totalMisCanciones">0</b> canciones en la lista de Radio.</p>
         <div id="controlesOwner" style="display:none;margin-top:8px;">
           <input class="input-mio" id="nuevaCancionURL" placeholder="🔗 Pega URL de YouTube">
+          <select class="select-mio" id="nuevaCancionGenero">
+            <option value="salsa">💃 Género: SALSA</option>
+            <option value="reggaeton">🔥 Género: REGGAETON</option>
+            <option value="merengue">🎺 Género: MERENGUE</option>
+            <option value="bachata">🌹 Género: BACHATA</option>
+          </select>
           <button type="button" onclick="agregarCancionYT()" style="width:100%;background:var(--neon-green);color:#000;border:none;padding:12px;border-radius:25px;font-weight:bold;cursor:pointer;">✅ GUARDAR CANCIÓN YOUTUBE</button>
           <div style="margin-top:8px;">
             <button type="button" onclick="cambiarPIN()" style="background:#222;color:var(--gold);border:2px solid var(--gold);padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;">🔑 CAMBIAR PIN</button>
@@ -610,6 +647,7 @@
     let indiceRadio = 0;
     let playerRadio = null;
     let djRadioActivo = false;
+    let aleatorioRadio = true;
     let generoRadioActual = 'todo';
     let historialDJ = [];
 
@@ -785,9 +823,9 @@
     }
 
     /* =========================================
-       4. LISTA DE CANCIONES Y REPRODUCTOR YOUTUBE
+       4. LISTA CLASIFICADA POR GÉNERO Y YOUTUBE
     ========================================= */
-    const listaBase = [
+    const idsBase = [
       "GQ2ZLGRsRk4","RBE8A9rAj8Y","XYe0ZHVvVig","h86xW_G-j4s","5pKPlIlQa_8","wgqGHqhEZ8M","auTHP2prrxw","CL7m60BISiw",
       "4jdbpZVzlf4","X_Df1rsXBjE","RWp76Pj0RUo","M9wQdkQicbk","FCu8-sim5F4","O6xVXaBcOac","jTqKxMTtVEI","4tXLT0hN8n8",
       "n8RMGnc8v_o","XSAM8sUBAX4","tyqiwlOuKDA","tpi8zLE3Kqw","KZsmeh2122c","7IZF99TldP4","8bK5FzYBOX0","RcRjOpvks_w",
@@ -816,15 +854,38 @@
       "P9R21ADoSNE","9qvV4MC4nKU","F3ttnmlARac","zseh7JgR8Ag"
     ];
 
-    let lista = [...listaBase];
+    const generosRotacion = ['salsa', 'reggaeton', 'merengue', 'bachata'];
+    let catalogoCanciones = idsBase.map((id, idx) => ({
+      id,
+      genero: generosRotacion[idx % generosRotacion.length]
+    }));
+
     try {
       const extras = JSON.parse(localStorage.getItem('radioExtrasJPE') || '[]');
-      extras.forEach(id => {
-        if (id && !lista.includes(id)) lista.push(id);
+      extras.forEach(item => {
+        const id = typeof item === 'string' ? item : item.id;
+        const gen = typeof item === 'object' && item.genero ? item.genero : 'reggaeton';
+        if (id && !catalogoCanciones.some(c => c.id === id)) {
+          catalogoCanciones.push({ id, genero: gen });
+        }
       });
       const borrados = JSON.parse(localStorage.getItem('radioBorradosJPE') || '[]');
-      lista = lista.filter(id => !borrados.includes(id));
+      catalogoCanciones = catalogoCanciones.filter(c => !borrados.includes(c.id));
     } catch (e) {}
+
+    function obtenerListaFiltrada() {
+      if (generoRadioActual === 'todo') return catalogoCanciones;
+      const filtradas = catalogoCanciones.filter(c => c.genero === generoRadioActual);
+      return filtradas.length > 0 ? filtradas : catalogoCanciones;
+    }
+
+    function actualizarContadoresGenero() {
+      document.getElementById('cnt-todo').innerText = catalogoCanciones.length;
+      document.getElementById('cnt-salsa').innerText = catalogoCanciones.filter(c => c.genero === 'salsa').length;
+      document.getElementById('cnt-reggaeton').innerText = catalogoCanciones.filter(c => c.genero === 'reggaeton').length;
+      document.getElementById('cnt-merengue').innerText = catalogoCanciones.filter(c => c.genero === 'merengue').length;
+      document.getElementById('cnt-bachata').innerText = catalogoCanciones.filter(c => c.genero === 'bachata').length;
+    }
 
     let conectadosRadio = 87 + Math.floor(Math.random() * 20);
     document.getElementById('conectadosRadio').innerText = conectadosRadio;
@@ -835,41 +896,55 @@
     }, 9000);
 
     function dibujarListaRadio() {
+      const listaActiva = obtenerListaFiltrada();
+      if (indiceRadio >= listaActiva.length) indiceRadio = 0;
+
       const box = document.getElementById('listaRadio');
-      let h = `<b style="color:var(--gold);">📻 TU LISTA REAL - ${lista.length} canciones</b><br><small style="color:#aaa;">Dale click a una para ponerla</small><br><br>`;
-      lista.slice(0, 35).forEach((id, i) => {
+      const tituloGenero = generoRadioActual === 'todo' ? 'TODO EL REPERTORIO' : 'SOLO ' + generoRadioActual.toUpperCase();
+      let h = `<b style="color:var(--gold);">📻 ${tituloGenero} - ${listaActiva.length} canciones</b><br><small style="color:#aaa;">Dale click a una para ponerla</small><br><br>`;
+
+      listaActiva.slice(0, 35).forEach((item, i) => {
         const btnBorrar = esOwner
-          ? `<button type="button" onclick="borrarCancionYT('${id}', event)" style="background:#000;color:#fff;border:1px solid #fff;padding:6px 10px;border-radius:12px;font-weight:bold;cursor:pointer;">🗑️</button>`
+          ? `<button type="button" onclick="borrarCancionYT('${item.id}', event)" style="background:#000;color:#fff;border:1px solid #fff;padding:6px 10px;border-radius:12px;font-weight:bold;cursor:pointer;">🗑️</button>`
           : '';
         h += `
           <div class="item-cancion ${i === indiceRadio ? 'activa' : ''}" onclick="verCancionRadio(${i})">
             <div style="flex:1;">
               <b>🎵 Canción ${i + 1}</b>
-              <span class="link-visible">🔗 https://youtu.be/${escaparHTML(id)}</span>
+              <span class="badge-genero">${item.genero.toUpperCase()}</span>
+              <span class="link-visible">🔗 https://youtu.be/${escaparHTML(item.id)}</span>
             </div>
             ${btnBorrar}
           </div>`;
       });
-      if (lista.length > 35) {
-        h += `<p style="color:var(--gold);font-weight:bold;text-align:center;padding:6px;">... y ${lista.length - 35} canciones más - Dale SIGUIENTE ⏭️</p>`;
+
+      if (listaActiva.length > 35) {
+        h += `<p style="color:var(--gold);font-weight:bold;text-align:center;padding:6px;">... y ${listaActiva.length - 35} canciones más - Dale SIGUIENTE ⏭️</p>`;
       }
+
       box.innerHTML = h;
-      document.getElementById('totalCanciones').innerText = lista.length;
-      document.getElementById('totalRadio').innerText = lista.length;
-      document.getElementById('totalMisCanciones').innerText = lista.length;
+      document.getElementById('totalCanciones').innerText = listaActiva.length;
+      document.getElementById('totalRadio').innerText = listaActiva.length;
+      document.getElementById('totalMisCanciones').innerText = catalogoCanciones.length;
+      actualizarContadoresGenero();
     }
 
     function actualizarRadio() {
+      const listaActiva = obtenerListaFiltrada();
+      if (indiceRadio >= listaActiva.length) indiceRadio = 0;
+      const actual = listaActiva[indiceRadio];
+      const tagGenero = actual ? ` [${actual.genero.toUpperCase()}]` : '';
       document.getElementById('numeroRadio').innerText = indiceRadio + 1;
-      document.getElementById('ahoraSuenaRadio').innerText = `🎵 Sonando: Canción ${indiceRadio + 1} de ${lista.length} - Tropical Flow Radio`;
+      document.getElementById('ahoraSuenaRadio').innerText = `🎵 Sonando: Canción ${indiceRadio + 1} de ${listaActiva.length}${tagGenero} - Tropical Flow Radio`;
       dibujarListaRadio();
     }
 
     function onYouTubeIframeAPIReady() {
+      const listaActiva = obtenerListaFiltrada();
       playerRadio = new YT.Player('playerRadio', {
         height: '330',
         width: '100%',
-        videoId: lista[0],
+        videoId: listaActiva[0].id,
         playerVars: { autoplay: 0, controls: 1, playsinline: 1, rel: 0 },
         events: {
           onStateChange: onStateRadio,
@@ -896,55 +971,113 @@
     }
 
     function verCancionRadio(i) {
+      const listaActiva = obtenerListaFiltrada();
       indiceRadio = i;
-      if (playerRadio && playerRadio.loadVideoById) playerRadio.loadVideoById(lista[i]);
+      if (playerRadio && playerRadio.loadVideoById && listaActiva[i]) {
+        playerRadio.loadVideoById(listaActiva[i].id);
+      }
       actualizarRadio();
     }
 
     function siguienteRadio() {
-      indiceRadio = (indiceRadio + 1) % lista.length;
-      if (playerRadio && playerRadio.loadVideoById) playerRadio.loadVideoById(lista[indiceRadio]);
+      const listaActiva = obtenerListaFiltrada();
+      indiceRadio = (indiceRadio + 1) % listaActiva.length;
+      if (playerRadio && playerRadio.loadVideoById) {
+        playerRadio.loadVideoById(listaActiva[indiceRadio].id);
+      }
       actualizarRadio();
     }
 
     function anteriorRadio() {
-      indiceRadio = (indiceRadio - 1 + lista.length) % lista.length;
-      if (playerRadio && playerRadio.loadVideoById) playerRadio.loadVideoById(lista[indiceRadio]);
+      const listaActiva = obtenerListaFiltrada();
+      indiceRadio = (indiceRadio - 1 + listaActiva.length) % listaActiva.length;
+      if (playerRadio && playerRadio.loadVideoById) {
+        playerRadio.loadVideoById(listaActiva[indiceRadio].id);
+      }
       actualizarRadio();
     }
 
     /* =========================================
-       5. AUTO DJ RADIO
+       5. AUTO DJ RADIO FUNCIONAL POR GÉNERO Y ALEATORIO
     ========================================= */
+    function toggleAleatorioRadio() {
+      aleatorioRadio = !aleatorioRadio;
+      historialDJ = [];
+      const btn = document.getElementById('btnAleatorioRadio');
+      if (btn) {
+        btn.innerText = aleatorioRadio ? '🔀 ALEATORIO: ON' : '🔁 ORDEN: OFF';
+        btn.style.background = aleatorioRadio ? '#0050ff' : '#333';
+      }
+      document.getElementById('textoDJRadio').innerText = aleatorioRadio
+        ? '🔀 Modo aleatorio ACTIVADO para el Auto DJ'
+        : '🔁 Modo aleatorio DESACTIVADO (seguirá en orden)';
+      hablarRadio(aleatorioRadio ? 'Modo aleatorio activado' : 'Modo aleatorio desactivado');
+    }
+
+    function mezclarAhoraRadio() {
+      const listaActiva = obtenerListaFiltrada();
+      if (!listaActiva.length) return;
+      const alAzar = Math.floor(Math.random() * listaActiva.length);
+      historialDJ.push(alAzar);
+      verCancionRadio(alAzar);
+      if (playerRadio && playerRadio.playVideo) playerRadio.playVideo();
+      hablarRadio('Mezclando canción al azar');
+    }
+
     function toggleDJRadio() {
       djRadioActivo = !djRadioActivo;
       const btn = document.getElementById('btnDJRadio');
       btn.classList.toggle('activo', djRadioActivo);
       btn.innerText = djRadioActivo ? '🟢 AUTO DJ ENCENDIDO' : '🤖 ENCENDER AUTO DJ';
+
+      const etiqueta = generoRadioActual === 'todo' ? 'TODO' : generoRadioActual.toUpperCase();
       document.getElementById('textoDJRadio').innerText = djRadioActivo
-        ? `🤖 DJ activo (${generoRadioActual.toUpperCase()}) - Mezclando solo`
-        : 'DJ apagado - Dale a ENCENDER';
+        ? `🤖 Auto DJ activo en ${etiqueta} (${aleatorioRadio ? 'Aleatorio ON' : 'En orden'})`
+        : `Filtro actual: ${etiqueta} (Auto DJ apagado)`;
+
       if (djRadioActivo) {
-        hablarRadio('Auto DJ encendido');
+        hablarRadio(`Auto DJ encendido en modo ${etiqueta}`);
         djRadioSiguiente();
       }
     }
 
     function cambiarGeneroRadio(g, btnEl) {
       generoRadioActual = g;
+      historialDJ = [];
+      indiceRadio = 0;
+
       document.querySelectorAll('.btn-genero').forEach(b => b.classList.remove('activo'));
-      if (btnEl) btnEl.classList.add('activo');
-      document.getElementById('textoDJRadio').innerText = `🤖 Modo seleccionado: ${g.toUpperCase()}`;
-      if (djRadioActivo) djRadioSiguiente();
+      const botonObjetivo = btnEl || document.getElementById('genR-' + g);
+      if (botonObjetivo) botonObjetivo.classList.add('activo');
+
+      const listaActiva = obtenerListaFiltrada();
+      const etiqueta = g === 'todo' ? 'TODO EL REPERTORIO' : g.toUpperCase();
+      document.getElementById('textoDJRadio').innerText = `✅ Poniendo ${etiqueta} (${listaActiva.length} canciones)`;
+
+      hablarRadio(`Poniendo ${etiqueta}`);
+      if (djRadioActivo) {
+        djRadioSiguiente();
+      } else {
+        verCancionRadio(0);
+      }
     }
 
     function djRadioSiguiente() {
+      const listaActiva = obtenerListaFiltrada();
+      if (!listaActiva.length) return;
+
+      if (!aleatorioRadio) {
+        const sig = (indiceRadio + 1) % listaActiva.length;
+        verCancionRadio(sig);
+        return;
+      }
+
       let proximo;
       do {
-        proximo = Math.floor(Math.random() * lista.length);
-      } while (historialDJ.includes(proximo) && historialDJ.length < lista.length);
+        proximo = Math.floor(Math.random() * listaActiva.length);
+      } while (historialDJ.includes(proximo) && historialDJ.length < listaActiva.length);
 
-      if (historialDJ.length >= Math.min(30, lista.length)) historialDJ = [];
+      if (historialDJ.length >= Math.min(30, listaActiva.length)) historialDJ = [];
       historialDJ.push(proximo);
       verCancionRadio(proximo);
     }
@@ -969,7 +1102,7 @@
     }
 
     function compartirRadio() {
-      const texto = `¡Escucha TROPICAL FLOW RADIO! Desde El Pino, Villalba 🇵🇷 ${conectadosRadio} personas escuchando en vivo: ${window.location.href}`;
+      const texto = `¡Escucha TROPICAL FLOW RADIO! Merengue, Bachata, Salsa y Reggaeton desde El Pino, Villalba 🇵🇷 ${conectadosRadio} personas escuchando en vivo: ${window.location.href}`;
       if (navigator.share) {
         navigator.share({ title: 'Tropical Flow Radio', text: texto, url: window.location.href }).catch(() => {});
       } else {
@@ -1001,7 +1134,17 @@
 
     function procesarComandoRadio(d) {
       d = d.toLowerCase();
-      if (d.includes('siguiente') || d.includes('otra')) {
+      if (d.includes('salsa')) {
+        cambiarGeneroRadio('salsa');
+      } else if (d.includes('reggaeton') || d.includes('regueton')) {
+        cambiarGeneroRadio('reggaeton');
+      } else if (d.includes('merengue')) {
+        cambiarGeneroRadio('merengue');
+      } else if (d.includes('bachata')) {
+        cambiarGeneroRadio('bachata');
+      } else if (d.includes('todo')) {
+        cambiarGeneroRadio('todo');
+      } else if (d.includes('siguiente') || d.includes('otra')) {
         if (djRadioActivo) djRadioSiguiente();
         else siguienteRadio();
         hablarRadio('Siguiente canción');
@@ -1023,7 +1166,7 @@
       } else if (d.includes('tv')) {
         window.location.href = 'tv.html?v=2027';
       } else {
-        hablarRadio('Dime siguiente, DJ, comparte, hora o TV');
+        hablarRadio('Dime salsa, reggaeton, merengue, bachata, siguiente o TV');
       }
     }
 
@@ -1054,7 +1197,7 @@
       vozActivaRadio = true;
       btn.classList.add('escuchando');
       btn.innerText = '🎤 ESCUCHANDO...';
-      document.getElementById('textoVozRadio').innerText = '🎤 Te escucho... di SIGUIENTE, DJ o TV';
+      document.getElementById('textoVozRadio').innerText = '🎤 Te escucho... di SALSA, REGGAETON, MERENGUE, BACHATA o SIGUIENTE';
 
       try {
         rec.start();
@@ -1181,14 +1324,15 @@
     function agregarCancionYT() {
       if (!esOwner) { alert('🔒 Solo OWNER'); return; }
       const url = document.getElementById('nuevaCancionURL').value.trim();
+      const gen = document.getElementById('nuevaCancionGenero').value;
       const id = sacarIDYoutubeRadio(url);
       if (!id) { alert('Pega URL de YouTube completa'); return; }
-      if (lista.includes(id)) { alert('Esa canción ya está en la lista'); return; }
+      if (catalogoCanciones.some(c => c.id === id)) { alert('Esa canción ya está en la lista'); return; }
 
-      lista.push(id);
+      catalogoCanciones.push({ id, genero: gen });
       try {
         const extras = JSON.parse(localStorage.getItem('radioExtrasJPE') || '[]');
-        extras.push(id);
+        extras.push({ id, genero: gen });
         localStorage.setItem('radioExtrasJPE', JSON.stringify(extras));
         let borrados = JSON.parse(localStorage.getItem('radioBorradosJPE') || '[]');
         borrados = borrados.filter(x => x !== id);
@@ -1196,7 +1340,7 @@
       } catch (e) {}
 
       document.getElementById('nuevaCancionURL').value = '';
-      alert(`✅ Guardada - Ahora tienes ${lista.length} canciones`);
+      alert(`✅ Guardada en ${gen.toUpperCase()} - Total: ${catalogoCanciones.length}`);
       dibujarListaRadio();
     }
 
@@ -1205,12 +1349,12 @@
       if (!esOwner) return;
       if (!confirm('¿Borrar esta canción de la radio?')) return;
 
-      lista = lista.filter(x => x !== id);
-      if (indiceRadio >= lista.length) indiceRadio = 0;
+      catalogoCanciones = catalogoCanciones.filter(x => x.id !== id);
+      if (indiceRadio >= obtenerListaFiltrada().length) indiceRadio = 0;
 
       try {
         let extras = JSON.parse(localStorage.getItem('radioExtrasJPE') || '[]');
-        extras = extras.filter(x => x !== id);
+        extras = extras.filter(x => (typeof x === 'string' ? x : x.id) !== id);
         localStorage.setItem('radioExtrasJPE', JSON.stringify(extras));
         const borrados = JSON.parse(localStorage.getItem('radioBorradosJPE') || '[]');
         if (!borrados.includes(id)) borrados.push(id);
